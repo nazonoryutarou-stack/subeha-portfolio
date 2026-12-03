@@ -1,6 +1,6 @@
 /* Touch-first overlay manipulation. DOM handles are editor-only; never appear in export frames. */
 import {activeCue,captionLayout,captionAppearance} from './subtitles.mjs';
-import {clamp,containsRotated,textBounds,moveBy,scaleBy,stepRotation,positionFromClient,pointerGap,pointerAngle} from './direct-geometry.mjs';
+import {clamp,containsRotated,textBounds,moveBy,scaleBy,stepRotation,positionFromClient,pointerGap,pointerAngle,pointerMidpoint,pinchTransform,radialSize} from './direct-geometry.mjs';
 import {applyOverlayTransform} from './touch-edit.mjs';
 import {widthFromDrag,nearbyGuides} from './title-gestures.mjs';
 import {TEXT_FONTS,TEXT_PRESETS,applyTextPreset} from './text-styles.mjs';
@@ -120,7 +120,7 @@ function mount(){
   const p=overlayProps(item),asset=state.assets.get(item.assetId),ratio=clamp((asset?.height||1)/(asset?.width||1),.08,8);
   return {x:p.x*canvas.width,y:p.y*canvas.height,w:canvas.width*p.scale,h:canvas.width*p.scale*ratio,rotation:p.rotation||0,size:p.scale*canvas.width};
  }
- const current=()=>{const item=itemFor(selection);if(!item||(selection.kind==='layer'&&item.visible===false)||(!visible(selection.kind,item)&&selection.kind!=='layer'))return null;return {item,box:region(selection.kind,item)};};
+ const current=()=>{const item=itemFor(selection);if(!item)return null;if(selection.kind==='layer'){if(item.visible===false||fps()<item.start||fps()>item.start+item.duration)return null;}else if(!visible(selection.kind,item))return null;return {item,box:region(selection.kind,item)};};
  function layout(){
   const cur=current(),canvasRect=canvas.getBoundingClientRect(),parent=stage.getBoundingClientRect();
   if(!cur||canvasRect.width<3){box.hidden=true;bar.hidden=true;return;}
@@ -162,24 +162,29 @@ function mount(){
   dirty=true;draw();layout();
  }
  function begin(e,mode='move'){
+  if(contacts.has(e.pointerId)||contacts.size>=2)return false;
+  const props=currentProps();if(!props)return false;
   const p=point(e);contacts.set(e.pointerId,{clientX:e.clientX,clientY:e.clientY});
-  const props=currentProps();if(!props)return;
   const item=itemFor(selection);if(item&&selection.kind!=='layer')props.width=(selection.kind==='caption'?captionAppearance(state.project,item):item).width??.88;
   if(contacts.size===1){
-   gest={mode,from:p,fromScreen:{x:e.clientX,y:e.clientY},props,changed:false};
+   gest={mode,from:p,fromScreen:{x:e.clientX,y:e.clientY},props,changed:false,allowTrash:mode==='move'};
    if(mode==='rotate'){
     const r=canvas.getBoundingClientRect(),c={x:r.left+r.width*props.x,y:r.top+r.height*props.y};
     gest.lastAngle=Math.atan2(e.clientY-c.y,e.clientX-c.x);gest.travel=0;
    }
+  }else{
+   window.__subehaTrash?.cancel();guides.hidden=true;
+   const [a,b]=[...contacts.values()];
+   gest={mode:'pinch',props,distance:Math.max(12,pointerGap(a,b)),midpoint:pointerMidpoint(a,b),lastAngle:pointerAngle(a,b),travel:0,changed:false,allowTrash:false};
   }
-  else if(contacts.size===2){const [a,b]=[...contacts.values()];const angle=pointerAngle(a,b);gest={mode:'pinch',props,distance:pointerGap(a,b)||1,lastAngle:angle,travel:0,changed:false};}
+  return true;
  }
- function motion(e){if(!contacts.has(e.pointerId)||!gest)return;
+ function motion(e){if(!contacts.has(e.pointerId)||!gest||!current())return;
   contacts.set(e.pointerId,{clientX:e.clientX,clientY:e.clientY});const g=gest;
-  if(contacts.size===2){const [a,b]=[...contacts.values()];const size=scaleBy(g.props.size,g.distance,pointerGap(a,b),selection.kind==='layer'?8:12,selection.kind==='layer'?350:240);
-   const rotation=stepRotation(g,pointerAngle(a,b));applyPatch({size,rotation});
+  if(contacts.size===2){const [a,b]=[...contacts.values()];const size=scaleBy(g.props.size,g.distance,Math.max(12,pointerGap(a,b)),selection.kind==='layer'?8:12,selection.kind==='layer'?350:240);
+   const rotation=stepRotation(g,pointerAngle(a,b));applyPatch(pinchTransform(g.props,g.midpoint,pointerMidpoint(a,b),canvas.getBoundingClientRect(),size,rotation));
   }else if(g.mode==='move'){
-   if(contacts.size===1&&Math.hypot(e.clientX-g.fromScreen.x,e.clientY-g.fromScreen.y)>12){
+   if(g.allowTrash&&contacts.size===1&&Math.hypot(e.clientX-g.fromScreen.x,e.clientY-g.fromScreen.y)>12){
      if(!window.__subehaTrash?.active())window.__subehaTrash?.begin(selection.kind,selection.id,e);
      else window.__subehaTrash?.move(e);
    }
@@ -192,9 +197,7 @@ function mount(){
    const props=selection.kind==='caption'?captionAppearance(state.project,t):t;
    applyPatch({width:widthFromDrag(g.props.width??props.width??.88,e.clientX-g.fromScreen.x,e.clientY-g.fromScreen.y,g.props.rotation,canvas.getBoundingClientRect().width)});
   }else if(g.mode==='resize'){
-   const delta=Math.hypot(e.clientX-g.fromScreen.x,e.clientY-g.fromScreen.y);
-   const sign=(e.clientX-g.fromScreen.x)+(e.clientY-g.fromScreen.y)>=0?1:-1;
-   applyPatch({size:clamp(g.props.size+sign*delta*(720/Math.max(canvas.getBoundingClientRect().width,1)),selection.kind==='layer'?8:12,selection.kind==='layer'?350:240)});
+   applyPatch({size:radialSize(g.props,g.fromScreen,{x:e.clientX,y:e.clientY},canvas.getBoundingClientRect(),selection.kind==='layer'?8:12,selection.kind==='layer'?350:240)});
   }else if(g.mode==='rotate'){
    const r=canvas.getBoundingClientRect(),c={clientX:r.left+r.width*g.props.x,clientY:r.top+r.height*g.props.y};
    const end=Math.atan2(e.clientY-c.clientY,e.clientX-c.clientX);
@@ -203,26 +206,41 @@ function mount(){
   g.changed=true;
  }
  function end(e,canceled=false){
-  const discarded=!canceled&&contacts.size===1&&gest?.mode==='move'&&window.__subehaTrash?.finish(e);
+  if(!contacts.has(e.pointerId))return;
+  const discarded=!canceled&&contacts.size===1&&gest?.mode==='move'&&gest.allowTrash&&window.__subehaTrash?.finish(e);
   window.__subehaTrash?.cancel();
   if(discarded){contacts.clear();gest=null;dirty=false;clear();return;}
-  contacts.delete(e.pointerId);if(contacts.size===1){const other=[...contacts.values()][0];gest={mode:'move',from:point(other),fromScreen:{x:other.clientX,y:other.clientY},props:currentProps(),changed:false};}
-  if(!contacts.size){gest=null;guides.hidden=true;if(dirty){dirty=false;save();refreshAll();layout();}}}
+  contacts.delete(e.pointerId);
+  if(contacts.size===1){
+   const other=[...contacts.values()][0],props=currentProps();
+   gest=props?{mode:'move',from:point(other),fromScreen:{x:other.clientX,y:other.clientY},props,changed:false,allowTrash:false}:null;
+  }
+  if(!contacts.size){gest=null;guides.hidden=true;if(dirty){dirty=false;save();refreshAll();layout();}}
+ }
  canvas.addEventListener('pointerdown',e=>{
   if(state.recording||window.__subehaDirectSuspend?.()===true)return;
+  if(contacts.size>=2){e.preventDefault();e.stopImmediatePropagation();return;}
   const newPick=contacts.size?selection:chooseAt(point(e));if(!newPick){if(!contacts.size)clear();return;}
   e.preventDefault();e.stopImmediatePropagation();
-  const now=performance.now();const doubleTap=lastTap&&lastTap.id===newPick.id&&lastTap.kind===newPick.kind&&now-lastTap.at<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<25;
-  lastTap={...newPick,at:now,x:e.clientX,y:e.clientY};pick(newPick);if(doubleTap&&newPick.kind!=='layer'){openPanel('words');setTimeout(()=>$('cut-direct-input')?.focus(),0);}
-  canvas.setPointerCapture(e.pointerId);begin(e);
+  if(!contacts.size){
+   const now=performance.now();const doubleTap=lastTap&&lastTap.id===newPick.id&&lastTap.kind===newPick.kind&&now-lastTap.at<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<25;
+   lastTap={...newPick,at:now,x:e.clientX,y:e.clientY};pick(newPick);
+   if(doubleTap&&newPick.kind!=='layer'){openPanel('words');setTimeout(()=>$('cut-direct-input')?.focus(),0);}
+  }else lastTap=null;
+  if(begin(e))canvas.setPointerCapture(e.pointerId);
  },true);
  canvas.addEventListener('pointermove',e=>{if(!contacts.has(e.pointerId))return;e.preventDefault();e.stopImmediatePropagation();motion(e);},true);
- for(const type of ['pointerup','pointercancel'])canvas.addEventListener(type,e=>{if(!contacts.has(e.pointerId))return;e.preventDefault();e.stopImmediatePropagation();end(e,type==='pointercancel');},true);
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(!contacts.has(e.pointerId))return;e.preventDefault();e.stopImmediatePropagation();end(e,type!=='pointerup');},true);
  for(const [cls,mode] of [['.cut-direct-resize','resize'],['.cut-direct-rotate','rotate'],['.cut-direct-width','width']]){
-  const h=box.querySelector(cls);h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);begin(e,mode);});
+  const h=box.querySelector(cls);h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state.recording)return;lastTap=null;if(begin(e,mode))h.setPointerCapture(e.pointerId);});
   h.addEventListener('pointermove',e=>{if(!contacts.has(e.pointerId))return;e.preventDefault();motion(e);});
-  for(const type of ['pointerup','pointercancel'])h.addEventListener(type,e=>{if(contacts.has(e.pointerId))end(e,type==='pointercancel');});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])h.addEventListener(type,e=>{if(contacts.has(e.pointerId))end(e,type!=='pointerup');});
  }
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden||!contacts.size)return;
+  window.__subehaTrash?.cancel();contacts.clear();gest=null;lastTap=null;guides.hidden=true;
+  if(dirty){dirty=false;save();refreshAll();}
+ });
  const tabButtons=[...panel.querySelectorAll('#cut-title-tabs [data-tab]')];
  function showTab(tab){activeTab=tab;for(const b of tabButtons){b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-selected',String(b.dataset.tab===tab));}
   for(const p of panel.querySelectorAll('.cut-title-pane'))p.hidden=p.id!=='cut-title-'+tab;
@@ -399,7 +417,7 @@ function mount(){
   openPanel(tab);};
  function frame(ts){if(ts-lastRender>80){lastRender=ts;
   // Track newly added text and project load without opening a numeric control panel.
-  if(state.selectedText!==lastTextId){lastTextId=state.selectedText;if(lastTextId){const t=(state.project.texts||[]).find(x=>x.id===lastTextId);if(t&&visible('text',t)&&(!selection||selection.kind==='text'))selection={kind:'text',id:t.id};}}
+  if(!contacts.size&&state.selectedText!==lastTextId){lastTextId=state.selectedText;if(lastTextId){const t=(state.project.texts||[]).find(x=>x.id===lastTextId);if(t&&visible('text',t)&&(!selection||selection.kind==='text'))selection={kind:'text',id:t.id};}}
   layout();}
   requestAnimationFrame(frame);
  }

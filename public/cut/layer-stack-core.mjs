@@ -43,3 +43,11 @@ export function moveOverlayOrder(overlays,id,direction){
 export const stackTime=seconds=>{
  const s=Math.max(0,finite(seconds));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 };
+
+/* Inventory presentation follows the compositor: titles above subtitles,
+ * subtitles above image/video overlays. Audio is not a visual layer. */
+export function displayLayerEntries(entries=[]){
+ const select=kind=>entries.filter(e=>e.kind===kind);
+ return [...select('text').reverse(),...select('caption').reverse(),
+         ...select('layer'),...select('cg'),...select('audio')];
+}

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname,resolve} from 'node:path';
-import {limitAngle,snapRotation,stepRotation,shortestAngularDelta} from '../direct-geometry.mjs';
-import {layerStackEntries,layerSummary,moveOverlayOrder} from '../layer-stack-core.mjs';
+import {limitAngle,snapRotation,stepRotation,shortestAngularDelta,pinchTransform,radialSize} from '../direct-geometry.mjs';
+import {layerStackEntries,layerSummary,moveOverlayOrder,displayLayerEntries} from '../layer-stack-core.mjs';
 import {titleAt,upsertTitleKeyframe} from '../text-motion-core.mjs';
 
 const folder=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -84,4 +84,26 @@ test('full inventory and persistent hide/show are wired to the live editor and e
  assert.match(shell,/make\('レイヤー'/);
  assert.match(css,/\.leap-layout \.cut-timeline-scroll\{overflow-x:auto;overflow-y:auto/);
  assert.match(sw,/layer-stack-core\.mjs/);
+});
+
+test('pinch moves the object with both fingers on a portrait canvas',()=>{
+ const rect={left:10,top:20,width:200,height:400};
+ const p={x:.5,y:.5,size:40,rotation:0};
+ const move=pinchTransform(p,{x:110,y:220},{x:150,y:260},rect,40,0);
+ nearly(move.x,.7);nearly(move.y,.6);
+ const zoom=pinchTransform(p,{x:60,y:220},{x:60,y:220},rect,80,0);
+ nearly(zoom.x,.75);nearly(zoom.y,.5);
+ const turn=pinchTransform(p,{x:60,y:220},{x:60,y:220},rect,40,90);
+ nearly(turn.x,.25);nearly(turn.y,.625);
+});
+test('resize is proportional to object size, including percent-sized overlays',()=>{
+ const rect={left:10,top:20,width:200,height:400},p={x:.5,y:.5,size:40};
+ nearly(radialSize(p,{x:160,y:220},{x:210,y:220},rect,8,350),80);
+ nearly(radialSize(p,{x:160,y:220},{x:135,y:220},rect,8,350),20);
+ assert.equal(radialSize(p,{x:160,y:220},{x:110,y:220},rect,8,350),8);
+});
+test('inventory shows the visible stacking groups above audio',()=>{
+ const list=[{id:'front',kind:'layer'},{id:'back',kind:'layer'},{id:'t1',kind:'text'},{id:'t2',kind:'text'},{id:'c',kind:'caption'},{id:'a',kind:'audio'}];
+ assert.deepEqual(displayLayerEntries(list).map(e=>e.id),['t2','t1','c','front','back','a']);
+ assert.equal(list[0].id,'front');
 });

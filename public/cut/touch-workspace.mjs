@@ -1,6 +1,6 @@
 /* SUBEHA CUT v0.9: touch-first editing layer, independent of proprietary editor UI. */
 import {spans,totalDuration} from './transitions.mjs';
-import {layerSummary,moveOverlayOrder,stackTime} from './layer-stack-core.mjs';
+import {layerSummary,moveOverlayOrder,stackTime,displayLayerEntries} from './layer-stack-core.mjs';
 import {effectEntriesAtSpans} from './fx-timeline-core.mjs';
 import {FX_LABELS} from './fx-lab-core.mjs';
 import {createFilmstripCache} from './filmstrip-cache.mjs';
@@ -42,7 +42,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  const centerGuide=el('div','cut-center-guide');centerGuide.hidden=true;stage.append(centerGuide);
  const drawer=el('section','cut-layer-drawer');drawer.id='cut-layer-drawer';drawer.hidden=true;
  drawer.setAttribute('role','dialog');drawer.setAttribute('aria-label','レイヤー一覧');
- drawer.innerHTML='<header><div><strong>レイヤー</strong><small id="cut-layer-inventory-count"></small></div><button id="cut-layer-stack-close" type="button" aria-label="レイヤー一覧を閉じる">×</button></header><div id="cut-layer-inventory" class="cut-layer-inventory"></div><p class="cut-layer-hint">上が前面。タップで選択、↑↓で重なり順を変更。</p>';
+ drawer.innerHTML='<header><div><strong>レイヤー</strong><small id="cut-layer-inventory-count"></small></div><button id="cut-layer-stack-close" type="button" aria-label="レイヤー一覧を閉じる">×</button></header><div id="cut-layer-inventory" class="cut-layer-inventory"></div><p class="cut-layer-hint">文字・字幕・素材の順に表示。↑↓で素材の重なり順を変更。音声は別枠。</p>';
  document.getElementById('app').append(drawer);
  const stackButton=$('cut-layer-stack-open');
  $('cut-layer-stack-close').onclick=()=>{drawer.hidden=true;stackButton.setAttribute('aria-expanded','false');};
@@ -63,14 +63,16 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  stackButton.onclick=()=>toggleDrawer();
  window.__subehaLayersOpen=()=>toggleDrawer(true);
  function renderInventory(){
-  const found=layerSummary(state.project,state.assets,state.current),entries=found.entries.filter(item=>item.kind!=='cg');
+  const found=layerSummary(state.project,state.assets,state.current),entries=displayLayerEntries(found.entries.filter(item=>item.kind!=='cg'));
   const summary={...found,entries,total:entries.length,active:entries.filter(item=>item.active).length},list=$('cut-layer-inventory');
   $('cut-layer-stack-count').textContent=String(summary.total);
-  $('cut-layer-inventory-count').textContent=summary.total+'件 · 現在表示 '+summary.active+'件';
+  $('cut-layer-inventory-count').textContent=summary.total+'件 · 再生位置 '+summary.active+'件';
   list.replaceChildren();
   if(!summary.total){const empty=el('p','cut-layer-empty','重ねた素材はありません');list.append(empty);return;}
   const kindNames={layer:'素材',cg:'3D',text:'文字',caption:'字幕',audio:'音声'};
+  let audioHeading=false;
   for(const item of summary.entries){
+   if(item.kind==='audio'&&!audioHeading){list.append(el('p','cut-layer-hint','音声トラック'));audioHeading=true;}
    const row=el('div','cut-layer-entry'+(item.active?' is-active':'')+(item.visible?'':' is-hidden'));
    row.dataset.kind=item.kind;row.dataset.layerEntry=item.id;
    const focus=el('button','cut-layer-focus');focus.type='button';
@@ -80,10 +82,10 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    labels.append(el('small','cut-layer-time',stackTime(item.start)+' – '+stackTime(item.end)+(item.active?' · 再生中':'')));
    focus.append(icon,labels);focus.setAttribute('aria-label',item.name+'を選択');
    focus.onclick=()=>{
-    const moment=item.active?state.current:Math.max(0,item.start+.02);
+    const moment=item.active?state.current:Math.max(0,item.start+Math.min(.02,Math.max(0,item.end-item.start)/2));
     if(Math.abs(moment-state.current)>.01)seek(moment);
     if(item.kind==='layer'){
-     if(!window.__subehaDirectSelect?.('layer',item.id))onSelectLayer(item.id);
+     if(!window.__subehaDirectSelect?.('layer',item.id)||!item.visible)onSelectLayer(item.id);
     }else if(item.kind==='text'){
      state.selectedText=item.id;
      if(!window.__subehaDirectSelect?.('text',item.id)){api.setPanel('text');}

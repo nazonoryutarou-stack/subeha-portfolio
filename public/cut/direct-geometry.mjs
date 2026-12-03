@@ -31,3 +31,21 @@ export function textBounds(ctx,canvas,text){return layoutTitle(ctx,canvas,text,f
 export function positionFromClient(client,rect){return {x:(client.clientX-rect.left)/rect.width,y:(client.clientY-rect.top)/rect.height};}
 export function pointerGap(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);}
 export function pointerAngle(a,b){return Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX);}
+
+/* Keep the object anchored to the moving pinch midpoint, in screen pixels.
+ * Convert back to normalized canvas coordinates only after the transform. */
+export function pointerMidpoint(a,b){return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};}
+export function pinchTransform(props,initial,next,rect,size,rotation){
+ const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+ const scale=size/Math.max(.001,props.size);
+ const angle=limitAngle(rotation-(props.rotation||0))*Math.PI/180;
+ const dx=rect.left+w*props.x-initial.x,dy=rect.top+h*props.y-initial.y;
+ const x=next.x+scale*(dx*Math.cos(angle)-dy*Math.sin(angle));
+ const y=next.y+scale*(dx*Math.sin(angle)+dy*Math.cos(angle));
+ return {x:clamp((x-rect.left)/w,-.2,1.2),y:clamp((y-rect.top)/h,-.2,1.2),size,rotation};
+}
+export function radialSize(props,initial,next,rect,min,max){
+ const x=rect.left+rect.width*props.x,y=rect.top+rect.height*props.y;
+ const from=Math.max(1,Math.hypot(initial.x-x,initial.y-y));
+ return scaleBy(props.size,from,Math.hypot(next.x-x,next.y-y),min,max);
+}
