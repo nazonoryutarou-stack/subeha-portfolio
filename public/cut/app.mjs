@@ -259,7 +259,8 @@ function draw(){
  }
 }
 function seek(value){if(state.recording)return;state.current=clampTime(value,state.project.clips);state.lastFrame=performance.now();positionMedia().catch(fail);syncMusic();updateTimecode();}
-function syncMusic(){const m=state.project.music,a=m&&state.assets.get(m.assetId);if(!a)return;
+function syncMusic(){const m=state.project.music,a=m&&state.assets.get(m.assetId);if(!a){bgm.pause();return;}
+ bgm.loop=true;
  bgm.volume=audioCtx?1:m.volume;
  if(musicNode)musicNode.gain.value=m.volume;
  const want=a.duration>0?state.current%a.duration:0;
@@ -292,7 +293,7 @@ function animationLoop(timestamp){
    state.current=advanceTimeline({current:state.current,lastTimestamp:lastFrame,timestamp,anchor:state.exportClockStart,recording:state.recording,duration:duration(state.project.clips)});
    if(state.current>=duration(state.project.clips)){
      state.current=duration(state.project.clips);state.playing=false;media.pause();bgm.pause();transMedia.pause();
-     if(state.recording&&exportSession){const session=exportSession;session.stopTimer=setTimeout(()=>{if(activeExport(session,exportSession))try{stopSessionRecorder(session);}catch(e){abortExport(e.message);}},100);}
+     if(state.recording&&exportSession){const session=exportSession;session.stopTimer=setTimeout(()=>{if(activeExport(session,exportSession))try{session.completedTimeline=true;stopSessionRecorder(session);}catch(e){abortExport(e.message);}},100);}
    }else{
      const at=locate(state.project.clips,state.current);
      if(at && state.activeClip!==at.clip.id)positionMedia().catch(fail);else syncTransitionMedia(at);
@@ -383,6 +384,7 @@ async function exportMovie(){
   recorder.onstop=async()=>{
    try{
     if(!activeExport(session,exportSession))return;
+    if(!session.completedTimeline)throw Error('動画の記録が途中で終了しました。不完全なファイルは保存していません');
     if(!chunks.length)throw new Error('記録データが空です。別の画質または形式を試してください。');
     const blob=new Blob(chunks,{type:recorder.mimeType||type});
     const check=await inspectEncodedBlob(blob,recorder.mimeType||type);
@@ -435,7 +437,7 @@ function bind(){
  $('music-remove').addEventListener('click',()=>{bgm.pause();bgm.removeAttribute('src');bgm.load();state.project.music=null;save();refreshAll();});
  $('export-open').addEventListener('click',()=>{setPanel('export');document.querySelector('.tools-shell').scrollIntoView({behavior:'smooth'});});
  $('export-secondary').addEventListener('click',exportMovie);$('export-cancel').addEventListener('click',cancelExport);$('backup-project').addEventListener('click',exportProject);$('project-save').addEventListener('click',exportProject);
- $('new-project').addEventListener('click',async()=>{if(!confirm('新規プロジェクトを開始しますか？ 現在の編集内容は上書きされます。'))return;state.playing=false;media.pause();bgm.pause();transMedia.pause();state.project={name:'UNTITLED '+String(Math.floor(Math.random()*90+10)),ratio:'9:16',fit:'cover',backgroundColor:'#07080b',blurBackground:false,clips:[],texts:[],overlays:[],music:null,audioTracks:[],cgScenes:[],stockCredits:[],analysisMarkers:[],editBranches:[],captions:[],captionStyle:null,captionEnabled:true,exportSettings:{preset:'standard',format:'auto'}};state.selectedClip=null;state.selectedText=null;state.activeClip=null;state.current=0;setRatio('9:16');save();refreshAll();});
+ $('new-project').addEventListener('click',async()=>{if(!confirm('新規プロジェクトを開始しますか？ 現在の編集内容は上書きされます。'))return;state.playing=false;media.pause();bgm.pause();transMedia.pause();bgm.removeAttribute('src');bgm.load();state.project={name:'UNTITLED '+String(Math.floor(Math.random()*90+10)),ratio:'9:16',fit:'cover',backgroundColor:'#07080b',blurBackground:false,clips:[],texts:[],overlays:[],music:null,audioTracks:[],cgScenes:[],stockCredits:[],analysisMarkers:[],editBranches:[],captions:[],captionStyle:null,captionEnabled:true,exportSettings:{preset:'standard',format:'auto'}};state.selectedClip=null;state.selectedText=null;state.activeClip=null;state.current=0;setRatio('9:16');save();refreshAll();});
  // Block edits during real-time capture, but keep the cancel button usable.
  const lockEdit=e=>{
   if(!state.recording||e.target?.closest?.('#export-cancel'))return;
