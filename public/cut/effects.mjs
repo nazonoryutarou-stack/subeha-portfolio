@@ -8,7 +8,7 @@ let stillCanvas=null;
 function isolatedFrame(source){
  if(typeof document==='undefined')return null;
  if(!stillCanvas)stillCanvas=document.createElement('canvas');
- stillCanvas.width=source.width;stillCanvas.height=source.height;
+ if(stillCanvas.width!==source.width)stillCanvas.width=source.width;if(stillCanvas.height!==source.height)stillCanvas.height=source.height;
  const context=stillCanvas.getContext('2d');
  if(!context)return null;
  context.drawImage(source,0,0);

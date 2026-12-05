@@ -1,15 +1,18 @@
 /* SUBEHA CUT — original WebGL1 optical post-process for clip FX.
- * Captures a separate source bitmap: never draws a canvas back onto itself.
- * Uses a lightweight CPU Canvas2D approximation if the GPU is unavailable.
+ * Uploads the native source directly to a separate GPU target; never self-blits.
+ * Uses a separate lightweight CPU Canvas2D capture if the GPU is unavailable.
  */
 export const OPTICAL_TYPES=Object.freeze([
  'chromatic','lenswarp','displace','ripple','halation',
- 'anamorphic','kaleido','focusblur','rgb','prism-shift'
+ 'anamorphic','kaleido','focusblur','rgb','prism-shift',
+ 'vhs','crt','palette-dither','solarize','starburst','video-echo'
 ]);
 export const OPTICAL_LABELS=Object.freeze({
  chromatic:'色収差レンズ',lenswarp:'広角レンズ',displace:'波状変位',
  ripple:'水面の屈折',halation:'光のにじみ',anamorphic:'横長レンズフレア',
- kaleido:'万華鏡',focusblur:'周辺ぼかし',rgb:'RGB分離', 'prism-shift':'プリズム屈折'
+ kaleido:'万華鏡',focusblur:'周辺ぼかし',rgb:'RGB分離', 'prism-shift':'プリズム屈折',
+ vhs:'VHSテープ',crt:'ブラウン管', 'palette-dither':'レトロ減色・ディザ',
+ solarize:'ソラリゼーション',starburst:'クロスフィルター', 'video-echo':'多重映像残響'
 });
 export const OPTICAL_PARAMS=Object.freeze({
  angle:{label:'方向',min:-180,max:180,step:1,default:0},
@@ -25,10 +28,10 @@ export function opticalSettings(type,amount=.5,options={}){
  const o=options&&typeof options==='object'?options:{};
  return {
   mode:modes[type]||0,intensity:clamp(amount,0,1),
-  angle:clamp(o.angle,-180,180)*Math.PI/180,
-  frequency:clamp(o.frequency,1,18),
-  spread:clamp(o.spread,.05,1),
-  centerX:clamp(o.centerX,0,1),centerY:clamp(o.centerY,0,1)
+  angle:clamp(finite(o.angle,OPTICAL_PARAMS.angle.default),-180,180)*Math.PI/180,
+  frequency:clamp(finite(o.frequency,OPTICAL_PARAMS.frequency.default),1,18),
+  spread:clamp(finite(o.spread,OPTICAL_PARAMS.spread.default),.05,1),
+  centerX:clamp(finite(o.centerX,OPTICAL_PARAMS.centerX.default),0,1),centerY:clamp(finite(o.centerY,OPTICAL_PARAMS.centerY.default),0,1)
  };
 }
 const vertex=`
@@ -53,6 +56,8 @@ uniform vec2 uCenter;
 const float PI=3.141592653589793;
 vec4 sampleImage(vec2 uv){return texture2D(uSource,clamp(uv,vec2(0.001),vec2(0.999)));}
 float luma(vec3 rgb){return dot(rgb,vec3(0.2126,0.7152,0.0722));}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec3 highlight(vec2 uv){vec3 c=sampleImage(uv).rgb;return c*max(0.0,luma(c)-.58);}
 void main(){
  vec2 uv=vUV,delta=uv-uCenter;
  vec2 aspect=vec2(uSize.x/uSize.y,1.0);
@@ -119,6 +124,62 @@ void main(){
   vec2 wedge=dir*(.001+.026*s)*band*a;
   vec3 refracted=vec3(sampleImage(uv+wedge*1.5).r,sampleImage(uv+wedge*.3).g,sampleImage(uv-wedge).b);
   outColor=vec4(refracted,src.a);
+ }else if(uMode<11.5){
+  // Tape tracking, horizontal chroma bandwidth loss and deterministic noise.
+  float frame=floor(phase*24.0),row=floor(uv.y*uSize.y);
+  float tracking=pow(max(0.0,sin(uv.y*22.0+phase*2.0)),24.0);
+  float jitter=(hash(vec2(floor(row/3.0),frame))-.5)*.012*a*s;
+  vec2 p=uv+vec2(jitter+tracking*.035*a,0.0);
+  vec3 base=sampleImage(p).rgb;
+  vec3 smear=(sampleImage(p+vec2(.008*s,0.0)).rgb+sampleImage(p-vec2(.008*s,0.0)).rgb)*.5;
+  vec3 tape=vec3(smear.r,base.g,smear.b);
+  tape+=vec3((hash(vec2(floor(uv.x*uSize.x),row+frame*17.0))-.5)*.16*s);
+  tape*=1.0-.18*tracking;
+  outColor=vec4(mix(src.rgb,clamp(tape,0.0,1.0),a),src.a);
+ }else if(uMode<12.5){
+  vec2 p=(uv-.5)*2.0;
+  vec2 q=p*(1.0+.09*s*dot(p,p));
+  vec2 v=q*.5+.5;
+  float border=step(max(abs(q.x),abs(q.y)),1.0);
+  vec3 crt=sampleImage(v).rgb;
+  float line=.78+.22*sin(v.y*uSize.y*PI);
+  float column=mod(floor(uv.x*uSize.x),3.0);
+  vec3 mask=vec3(.82);
+  if(column<.5)mask.r=1.12;else if(column<1.5)mask.g=1.12;else mask.b=1.12;
+  crt*=line*mask*border*max(.3,1.0-.25*dot(p,p));
+  outColor=vec4(mix(src.rgb,crt,a),src.a);
+ }else if(uMode<13.5){
+  // Ordered 2x2 dither and reduced per-channel precision, not a hardware emulator.
+  float cell=max(1.0,floor(s*5.0));
+  vec2 px=floor(uv*uSize/cell),v=(px+.5)*cell/uSize;
+  float x=mod(px.x,2.0),y=mod(px.y,2.0);
+  float dither=(2.0*x+3.0*y-4.0*x*y+.5)/4.0-.5;
+  float levels=max(2.0,floor(2.0+uFrequency*.7));
+  vec3 color=sampleImage(v).rgb;
+  vec3 reduced=clamp(floor(color*levels+.5+dither)/levels,0.0,1.0);
+  outColor=vec4(mix(src.rgb,reduced,a),src.a);
+ }else if(uMode<14.5){
+  float threshold=.15+.7*s;
+  vec3 solar=mix(src.rgb,1.0-src.rgb,step(vec3(threshold),src.rgb));
+  outColor=vec4(mix(src.rgb,solar,a),src.a);
+ }else if(uMode<15.5){
+  vec3 glow=vec3(0.0);
+  vec2 crossDir=vec2(-dir.y,dir.x);
+  for(int i=1;i<=8;i++){
+   float t=float(i)/8.0;
+   vec2 p=dir*t*(.015+.16*s),q=crossDir*t*(.015+.16*s);
+   glow+=(highlight(uv+p)+highlight(uv-p)+highlight(uv+q)+highlight(uv-q))*(1.0-t*.7)/8.0;
+  }
+  outColor=vec4(clamp(src.rgb+glow*a*1.1,0.0,1.0),src.a);
+ }else if(uMode<16.5){
+  // Spatial repeats only: frame-independent for seeking and deterministic export.
+  vec3 echo=vec3(0.0);
+  for(int i=1;i<=5;i++){
+   float t=float(i);
+   vec2 v=uCenter+delta*(1.0+t*.025*s)+dir*t*.012*s;
+   echo+=sampleImage(v).rgb*(6.0-t)/15.0;
+  }
+  outColor=vec4(mix(src.rgb,echo,a*.85),src.a);
  }
  gl_FragColor=outColor;
 }`;
@@ -174,19 +235,23 @@ function capture(surface){
  software.ctx.drawImage(surface,0,0,width,height);
  return {canvas:software.canvas,width,height};
 }
-function gpuPass(snapshot,settings,time){
+function gpuPass(surface,settings,time){
  const gpu=createGPU();
  if(!gpu)return null;
  const {canvas,gl,program,buffer,texture,uniforms:u}=gpu;
- if(canvas.width!==snapshot.width)canvas.width=snapshot.width;
- if(canvas.height!==snapshot.height)canvas.height=snapshot.height;
+ const w=surface.width,h=surface.height;
+ const limit=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+ if(w>limit||h>limit)return null;
+ if(canvas.width!==w)canvas.width=w;
+ if(canvas.height!==h)canvas.height=h;
  gl.viewport(0,0,canvas.width,canvas.height);
  gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
  const position=gl.getAttribLocation(program,'aPosition');
  gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,snapshot.canvas);
+ if(gpu.textureWidth===w&&gpu.textureHeight===h)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,surface);
+ else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,surface);gpu.textureWidth=w;gpu.textureHeight=h;}
  gl.uniform1i(u.uSource,0);
  gl.uniform2f(u.uSize,canvas.width,canvas.height);
  gl.uniform1f(u.uMode,settings.mode);
@@ -197,6 +262,7 @@ function gpuPass(snapshot,settings,time){
  gl.uniform1f(u.uTime,time);
  gl.uniform2f(u.uCenter,settings.centerX,settings.centerY);
  gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR){gpu.textureWidth=0;gpu.textureHeight=0;return null;}
  return canvas;
 }
 function approximate(ctx,snapshot,type,settings,time){
@@ -226,6 +292,32 @@ function approximate(ctx,snapshot,type,settings,time){
   }
   return;
  }
+ if(type==='vhs'){
+  ctx.globalAlpha=a*.7;
+  for(let i=0;i<24;i++){const y=i*h/24,b=h/24,dx=Math.sin(i*11.7+Math.floor(time*24))*shift;ctx.drawImage(src,0,y,w,b,dx,y,w,b);}
+  ctx.globalAlpha=a*.28;ctx.fillStyle='#000';for(let y=0;y<h;y+=4)ctx.fillRect(0,y,w,1);return;
+ }
+ if(type==='crt'){
+  ctx.globalAlpha=a*.4;ctx.fillStyle='#000';for(let y=0;y<h;y+=3)ctx.fillRect(0,y,w,1);
+  const g=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.25,w/2,h/2,Math.hypot(w,h)*.5);g.addColorStop(0,'transparent');g.addColorStop(1,'#000');ctx.globalAlpha=a*.65;ctx.fillStyle=g;ctx.fillRect(0,0,w,h);return;
+ }
+ if(type==='palette-dither'||type==='solarize'){
+  // Reduced-quality CPU approximation, with exact per-pixel palette/inversion.
+  const work=software.ctx;let pixels;
+  try{pixels=work.getImageData(0,0,w,h);}catch{return;}
+  const data=pixels.data,levels=Math.max(2,Math.floor(2+settings.frequency*.7)),threshold=(.15+.7*settings.spread)*255;
+  for(let i=0;i<data.length;i+=4){
+   const p=i/4,x=p%w,y=Math.floor(p/w),dither=([0,2,3,1][(y%2)*2+x%2]+.5)/4-.5;
+   for(let k=0;k<3;k++){const value=data[i+k];const q=type==='solarize'?(value>=threshold?255-value:value):Math.max(0,Math.min(255,Math.floor(value/255*levels+.5+dither)/levels*255));data[i+k]=value+(q-value)*a;}
+  }
+  work.putImageData(pixels,0,0);ctx.drawImage(src,0,0,w,h);return;
+ }
+ if(type==='starburst'||type==='video-echo'){
+  ctx.globalAlpha=a*.17;ctx.globalCompositeOperation=type==='starburst'?'screen':'source-over';
+  if(type==='starburst')ctx.filter='brightness(.8) blur(2px)';
+  for(let i=1;i<=4;i++){const d=i*shift*.5,dx=Math.cos(settings.angle)*d,dy=Math.sin(settings.angle)*d;ctx.drawImage(src,dx,dy,w,h);if(type==='starburst')ctx.drawImage(src,-dy,dx,w,h);}
+  return;
+ }
  // RGB separation, chromatic aberration and prism fallback
  ctx.globalCompositeOperation='screen';ctx.globalAlpha=a*.28;
  ctx.filter='hue-rotate(95deg)';ctx.drawImage(src,shift,0,w,h);
@@ -234,12 +326,13 @@ function approximate(ctx,snapshot,type,settings,time){
 export function applyOpticalFx(ctx,surface,type,amount=.5,time=0,options={}){
  if(!OPTICAL_TYPES.includes(type)||!ctx||!surface||amount<=0)return false;
  const settings=opticalSettings(type,amount,options);
- let snapshot;
- try{snapshot=capture(surface);}catch(e){console.warn('SUBEHA CUT optical capture unavailable:',e);return false;}
- if(!snapshot)return false;
- let output=null;
- try{output=gpuPass(snapshot,settings,Number(time)||0);}
+ let output=null,snapshot=null;
+ try{output=gpuPass(surface,settings,Number(time)||0);}
  catch(e){gpuBlocked=true;console.warn('SUBEHA CUT optical GPU fallback:',e);}
+ if(!output){
+  try{snapshot=capture(surface);}catch(e){console.warn('SUBEHA CUT optical capture unavailable:',e);return false;}
+  if(!snapshot)return false;
+ }
  ctx.save();
  try{
   ctx.setTransform(1,0,0,1,0,0);

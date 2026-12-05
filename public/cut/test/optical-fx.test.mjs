@@ -13,8 +13,8 @@ function fakeContext(){
   createLinearGradient(){return {addColorStop(){}}},createRadialGradient(){return {addColorStop(){}}},beginPath(){},fillRect(){},stroke(){},moveTo(){},lineTo(){}};
  return {c,copies:()=>copies,level:()=>level};
 }
-test('ten original optical effect categories support independent settings',()=>{
- assert.equal(OPTICAL_TYPES.length,10);
+test('sixteen optical effect categories support independent settings',()=>{
+ assert.equal(OPTICAL_TYPES.length,16);
  for(const type of OPTICAL_TYPES){
   assert.ok(EFFECT_NAMES.includes(type),type);
   assert.ok(FX_TYPES.includes(type),type);
@@ -36,7 +36,7 @@ test('settings clamp invalid or missing properties before reaching shader unifor
  assert.equal(s.frequency,18);assert.equal(s.centerX,0);assert.equal(s.centerY,1);
  assert.ok(Math.abs(s.angle-Math.PI)<1e-9);
  const missing=opticalSettings('chromatic',.5,null);
- assert.equal(missing.centerX,.5);
+ assert.equal(missing.centerX,.5);assert.equal(missing.centerY,.5);assert.equal(missing.frequency,7);assert.equal(missing.spread,.5);assert.equal(missing.angle,0);
 });
 test('effect serialization and animated strength remain independent',()=>{
  const stack=addFx([], 'ripple',.5,'water1');
@@ -47,8 +47,8 @@ test('effect serialization and animated strength remain independent',()=>{
  assert.ok(Math.abs(fxAmountAt(copy[0],1)-.6)<1e-9);
  assert.notEqual(copy[0],stack[0]);
 });
-test('three new looks can be edited as normal independent layers',()=>{
- for(const preset of ['refracted','broadcast','anamorphic']){
+test('six looks can be edited as normal independent layers',()=>{
+ for(const preset of ['refracted','broadcast','anamorphic','tape','retrocomputer','crtmonitor']){
   const result=applyLookToClip({id:'c',fxStack:[]},preset);
   assert.ok(result.fxStack.length>=2);
   for(const row of result.fxStack)assert.ok(FX_TYPES.includes(row.type));
@@ -84,4 +84,17 @@ test('preview and MediaRecorder export both call the same per-layer effect with 
  assert.match(fx,/data-optic-pad/);
  assert.match(fx,/data-optic-key/);
  assert.match(sw,/optical-fx\.mjs/);
+});
+
+test('analog effects append new modes without changing existing saved projects',()=>{
+ assert.equal(opticalSettings('chromatic').mode,1);assert.equal(opticalSettings('prism-shift').mode,10);
+ assert.equal(opticalSettings('vhs').mode,11);assert.equal(opticalSettings('video-echo').mode,16);
+ for(const type of ['vhs','crt','palette-dither','solarize','starburst','video-echo'])assert.equal(addFx([],type,.6,'x')[0].type,type);
+});
+
+test('look presets can be reached from both the FX carousel and navigation',()=>{
+ const fx=readFileSync(resolve(root,'fx-lab.mjs'),'utf8');
+ assert.match(fx,/data-page="looks"/);
+ assert.match(fx,/page==='looks'\)looks\(c\)/);
+ assert.match(fx,/cut-fx-open-looks/);
 });

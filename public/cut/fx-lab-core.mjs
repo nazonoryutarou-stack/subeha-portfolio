@@ -9,7 +9,10 @@ export const FX_LOOKS=Object.freeze({
  synthetic:{name:'人工色彩',grade:{saturation:48,contrast:18,warmth:-28},effects:[['prism',.25],['duotone',.38]]},
  refracted:{name:'屈折する世界',grade:{contrast:16,saturation:38,warmth:-12},effects:[['lenswarp',.45],['chromatic',.35],['halation',.24]]},
  broadcast:{name:'異常放送',grade:{contrast:27,fade:8,saturation:-18},effects:[['rgb',.4],['displace',.28],['scanlines',.35]]},
- anamorphic:{name:'超横長レンズ',grade:{exposure:4,contrast:20,saturation:4},effects:[['anamorphic',.55],['halation',.32],['vignette',.15]]}
+ anamorphic:{name:'超横長レンズ',grade:{exposure:4,contrast:20,saturation:4},effects:[['anamorphic',.55],['halation',.32],['vignette',.15]]},
+ tape:{name:'VHS・ビデオテープ',grade:{contrast:-8,saturation:-15,fade:12},effects:[['vhs',.65],['ghost',.18]]},
+ retrocomputer:{name:'90年代ビデオ合成',grade:{contrast:20,saturation:35},effects:[['palette-dither',.8],['video-echo',.22],['starburst',.24]]},
+ crtmonitor:{name:'ブラウン管モニター',grade:{contrast:10,saturation:8},effects:[['crt',.75],['chromatic',.15]]}
 });
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,Number.isFinite(+x)?+x:0));
 export function buildGradeFilter(grade={}){
