@@ -44,3 +44,37 @@ export function applyOverlayTransform(layer,second,patch){
   else copy.push({time:local,x:layer.x??.5,y:layer.y??.5,scale:layer.scale??.5,rotation:layer.rotation??0,opacity:layer.opacity??1,...patch});
   changed.keyframes=copy.sort((a,b)=>a.time-b.time);return changed;
 }
+
+/* Project-time editing for independent tracks. Media offset is in source seconds.
+ * Changes are pure until the pointer is released. */
+export function timedRange(row,kind){
+ const start=Math.max(0,Number(row.start)||0);
+ const end=kind==='caption'?Math.max(start,Number(row.end)||start):start+Math.max(0,Number(row.duration)||0);
+ return {start,end};
+}
+export function editTimedRange(row,kind,mode,delta,total,sourceDuration=Infinity,snapPoints=[],tolerance=0){
+ const {start,end}=timedRange(row,kind),length=end-start;
+ const limit=Math.max(0,Number(total)||0),min=Math.min(.08,length||.08,limit);
+ const offset=Math.max(0,Number(row.offset)||0);
+ const sourceBound=Number.isFinite(sourceDuration)&&sourceDuration>0;
+ const snap=(v)=>{let best=v,dist=Math.max(0,tolerance);for(const point of snapPoints){const d=Math.abs(point-v);if(Number.isFinite(point)&&d<dist){best=point;dist=d;}}return best;};
+ let a=start,b=end,o=offset;
+ if(mode==='move'){
+  const target=start+delta;
+  const snappedStart=snap(target),snappedEnd=snap(target+length)-length;
+  a=clamp(Math.abs(snappedStart-target)<=Math.abs(snappedEnd-target)&&snappedStart!==target?snappedStart:snappedEnd,0,Math.max(0,limit-length));
+  if(snappedStart===target&&snappedEnd===target)a=clamp(target,0,Math.max(0,limit-length));
+  b=a+length;
+ }else if(mode==='left'){
+  // Expanding media to the left requires unused source frames.
+  const lower=sourceBound?Math.max(0,start-offset):0;
+  a=clamp(snap(start+delta),lower,Math.max(lower,end-min));
+  if(sourceBound)o=offset+a-start;
+ }else if(mode==='right'){
+  const upper=sourceBound?Math.min(limit,start+Math.max(0,sourceDuration-offset)):limit;
+  b=clamp(snap(end+delta),Math.min(upper,start+min),Math.max(0,upper));
+ }
+ const patch=kind==='caption'?{start:a,end:b}:{start:a,duration:Math.max(0,b-a)};
+ if(sourceBound&&mode==='left')patch.offset=Math.max(0,o);
+ return patch;
+}
