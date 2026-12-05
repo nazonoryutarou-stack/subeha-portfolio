@@ -7,7 +7,8 @@ import {drawIncomingTransition,outgoingTransitionAlpha} from './transition-visua
 import {applyEffect} from './effects.mjs';
 import {clipTransform} from './keyframes.mjs';
 import {rampPlaybackRate} from './speed-ramp.mjs';
-import {normalizeExportSettings,supportedRecorderType} from './export-settings.mjs';
+import {normalizeExportSettings,supportedRecorderTypes} from './export-settings.mjs';
+import {attachMixerTracks,stopExportTracks,activeExport,stopSessionRecorder,exportFrameGap,createExportRecorder} from './export-session.mjs';
 import {styleForText} from './text-styles.mjs';
 import {buildGradeFilter,fxAmountAt} from './fx-lab-core.mjs';
 import {composedFilterStack} from './filter-stack.mjs';
@@ -25,12 +26,12 @@ let db=null, audioCtx=null, mixer=null, videoNode=null, musicNode=null, toastTim
 const renderHooks=[];
 const sourceFrameHooks=[];
 const history={undo:[],redo:[],current:null};
-let bootstrapped=false, saveRevision=0, exportSession=null;
+let bootstrapped=false, saveRevision=0, exportSession=null, pendingSnapshot=null;
 
 function toast(message){const box=$('snackbar');box.textContent=message;box.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('visible'),3200);}
 function fail(error){console.error(error);toast(error?.message||String(error));}
 function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window))return reject(new Error('IndexedDB非対応'));const req=indexedDB.open('subeha-cut-assets',1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('files'))d.createObjectStore('files');if(!d.objectStoreNames.contains('projects'))d.createObjectStore('projects');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-function idbPut(store,key,value){if(!db)return Promise.resolve();return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+function idbPut(store,key,value){if(!db)return Promise.reject(new Error('端末の保存領域が利用できません'));return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error||new Error('保存処理が中断されました'));});}
 function idbGet(store,key){if(!db)return Promise.resolve(null);return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readonly');const req=tx.objectStore(store).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
 function idbDelete(store,key){if(!db)return Promise.resolve();return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).delete(key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
 function saveIndicator(message,level='ok'){const el=$('save-indicator');if(el){el.textContent=message;el.dataset.state=level;}}
@@ -42,16 +43,23 @@ function save(){
  history.current=snap;
  window.dispatchEvent(new Event('subeha-cut-change'));
  clearTimeout(state.pendingSave);
- const revision=++saveRevision;
+ pendingSnapshot={snap,revision:++saveRevision};
  saveIndicator('保存中…','pending');
- state.pendingSave=setTimeout(async()=>{
-  try{
-   if(!db)throw new Error('自動保存を利用できません');
-   await idbPut('projects','current',JSON.parse(snap));
-   if(revision===saveRevision)saveIndicator('自動保存済み');
-  }catch(e){if(revision===saveRevision){saveIndicator('保存失敗','error');toast('自動保存できません。素材を含めて保存してください。');}console.warn('autosave',e);}
- },350);
+ state.pendingSave=setTimeout(flushProjectSave,350);
 }
+async function flushProjectSave(){
+ clearTimeout(state.pendingSave);state.pendingSave=null;
+ const job=pendingSnapshot;if(!job)return;
+ pendingSnapshot=null;
+ try{
+  await idbPut('projects','current',JSON.parse(job.snap));
+  if(job.revision===saveRevision)saveIndicator('自動保存済み');
+ }catch(e){
+  if(job.revision===saveRevision){pendingSnapshot=job;saveIndicator('保存失敗','error');toast('自動保存できません。素材を含めて保存してください。');}
+  console.warn('autosave',e);
+ }
+}
+
 const fileObjects=[];
 function videoProbe(url){return new Promise((resolve,reject)=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{resolve({duration:Number.isFinite(v.duration)&&v.duration>0?v.duration:0,width:v.videoWidth,height:v.videoHeight});v.removeAttribute('src');v.load();};v.onerror=()=>reject(new Error('動画を開けませんでした。形式をご確認ください'));v.src=url;});}
 function audioProbe(url){return new Promise((resolve,reject)=>{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>{resolve({duration:Number.isFinite(a.duration)?a.duration:0});a.removeAttribute('src');a.load();};a.onerror=()=>reject(new Error('音声を読み込めませんでした'));a.src=url;});}
@@ -110,7 +118,7 @@ async function restore(){
  try{
    db=await openDB(); const project=await idbGet('projects','current');
    if(project?.clips && Array.isArray(project.clips)){
-     state.project={name:project.name||'UNTITLED 01',ratio:RATIOS[project.ratio]?project.ratio:'9:16',fit:project.fit==='contain'?'contain':'cover',backgroundColor:project.backgroundColor||'#07080b',blurBackground:!!project.blurBackground,clips:[],texts:Array.isArray(project.texts)?project.texts:[],overlays:Array.isArray(project.overlays)?project.overlays:[],music:project.music||null,audioTracks:Array.isArray(project.audioTracks)?project.audioTracks:[],cgScenes:Array.isArray(project.cgScenes)?project.cgScenes:[],stockCredits:Array.isArray(project.stockCredits)?project.stockCredits:[],analysisMarkers:Array.isArray(project.analysisMarkers)?project.analysisMarkers:[],editBranches:Array.isArray(project.editBranches)?project.editBranches:[],editBranches:[],captions:Array.isArray(project.captions)?project.captions:[],captionStyle:project.captionStyle||null,captionEnabled:project.captionEnabled!==false,exportSettings:{preset:normalizeExportSettings(project.exportSettings).preset,format:normalizeExportSettings(project.exportSettings).format}};
+     state.project={name:project.name||'UNTITLED 01',ratio:RATIOS[project.ratio]?project.ratio:'9:16',fit:project.fit==='contain'?'contain':'cover',backgroundColor:project.backgroundColor||'#07080b',blurBackground:!!project.blurBackground,clips:[],texts:Array.isArray(project.texts)?project.texts:[],overlays:Array.isArray(project.overlays)?project.overlays:[],music:project.music||null,audioTracks:Array.isArray(project.audioTracks)?project.audioTracks:[],cgScenes:Array.isArray(project.cgScenes)?project.cgScenes:[],stockCredits:Array.isArray(project.stockCredits)?project.stockCredits:[],analysisMarkers:Array.isArray(project.analysisMarkers)?project.analysisMarkers:[],editBranches:Array.isArray(project.editBranches)?project.editBranches:[],voiceCredits:Array.isArray(project.voiceCredits)?project.voiceCredits:[],captions:Array.isArray(project.captions)?project.captions:[],captionStyle:project.captionStyle||null,captionEnabled:project.captionEnabled!==false,exportSettings:{preset:normalizeExportSettings(project.exportSettings).preset,format:normalizeExportSettings(project.exportSettings).format}};
      const ids=new Set(projectAssetIds(project));
      for(const id of ids){try{const item=await idbGet('files',id);if(item?.blob)await buildAsset(id,item.blob,item.type,item.name);}catch(e){console.warn('restore file',id,e);}}
      state.project.clips=project.clips.filter(c=>state.assets.has(c.assetId));state.project.overlays=state.project.overlays.filter(o=>state.assets.has(o.assetId));state.project.audioTracks=state.project.audioTracks.filter(o=>state.assets.has(o.assetId));state.project.cgScenes=state.project.cgScenes.filter(o=>state.assets.has(o.modelAssetId));
@@ -119,6 +127,7 @@ async function restore(){
      state.selectedClip=state.project.clips[0]?.id||null;
    }
  }catch(e){console.warn('Project storage unavailable',e);toast('この環境では自動保存できません');}
+ [canvas.width,canvas.height]=RATIOS[state.project.ratio]||RATIOS['9:16'];
  history.undo=[];history.redo=[];history.current=JSON.stringify(state.project);refreshAll();await positionMedia();saveIndicator(db?'自動保存済み':'自動保存不可',db?'ok':'error');
 }
 function selectedClip(){return state.project.clips.find(c=>c.id===state.selectedClip)||null;}
@@ -248,7 +257,7 @@ function draw(){
   drawAnimatedTitle(ctx,canvas,t,state.current-t.start);
  }
 }
-function seek(value){state.current=clampTime(value,state.project.clips);state.lastFrame=performance.now();positionMedia().catch(fail);syncMusic();updateTimecode();}
+function seek(value){if(state.recording)return;state.current=clampTime(value,state.project.clips);state.lastFrame=performance.now();positionMedia().catch(fail);syncMusic();updateTimecode();}
 function syncMusic(){const m=state.project.music,a=m&&state.assets.get(m.assetId);if(!a)return;
  bgm.volume=audioCtx?1:m.volume;
  if(musicNode)musicNode.gain.value=m.volume;
@@ -277,10 +286,12 @@ async function play(){
 function animationLoop(timestamp){
  const lastFrame=state.lastFrame||timestamp;state.lastFrame=timestamp;
  if(state.playing){
+   if(state.recording&&exportSession&&exportFrameGap(exportSession.lastFrame,timestamp)){abortExport('画面更新が長時間停止しました。動画は保存していません。');raf=requestAnimationFrame(animationLoop);return;}
+   if(state.recording&&exportSession)exportSession.lastFrame=timestamp;
    state.current=advanceTimeline({current:state.current,lastTimestamp:lastFrame,timestamp,anchor:state.exportClockStart,recording:state.recording,duration:duration(state.project.clips)});
    if(state.current>=duration(state.project.clips)){
      state.current=duration(state.project.clips);state.playing=false;media.pause();bgm.pause();transMedia.pause();
-     if(state.recording&&state.recorder?.state!=='inactive')setTimeout(()=>state.recorder?.state==='recording'&&state.recorder.stop(),100);
+     if(state.recording&&exportSession){const session=exportSession;session.stopTimer=setTimeout(()=>{if(activeExport(session,exportSession))try{stopSessionRecorder(session);}catch(e){abortExport(e.message);}},100);}
    }else{
      const at=locate(state.project.clips,state.current);
      if(at && state.activeClip!==at.clip.id)positionMedia().catch(fail);else syncTransitionMedia(at);
@@ -301,84 +312,95 @@ function animationLoop(timestamp){
 }
 function finishExport(session){
  if(!session||session.finished)return;
- session.finished=true;
- state.recording=false;state.playing=false;state.exportClockStart=null;state.recorder=null;
- if(exportSession===session)exportSession=null;
+ session.finished=true;clearTimeout(session.stopTimer);clearTimeout(session.abortTimer);
+ stopExportTracks(session.stream);
+ try{session.wakeLock?.release().catch(()=>{});}catch{}
+ if(exportSession!==session)return;
+ exportSession=null;state.recording=false;state.playing=false;state.exportClockStart=null;state.recorder=null;
  $('export-open').disabled=false;$('export-secondary').disabled=false;
  $('export-progress').hidden=true;
- for(const track of session.stream?.getTracks()||[])try{track.stop();}catch{}
- try{state.wakeLock?.release().catch(()=>{});}catch{}
- state.wakeLock=null;
- media.pause();bgm.pause();transMedia.pause();updateTimecode();
+ media.pause();bgm.pause();transMedia.pause();
+ state.current=clampTime(session.originalTime,state.project.clips);state.activeClip=null;
+ updateTimecode();positionMedia().catch(fail);
 }
-function cancelExport(){
+function abortExport(reason='書き出しを中止しました。動画は保存していません。'){
  const session=exportSession;
  if(!session||session.finished)return;
  session.canceled=true;state.playing=false;
  media.pause();bgm.pause();transMedia.pause();
- $('progress-text').textContent='書き出しを中止しています…';
- $('export-cancel').disabled=true;
- try{
-  if(session.recorder?.state==='recording'||session.recorder?.state==='paused')session.recorder.stop();
-  else if(!session.recorder||session.recorder.state==='inactive'){
-   finishExport(session);toast('書き出しを中止しました。');
-  }
- }catch(e){finishExport(session);toast('書き出しを中止しました。');console.warn('export cancel',e);}
+ $('progress-text').textContent='書き出しを中止しています…';$('export-cancel').disabled=true;
+ $('export-last-report').textContent=reason;$('export-last-report').hidden=false;toast(reason);
+ try{if(stopSessionRecorder(session)){session.abortTimer=setTimeout(()=>finishExport(session),2000);return;}}catch(e){console.warn('export abort',e);}
+ finishExport(session);
 }
+function cancelExport(){abortExport();}
 async function exportMovie(){
  if(state.recording)return;
  const d=duration(state.project.clips);
  if(!d){toast('先に動画または画像を取り込んでください');return;}
  if(d>180){toast('この版では180秒を超える動画を安全に書き出せません。短くしてから保存してください');return;}
+ if(document.hidden){toast('画面を表示した状態で書き出してください');return;}
  if(typeof MediaRecorder==='undefined'||!canvas.captureStream){toast('このブラウザは動画書き出しに非対応です');return;}
  const options=normalizeExportSettings(state.project.exportSettings);
- const type=supportedRecorderType(MediaRecorder,options.format);
- if(!type){toast('対応する動画形式がありません');return;}
- const session={canceled:false,failed:false,finished:false,stream:null,recorder:null};
+ const types=supportedRecorderTypes(MediaRecorder,options.format);
+ if(!types.length){toast('対応する動画形式がありません');return;}
+ const session={canceled:false,failed:false,finished:false,stream:null,recorder:null,originalTime:state.current,lastFrame:null,wakeLock:null};
  exportSession=session;state.recording=true;
  $('export-progress').hidden=false;$('progress-text').textContent='動画を準備しています…';$('progress-bar').style.width='0%';
  $('export-cancel').disabled=false;$('export-open').disabled=true;$('export-secondary').disabled=true;
  $('export-last-report').hidden=true;
+ setPanel('export');
  try{
-  if(state.playing){state.playing=false;media.pause();bgm.pause();transMedia.pause();}
-  seek(0);await positionMedia();draw();audioReady();if(audioCtx)await audioCtx.resume();
-  if(session.canceled){finishExport(session);return;}
+  state.playing=false;media.pause();bgm.pause();transMedia.pause();
+  if(navigator.wakeLock?.request){
+   const lock=await navigator.wakeLock.request('screen').catch(()=>null);
+   if(!activeExport(session,exportSession)){if(lock)await lock.release().catch(()=>{});return;}
+   session.wakeLock=lock;
+  }
+  state.current=0;state.activeClip=null;await positionMedia();
+  if(!activeExport(session,exportSession))return;
+  const first=locate(state.project.clips,0),asset=assetOf(first?.clip);
+  if(!asset)throw Error('最初の素材が見つかりません');
+  if(asset.type==='video'){
+   const deadline=performance.now()+7000;
+   while((media.readyState<2||media.seeking)&&performance.now()<deadline){
+    await new Promise(resolve=>setTimeout(resolve,50));
+    if(!activeExport(session,exportSession))return;
+   }
+   if(media.readyState<2||media.seeking)throw Error('最初の動画フレームを準備できませんでした');
+  }
+  draw();audioReady();if(audioCtx)await audioCtx.resume();
+  if(!activeExport(session,exportSession))return;
   const stream=canvas.captureStream(options.fps);session.stream=stream;
-  if(mixer){for(const track of mixer.stream.getAudioTracks())stream.addTrack(track);}
-  const recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:options.videoBitsPerSecond,audioBitsPerSecond:options.audioBitsPerSecond});
+  attachMixerTracks(stream,mixer);
+  const {recorder,type}=createExportRecorder(MediaRecorder,stream,types,{videoBitsPerSecond:options.videoBitsPerSecond,audioBitsPerSecond:options.audioBitsPerSecond});
   session.recorder=recorder;state.recorder=recorder;
   const chunks=[];
-  recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
-  recorder.onerror=e=>{session.failed=true;console.error('MediaRecorder',e);try{if(recorder.state!=='inactive')recorder.stop();}catch{};};
+  recorder.ondataavailable=e=>{if(e.data?.size&&activeExport(session,exportSession))chunks.push(e.data);};
+  recorder.onerror=e=>{console.error('MediaRecorder',e);if(exportSession===session&&!session.finished)abortExport('動画の記録に失敗しました。形式・画質・空き容量をご確認ください。');};
   recorder.onstop=async()=>{
    try{
-    if(session.canceled){toast('書き出しを中止しました。動画は保存していません。');return;}
-    if(session.failed)throw new Error('動画の記録に失敗しました。形式・容量・端末の空き領域をご確認ください。');
+    if(!activeExport(session,exportSession))return;
     if(!chunks.length)throw new Error('記録データが空です。別の画質または形式を試してください。');
     const blob=new Blob(chunks,{type:recorder.mimeType||type});
     const check=await inspectEncodedBlob(blob,recorder.mimeType||type);
+    if(!activeExport(session,exportSession))return;
+    if(!check.detectedContainer)throw Error('記録ファイルの形式を確認できませんでした');
     const ext=check.extension;
     const url=URL.createObjectURL(blob),link=document.createElement('a');
-    link.href=url;link.download=safeName(state.project.name)+'-'+new Date().toISOString().slice(0,10)+'.'+ext;
+    link.href=url;link.download=safeName(state.project.name)+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     const details=check.video+' / '+check.audio;
     $('export-last-report').textContent=`保存: ${ext.toUpperCase()} (${(blob.size/1024/1024).toFixed(1)}MB) · 映像 ${check.video} · 音声 ${check.audio}。`+' '+exportNotice(check,options.format);
-    $('export-last-report').hidden=false;
-    toast('動画を保存しました。形式: '+ext.toUpperCase()+'／'+details);
-   }catch(e){fail(e);$('export-last-report').textContent='保存に失敗しました: '+e.message;$('export-last-report').hidden=false;}
+    $('export-last-report').hidden=false;toast('動画を保存しました。形式: '+ext.toUpperCase()+'／'+details);
+   }catch(e){if(activeExport(session,exportSession)){fail(e);$('export-last-report').textContent='保存に失敗しました: '+e.message;$('export-last-report').hidden=false;}}
    finally{finishExport(session);}
   };
   recorder.start(500);
-  state.current=0;state.playing=true;state.exportClockStart=performance.now();state.lastFrame=state.exportClockStart;
-  await positionMedia();syncMusic();
-  if(navigator.wakeLock?.request)state.wakeLock=await navigator.wakeLock.request('screen').catch(()=>null);
-  toast('動画を保存中です。画面を閉じないでください。');setPanel('export');
- }catch(e){
-  session.failed=true;
-  if(session.recorder?.state==='recording')try{session.recorder.stop();}catch{}
-  finishExport(session);fail(e);
-  $('export-last-report').textContent='書き出しに失敗しました: '+e.message;$('export-last-report').hidden=false;
- }
+  state.current=0;state.playing=true;state.exportClockStart=performance.now();state.lastFrame=state.exportClockStart;session.lastFrame=state.exportClockStart;
+  await positionMedia();if(!activeExport(session,exportSession))return;syncMusic();
+  toast('動画を保存中です。画面を閉じないでください。');
+ }catch(e){if(exportSession===session&&!session.finished)abortExport('書き出しに失敗しました: '+e.message);}
 }
 function exportProject(){const blob=new Blob([JSON.stringify({...state.project,note:'編集メタデータのみ。動画・画像・音声ファイルは含まれません。'},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=safeName(state.project.name)+'-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('編集情報JSONを書き出しました（素材は含みません）');}
 function updateClip(fn){const c=selectedClip();if(!c||state.recording)return;fn(c);state.current=clampTime(state.current,state.project.clips);save();refreshAll();positionMedia().catch(fail);}
@@ -412,7 +434,14 @@ function bind(){
  $('export-open').addEventListener('click',()=>{setPanel('export');document.querySelector('.tools-shell').scrollIntoView({behavior:'smooth'});});
  $('export-secondary').addEventListener('click',exportMovie);$('export-cancel').addEventListener('click',cancelExport);$('backup-project').addEventListener('click',exportProject);$('project-save').addEventListener('click',exportProject);
  $('new-project').addEventListener('click',async()=>{if(!confirm('新規プロジェクトを開始しますか？ 現在の編集内容は上書きされます。'))return;state.playing=false;media.pause();bgm.pause();transMedia.pause();state.project={name:'UNTITLED '+String(Math.floor(Math.random()*90+10)),ratio:'9:16',fit:'cover',backgroundColor:'#07080b',blurBackground:false,clips:[],texts:[],overlays:[],music:null,audioTracks:[],cgScenes:[],stockCredits:[],analysisMarkers:[],editBranches:[],captions:[],captionStyle:null,captionEnabled:true,exportSettings:{preset:'standard',format:'auto'}};state.selectedClip=null;state.selectedText=null;state.activeClip=null;state.current=0;setRatio('9:16');save();refreshAll();});
- window.addEventListener('pagehide',()=>{if(state.recording)console.warn('Export interrupted by pagehide');});
+ // Block edits during real-time capture, but keep the cancel button usable.
+ const lockEdit=e=>{
+  if(!state.recording||e.target?.closest?.('#export-cancel'))return;
+  e.preventDefault();e.stopImmediatePropagation();
+ };
+ for(const type of ['pointerdown','click','input','change','keydown','drop'])document.addEventListener(type,lockEdit,true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){flushProjectSave();if(state.recording)abortExport('画面が非表示になったため書き出しを中止しました。編集内容は保持されます。');}});
+ window.addEventListener('pagehide',()=>{flushProjectSave();if(state.recording)abortExport('ページを閉じたため書き出しを中止しました。');});
 }
 
 function loadProjectSnapshot(snapshot){
@@ -427,9 +456,9 @@ function loadProjectSnapshot(snapshot){
  if(p.music){bgm.src=state.assets.get(p.music.assetId).url;bgm.load();}else{bgm.removeAttribute('src');bgm.load();}
  setRatio(RATIOS[p.ratio]?p.ratio:'9:16');save();refreshAll();seek(0);
 }
-function applyHistory(snapshot){state.playing=false;media.pause();bgm.pause();transMedia.pause();state.project=JSON.parse(snapshot);state.selectedClip=state.project.clips[0]?.id||null;state.selectedText=null;state.activeClip=null;state.current=0;state.project.overlays ||= [];state.project.audioTracks ||= [];state.project.cgScenes ||= [];if(state.project.music&&state.assets.has(state.project.music.assetId)){bgm.src=state.assets.get(state.project.music.assetId).url;bgm.load();}else {bgm.removeAttribute('src');bgm.load();}refreshAll();positionMedia().catch(fail);save();}
-function undo(){if(!history.undo.length)return toast('戻す操作がありません');history.redo.push(history.current);history.current=history.undo.pop();applyHistory(history.current);}
-function redo(){if(!history.redo.length)return toast('やり直す操作がありません');history.undo.push(history.current);history.current=history.redo.pop();applyHistory(history.current);}
+function applyHistory(snapshot){state.playing=false;media.pause();bgm.pause();transMedia.pause();state.project=JSON.parse(snapshot);state.selectedClip=state.project.clips[0]?.id||null;state.selectedText=null;state.activeClip=null;state.current=0;state.project.overlays ||= [];state.project.audioTracks ||= [];state.project.cgScenes ||= [];[canvas.width,canvas.height]=RATIOS[state.project.ratio]||RATIOS['9:16'];if(state.project.music&&state.assets.has(state.project.music.assetId)){bgm.src=state.assets.get(state.project.music.assetId).url;bgm.load();}else {bgm.removeAttribute('src');bgm.load();}refreshAll();positionMedia().catch(fail);save();}
+function undo(){if(state.recording)return;if(!history.undo.length)return toast('戻す操作がありません');history.redo.push(history.current);history.current=history.undo.pop();applyHistory(history.current);}
+function redo(){if(state.recording)return;if(!history.redo.length)return toast('やり直す操作がありません');history.undo.push(history.current);history.current=history.redo.pop();applyHistory(history.current);}
 window.__subehaSaveAsset=async(id,file,type,name)=>idbPut('files',id,{blob:file,type,name});
 window.__subehaCut={state,canvas,ctx,buildAsset,seek,save,refreshAll,refreshTimeline,draw,selectedClip,updateClip,setPanel,renderHooks,sourceFrameHooks,toast,newID,assetOf,undo,redo,duration,locate,spans,renderBaseClip,getAudioGraph:()=>{audioReady();return {audioCtx,mixer};},loadProjectSnapshot,setRatio};
 async function init(){bind();setRatio('9:16');setPanel('clips');try{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))await navigator.serviceWorker.register('./sw.js');}catch(e){console.warn('Service worker',e);}await restore();bootstrapped=true;window.dispatchEvent(new Event('subeha-cut-ready'));requestAnimationFrame(animationLoop);}
