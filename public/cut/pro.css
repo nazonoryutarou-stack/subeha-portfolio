@@ -128,3 +128,10 @@ body{background:#0b0c10!important;font-size:13px}
 #vr-preview{display:block;max-width:100%;max-height:300px;width:auto;height:auto;touch-action:none;cursor:crosshair;object-fit:contain}
 #vr-status{color:#c1e5d6;min-height:24px}
 #pro-content #vr-quality{background:#18191f;color:#fafafa;border:1px solid #4f535e;border-radius:6px;min-height:35px}
+
+.pro-composite-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px;margin:6px 0 12px}
+.pro-composite-choices button{min-height:40px;border-radius:8px}
+.pro-composite-choices button.selected{outline:2px solid #ff5970;outline-offset:-2px}
+.pro-composite-details{margin:8px 0;padding:8px 0;border-top:1px solid #555}
+.pro-composite-details summary{cursor:pointer;padding:8px 0}
+#pro-key-sample-view{display:block;max-width:100%;max-height:30dvh;width:auto;height:auto;margin:6px auto;touch-action:manipulation;cursor:crosshair;border:1px solid #777;border-radius:6px}
