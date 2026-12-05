@@ -135,13 +135,13 @@ async function importOverlay(files){
   for(const file of files){let type=file.type.startsWith('image/')?'image':file.type.startsWith('video/')?'video':null;if(!type)continue;
     const id=newID();try{let asset=await buildAsset(id,file,type,file.name);const layer={id:newID(),assetId:id,start:state.current,duration:type==='video'?Math.min(asset.duration,5):3,x:.5,y:.5,scale:.48,rotation:0,opacity:1,blend:'normal',mask:'rect',keyframes:[]};
       state.project.overlays ||= [];state.project.overlays.push(layer);selectedOverlay=layer.id;
-      if(type==='video')makeOverlayVideo(asset);
+      if(type==='video')makeOverlayVideo(asset,layer.id);
       if(window.__subehaSaveAsset) await window.__subehaSaveAsset(id,file,type,file.name);
     }catch(e){console.error(e);toast('レイヤー追加に失敗しました');}
   }
   save();renderTimeline();closeDrawer();draw();toast('素材を重ねました。指で動かせます。');
 }
-function makeOverlayVideo(asset){let v=playbackVideos.get(asset.id);if(v)return v;v=document.createElement('video');v.src=asset.url;v.muted=true;v.playsInline=true;v.preload='auto';playbackVideos.set(asset.id,v);return v;}
+function makeOverlayVideo(asset,layerId){const key=layerId||asset.id;let v=playbackVideos.get(key);if(v&&v.dataset.assetId===asset.id)return v;if(v){v.pause();v.removeAttribute('src');v.load();}v=document.createElement('video');v.src=asset.url;v.dataset.assetId=asset.id;v.muted=true;v.playsInline=true;v.preload='auto';playbackVideos.set(key,v);return v;}
 function keyframeValue(layer,t){
   const points=(layer.keyframes||[]).slice().sort((a,b)=>a.time-b.time);const base={x:layer.x,y:layer.y,scale:layer.scale,opacity:layer.opacity,rotation:layer.rotation};
   if(!points.length)return base;if(t<=points[0].time)return {...base,...points[0]};
@@ -197,13 +197,15 @@ function effectivePosition(layer,props){
 }
 function renderLayers(){
   const W=canvas.width,H=canvas.height;
-  for(const layer of state.project.overlays||[]){
+  const layers=state.project.overlays||[],ids=new Set(layers.map(l=>l.id)),activeVideos=new Set();
+  for(const [id,v] of playbackVideos)if(!ids.has(id)){v.pause();v.removeAttribute('src');v.load();playbackVideos.delete(id);}
+  for(const layer of layers){
     if(layer.visible===false)continue;
     const local=state.current-layer.start;if(local<0||local>layer.duration)continue;
     const asset=state.assets.get(layer.assetId);if(!asset)continue;
     let view=asset.image;
     if(asset.type==='video'){
-      const v=makeOverlayVideo(asset);view=v;
+      const v=makeOverlayVideo(asset,layer.id);activeVideos.add(layer.id);view=v;
       const target=clamp(local+(Number(layer.offset)||0),0,Math.max(0,(asset.duration||local)-.001));
       if(v.readyState>=1&&Math.abs(v.currentTime-target)>.15)try{v.currentTime=target;}catch{}
       if(state.playing&&v.paused)v.play().catch(()=>{});
@@ -218,6 +220,7 @@ function renderLayers(){
     ctx.translate(props.x*W,props.y*H);ctx.rotate(props.rotation*Math.PI/180);
     if(layer.pipStyle)drawPipFrame(ctx,rendered,w,h,layer.pipStyle,W);else ctx.drawImage(rendered,-w/2,-h/2,w,h);ctx.restore();
   }
+  for(const [id,v] of playbackVideos)if(!activeVideos.has(id)&&!v.paused)v.pause();
 }
 function renderAudioTimeline(d){
   let host=$('pro-audio-tracks');
@@ -324,7 +327,7 @@ async function restoreArchive(file){
     const loaded=remapProjectAssets(project,idMap);
     for(const a of assets){const id=idMap.get(a.id);await buildAsset(id,a.blob,a.type,a.name);await window.__subehaSaveAsset(id,a.blob,a.type,a.name);}
     api.loadProjectSnapshot(loaded);selectedOverlay=null;selectedAudio=null;selectedCue=null;
-    for(const a of assets)if(a.type==='video')makeOverlayVideo(state.assets.get(idMap.get(a.id)));
+    for(const layer of loaded.overlays||[]){const asset=state.assets.get(layer.assetId);if(asset?.type==='video')makeOverlayVideo(asset,layer.id);}
     renderTimeline();audioEngine.sync();showPanel('project');toast('素材と編集情報を復元しました');
   }catch(err){console.error(err);toast('復元失敗: '+err.message);}
 }
@@ -619,7 +622,7 @@ function mount(){
   projectSave.setAttribute('aria-label','素材を含めたプロジェクトを保存');
   projectSave.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();saveArchive();},{capture:true});
   canvas.addEventListener('pointerdown',onCanvasPoint);
-  for(const layer of state.project.overlays){const a=state.assets.get(layer.assetId);if(a?.type==='video')makeOverlayVideo(a);}
+  for(const layer of state.project.overlays){const a=state.assets.get(layer.assetId);if(a?.type==='video')makeOverlayVideo(a,layer.id);}
   renderHooks.push(renderLayers);
   renderHooks.push(({ctx,canvas,state})=>drawCaptions(ctx,canvas,state.project,state.current));
   window.addEventListener('subeha-cut-change',()=>{requestAnimationFrame(renderTimeline);});
