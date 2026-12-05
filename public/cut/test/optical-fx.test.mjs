@@ -91,3 +91,10 @@ test('analog effects append new modes without changing existing saved projects',
  assert.equal(opticalSettings('vhs').mode,11);assert.equal(opticalSettings('video-echo').mode,16);
  for(const type of ['vhs','crt','palette-dither','solarize','starburst','video-echo'])assert.equal(addFx([],type,.6,'x')[0].type,type);
 });
+
+test('look presets can be reached from both the FX carousel and navigation',()=>{
+ const fx=readFileSync(resolve(root,'fx-lab.mjs'),'utf8');
+ assert.match(fx,/data-page="looks"/);
+ assert.match(fx,/page==='looks'\)looks\(c\)/);
+ assert.match(fx,/cut-fx-open-looks/);
+});
