@@ -675,7 +675,7 @@ function mount(){
   projectSave.title='素材を含めたプロジェクトを保存';
   projectSave.setAttribute('aria-label','素材を含めたプロジェクトを保存');
   projectSave.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();saveArchive();},{capture:true});
-  maskEditor=mountMaskEditor({state,canvas,stage:$('preview-stage'),getLayer:selectedLayer,getBox:layer=>{const asset=state.assets.get(layer.assetId);if(!asset)return null;const props=effectivePosition(layer,keyframeValue(layer,state.current-layer.start)),w=canvas.width*props.scale,h=w*(asset.height||1)/(asset.width||1);return w>0&&h>0?{x:props.x*canvas.width,y:props.y*canvas.height,w,h,rotation:props.rotation||0}:null;},draw,commit:draft=>changeLayer(layer=>Object.assign(layer,draft)),onClose:()=>{editMode=null;if(!state.recording&&!state.playing&&selectedLayer())showPanel('mask');},toast});
+  maskEditor=mountMaskEditor({state,canvas,stage:$('preview-stage'),getLayer:selectedLayer,getBox:layer=>{const asset=state.assets.get(layer.assetId);if(!asset)return null;const props=effectivePosition(layer,keyframeValue(layer,state.current-layer.start)),w=canvas.width*props.scale,h=w*(asset.height||1)/(asset.width||1);return w>0&&h>0?{x:props.x*canvas.width,y:props.y*canvas.height,w,h,rotation:props.rotation||0}:null;},draw,commit:draft=>changeLayer(layer=>Object.assign(layer,draft)),onClose:(ok,reopen)=>{editMode=null;if(reopen&&!state.recording&&!state.playing&&selectedLayer())showPanel('mask');},toast});
   canvas.addEventListener('pointerdown',onCanvasPoint);
   for(const layer of state.project.overlays){const a=state.assets.get(layer.assetId);if(a?.type==='video')makeOverlayVideo(a,layer.id);}
   renderHooks.push(renderLayers);
