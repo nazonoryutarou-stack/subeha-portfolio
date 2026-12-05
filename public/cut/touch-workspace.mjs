@@ -321,7 +321,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    const fxHandle=e.target.closest('[data-fx-trim]'),fxPill=e.target.closest('[data-effect-id]');
    if(fxHandle&&fxPill){
     const row=spans(state.project.clips).find(x=>x.clip.id===fxPill.dataset.effectClip);
-    const fx=row?.clip?.fxStack?.find(x=>x.id===fxPill.dataset.effectId);if(!fx)return;
+    const fx=row?.clip?.fxStack?.find(x=>x.id===fxPill.dataset.effectId);if(!fx){activePointer=null;return;}
     e.preventDefault();e.stopPropagation();dragging=true;
     const start=Math.max(0,Number(fx.start)||0);
     const end=Number.isFinite(Number(fx.end))&&Number(fx.end)>start?Number(fx.end):row.length;
@@ -331,7 +331,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    const card=e.target.closest('[data-clip-id]');
    const handle=e.target.closest('[data-trim-edge]');
    if(handle&&card){
-     const clip=state.project.clips.find(c=>c.id===card.dataset.clipId);if(!clip)return;
+     const clip=state.project.clips.find(c=>c.id===card.dataset.clipId);if(!clip){activePointer=null;return;}
      e.preventDefault();e.stopPropagation();dragging=true;
      const snapshot={...clip},edge=handle.dataset.trimEdge,pointer=e.pointerId,startX=e.clientX,asset=state.assets.get(clip.assetId);
      scroller.setPointerCapture(pointer);dragData={mode:'trim',clip,snapshot,edge,startX,assetSeconds:asset?.type==='image'?180:asset?.duration||Infinity};
@@ -453,7 +453,8 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  scroller.addEventListener('pointerup',finishDrag);
  scroller.addEventListener('pointercancel',finishDrag);
  scroller.addEventListener('lostpointercapture',finishDrag);
- scroller.addEventListener('pointerleave',()=>{if(longTimer){clearTimeout(longTimer);longTimer=null;}});
+ scroller.addEventListener('pointerleave',e=>{if(!dragging&&activePointer===e.pointerId)finishDrag({pointerId:e.pointerId,type:'pointercancel'});});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&activePointer!==null)finishDrag({pointerId:activePointer,type:'pointercancel'});});
  let previousTouchDistance=0,previousZoom=0;
  scroller.addEventListener('touchstart',e=>{
    if(e.touches.length===2){if(activePointer!==null)finishDrag({pointerId:activePointer,type:'pointercancel'});pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
