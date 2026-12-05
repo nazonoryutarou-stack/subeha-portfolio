@@ -10,7 +10,8 @@ const REFERENCE_EFFECTS=[
  ['oldfilm','古い映画','▣'],['mosaic','モザイク','▦'],['focusblur','焦点ぼけ','◉'],
  ['rgb','RGB','◈'],['pattern','パターン','▧'],['scan','スキャン','≋'],
  ['kaleido','カレイド','◇'],['vignette','周辺減光','●'],['pixelate','ピクセル化','▦'],
- ['grain','フィルム粒子','·']
+ ['grain','フィルム粒子','·'],
+ ...FX_TYPES.filter(type=>!['shake','prism-shift','offset','oldfilm','mosaic','focusblur','rgb','pattern','scan','kaleido','vignette','pixelate','grain'].includes(type)).map(type=>[type,FX_LABELS[type],'◇'])
 ].filter(([type])=>FX_TYPES.includes(type));
 function mount(){
  const api=window.__subehaCut;if(!api||$('cut-fx-lab'))return;
