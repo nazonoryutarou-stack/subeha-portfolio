@@ -15,7 +15,7 @@ export function projectAssetIds(project){
     for(const c of p.clips||[])ids.add(c.assetId);
     for(const o of p.overlays||[])ids.add(o.assetId);
     for(const o of p.audioTracks||[])ids.add(o.assetId);
-    for(const scene of p.cgScenes||[])ids.add(scene.modelAssetId);
+    for(const scene of p.cgScenes||[]){ids.add(scene.modelAssetId);if(scene.lipSyncAssetId)ids.add(scene.lipSyncAssetId);}
     if(p.music)ids.add(p.music.assetId);
   };
   collect(project);
@@ -25,7 +25,30 @@ export function projectAssetIds(project){
   }
   return [...ids];
 }
+/* Remap every editable snapshot as well as the currently selected version.
+ * Credits are metadata, not mandatory media references. */
+export function remapProjectAssets(project,idMap){
+ const copy=JSON.parse(JSON.stringify(project));
+ const required=id=>{if(!idMap.has(id))throw Error('復元に必要な素材がありません: '+id);return idMap.get(id);};
+ const remap=p=>{
+  for(const row of [...(p.clips||[]),...(p.overlays||[]),...(p.audioTracks||[])])row.assetId=required(row.assetId);
+  if(p.music)p.music.assetId=required(p.music.assetId);
+  for(const scene of p.cgScenes||[]){
+   scene.modelAssetId=required(scene.modelAssetId);
+   if(scene.lipSyncAssetId)scene.lipSyncAssetId=required(scene.lipSyncAssetId);
+  }
+  for(const credit of [...(p.voiceCredits||[]),...(p.stockCredits||[])])if(credit.assetId)credit.assetId=idMap.get(credit.assetId)||null;
+ };
+ remap(copy);
+ for(const branch of (copy.editBranches||[]).slice(0,3))if(branch?.snapshot)remap(branch.snapshot);
+ return copy;
+}
+export function missingProjectAssets(project,assets){
+ return projectAssetIds(project).filter(id=>!assets.has(id));
+}
 export async function createProjectArchive(project,assetMap){
+  // Freeze the metadata before streaming CRCs so an ongoing edit cannot alter the backup.
+  project=JSON.parse(JSON.stringify(project));
   if(!Array.isArray(project.clips))throw Error('編集情報が不正です');
   const ids=projectAssetIds(project);if(ids.length>MAX_ENTRIES-1)throw Error('素材数が多すぎます');
   const assets=[],items=[];let total=0;
@@ -100,9 +123,10 @@ export async function readProjectArchive(blob){
   if(manifest.format!=='subeha.cut.project'||manifest.version!==1||!Array.isArray(manifest.assets)||!Array.isArray(manifest.project?.clips))throw Error('対応していないプロジェクト形式です');
   const ids=projectAssetIds(manifest.project);
   if(ids.length!==manifest.assets.length||ids.length>MAX_ENTRIES-1)throw Error('素材一覧に不整合があります');
-  const assets=[];
+  const assets=[],seen=new Set();
   for(const meta of manifest.assets){
-    if(!safeId(meta.id)||meta.path!==`media/${meta.id}`||!ids.includes(meta.id)||!['image','video','audio','model'].includes(meta.type))throw Error('素材情報が不正です');
+    if(!safeId(meta.id)||seen.has(meta.id)||meta.path!==`media/${meta.id}`||!ids.includes(meta.id)||!['image','video','audio','model'].includes(meta.type))throw Error('素材情報が不正です');
+    seen.add(meta.id);
     const media=await extract(meta.path,meta.mime||'application/octet-stream');
     if(media.size!==meta.size)throw Error('素材サイズが一致しません');
     assets.push({id:meta.id,blob:media,name:String(meta.name||meta.id).slice(0,160),type:meta.type});
