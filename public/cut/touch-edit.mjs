@@ -71,8 +71,9 @@ export function editTimedRange(row,kind,mode,delta,total,sourceDuration=Infinity
   a=clamp(snap(start+delta),lower,Math.max(lower,end-min));
   if(sourceBound)o=offset+a-start;
  }else if(mode==='right'){
-  const upper=sourceBound?Math.min(limit,start+Math.max(0,sourceDuration-offset)):limit;
-  b=clamp(snap(end+delta),Math.min(upper,start+min),Math.max(0,upper));
+  const sourceUpper=sourceBound?start+Math.max(0,sourceDuration-offset):Infinity;
+  const upper=Math.max(start,Math.min(Math.max(limit,start+min),sourceUpper));
+  b=clamp(snap(end+delta),Math.min(upper,start+min),upper);
  }
  const patch=kind==='caption'?{start:a,end:b}:{start:a,duration:Math.max(0,b-a)};
  if(sourceBound&&mode==='left')patch.offset=Math.max(0,o);
