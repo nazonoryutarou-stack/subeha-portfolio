@@ -121,3 +121,12 @@ html,body{background:#17171a!important;overflow:hidden}
 .leap-layout #cut-overlay-lane{min-height:0}
 .leap-layout .leap-tool{font-size:10px;gap:4px}
 .leap-layout .leap-toolstrip{scroll-snap-type:x proximity}
+
+/* Independent timed rows: preserve native scrolling on the body; edge handles own trim. */
+.leap-layout .cut-timeline-pill[data-timed-id]{touch-action:pan-x pan-y}
+.leap-layout .cut-timeline-pill[data-timed-id]:has(.cut-timed-handle){padding-inline:12px}
+.cut-timed-handle{position:absolute;top:0;bottom:0;width:11px;z-index:4;touch-action:none;cursor:ew-resize;background:#f4f4f5d9;border-radius:2px}
+.cut-timed-handle.left{left:0}.cut-timed-handle.right{right:0}
+.cut-timed-handle::after{content:'';position:absolute;width:2px;height:12px;top:50%;left:4px;transform:translateY(-50%);background:#555}
+.leap-layout .cut-timeline-pill.cut-timed-selected{outline:1px solid white;outline-offset:1px}
+.leap-layout #cut-audio-lane,.leap-layout #cut-caption-lane{min-height:0}

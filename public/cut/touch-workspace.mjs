@@ -4,7 +4,7 @@ import {layerSummary,moveOverlayOrder,stackTime,displayLayerEntries} from './lay
 import {effectEntriesAtSpans} from './fx-timeline-core.mjs';
 import {FX_LABELS} from './fx-lab-core.mjs';
 import {createFilmstripCache} from './filmstrip-cache.mjs';
-import {clamp,timelineScroll,timelineTime,rulerStep,clipTrim,moveClip,applyOverlayTransform} from './touch-edit.mjs';
+import {clamp,timelineScroll,timelineTime,rulerStep,clipTrim,moveClip,applyOverlayTransform,timedRange,editTimedRange} from './touch-edit.mjs';
 
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
 const clock=t=>`${String(Math.floor(Math.max(0,t)/60)).padStart(2,'0')}:${String(Math.floor(Math.max(0,t)%60)).padStart(2,'0')}`;
@@ -31,7 +31,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
     </div>
    </div>
  </div>
- <div class="cut-workspace-foot"><span>左右に移動 · ピンチで拡大 · 長押しで削除</span><button id="cut-layer-stack-open" type="button" aria-label="すべての重ねた素材を確認">▤ レイヤー <b id="cut-layer-stack-count">0</b></button><div class="cut-scale-actions"><button type="button" id="cut-zoom-out" aria-label="タイムライン縮小">−</button><button type="button" id="cut-zoom-in" aria-label="タイムライン拡大">＋</button></div></div>`;
+ <div class="cut-workspace-foot"><span>長押しで移動・削除 · 両端で長さ調整</span><button id="cut-layer-stack-open" type="button" aria-label="すべての重ねた素材を確認">▤ レイヤー <b id="cut-layer-stack-count">0</b></button><div class="cut-scale-actions"><button type="button" id="cut-zoom-out" aria-label="タイムライン縮小">−</button><button type="button" id="cut-zoom-in" aria-label="タイムライン拡大">＋</button></div></div>`;
  host.querySelector('.section-label').after(controls);
  host.classList.add('cut-touch-enabled');
  const scroller=$('cut-timeline-scroll'),content=$('cut-timeline-content'),actions=$('cut-actions');
@@ -123,7 +123,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  }
 
  let blockScroll=false,pinching=false,dragging=false,longTimer=null,rendering=false,renderFrame=0,dragData=null,gestureOrigin=null;
- let lastSelected='',lastSummary='',pendingHoldStart=null,suppressTapUntil=0;
+ let lastSelected='',lastSummary='',pendingHoldStart=null,suppressTapUntil=0,activePointer=null,timedSelection=null;
  const projectDuration=()=>totalDuration(state.project.clips);
  const pps=()=>getZoom();
  function setTimelineScale(value){
@@ -161,6 +161,11 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  const addPill=(container,{left,width,cls,text,title,onclick})=>{
    const item=el('button','cut-timeline-pill '+cls,text);item.type='button';item.style.left=left+'px';item.style.width=Math.max(4,width)+'px';item.title=title||text;item.onclick=onclick;container.append(item);return item;
  };
+ function markTimedPill(pill,kind,row,w){
+   pill.dataset.timedKind=kind;pill.dataset.timedId=row.id;
+   pill.classList.toggle('cut-timed-selected',timedSelection?.kind===kind&&timedSelection?.id===row.id);
+   if(w>=40)for(const edge of ['left','right']){const h=el('span','cut-timed-handle '+edge);h.dataset.timedTrim=edge;h.setAttribute('role','slider');h.setAttribute('aria-label',edge==='left'?'開始位置を調整':'終了位置を調整');pill.append(h);}
+ }
  function render(){
    if(dragging || rendering)return;rendering=true;
    try{
@@ -201,8 +206,8 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      overlay.style.height=(overlayRows.length?overlayRows.length*29:0)+'px';
      for(const [rowIndex,record] of overlayRows.entries()){
       const l=record.item,x=pad+number(l.start)*scale,w=number(l.duration)*scale;
-      const pill=addPill(overlay,{left:x,width:w,cls:'cut-overlay-pill'+(l.visible===false?' cut-layer-invisible':''),text:'▧ '+(state.assets.get(l.assetId)?.name||'レイヤー').slice(0,18),title:'この素材を選択',onclick:()=>{seek(Math.max(0,l.start+.02));if(!window.__subehaDirectSelect?.('layer',l.id))onSelectLayer(l.id);}});
-      pill.style.top=(rowIndex*29+2)+'px';pill.dataset.layerId=l.id;
+      const pill=addPill(overlay,{left:x,width:w,cls:'cut-overlay-pill'+(l.visible===false?' cut-layer-invisible':''),text:'▧ '+(state.assets.get(l.assetId)?.name||'レイヤー').slice(0,18),title:'この素材を選択',onclick:()=>{selectTimed('layer',l);if(!window.__subehaDirectSelect?.('layer',l.id)||l.visible===false)onSelectLayer(l.id);}});
+      pill.style.top=(rowIndex*29+2)+'px';pill.dataset.layerId=l.id;markTimedPill(pill,'layer',l,w);
      }
      $('cut-layer-stack-count').textContent=String(layerSummary(state.project,state.assets,state.current).entries.filter(item=>item.kind!=='cg').length);
      // The purple effect strips belong to the same timeline, not a detached
@@ -232,14 +237,41 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      }
      if(!drawer.hidden)renderInventory();
      const audio=$('cut-audio-lane');audio.replaceChildren();
-     for(const a of state.project.audioTracks||[]){const x=pad+number(a.start)*scale,w=number(a.duration)*scale;
-       addPill(audio,{left:x,width:w,cls:'cut-audio-pill',text:'♫ '+(state.assets.get(a.assetId)?.name||'音声').slice(0,17),title:'音声トラックを編集・移動',onclick:()=>onSelectAudio(a.id)}).dataset.audioId=a.id;
+     const tracks=state.project.audioTracks||[];
+     audio.style.height=(tracks.length*29)+'px';
+     for(const [index,a] of tracks.entries()){
+       const x=pad+number(a.start)*scale,w=number(a.duration)*scale;
+       const pill=addPill(audio,{left:x,width:w,cls:'cut-audio-pill',text:'♫ '+(state.assets.get(a.assetId)?.name||'音声').slice(0,17),title:'音声トラックを編集・移動',onclick:()=>{selectTimed('audio',a);onSelectAudio(a.id);}});
+       pill.style.top=(index*29+2)+'px';pill.dataset.audioId=a.id;markTimedPill(pill,'audio',a,w);
      }
      const sub=$('cut-caption-lane');sub.replaceChildren();
-     for(const t of state.project.texts||[]){addPill(sub,{left:pad+number(t.start)*scale,width:number(t.duration)*scale,cls:'cut-text-pill',text:'Ｔ '+(t.text||'文字').slice(0,22),onclick:()=>{state.selectedText=t.id;api.setPanel('text');document.querySelector('.tools-shell')?.classList.add('pro-visible');}}).dataset.textId=t.id;}
-     for(const c of state.project.captions||[]){addPill(sub,{left:pad+number(c.start)*scale,width:Math.max(.08,number(c.end)-number(c.start))*scale,cls:'cut-caption-pill',text:'▤ '+(c.text||'字幕').slice(0,22),onclick:()=>onSelectCaption(c.id)}).dataset.captionId=c.id;}
+     const titles=(state.project.texts||[]).slice().reverse().map(row=>({kind:'text',row}));
+     // Non-overlapping subtitle cues share one row; overlapping cues get their own.
+     const cueLanes=[];
+     for(const row of [...(state.project.captions||[])].sort((a,b)=>a.start-b.start)){
+       let lane=cueLanes.findIndex(end=>end<=row.start);if(lane<0)lane=cueLanes.length;
+       cueLanes[lane]=row.end;
+       titles.push({kind:'caption',row,lane});
+     }
+     const titleCount=(state.project.texts||[]).length;
+     sub.style.height=((titleCount+cueLanes.length)*29)+'px';
+     for(const [index,{kind,row,lane}] of titles.entries()){
+       const {start,end}=timedRange(row,kind),w=(end-start)*scale;
+       const pill=addPill(sub,{left:pad+start*scale,width:w,cls:kind==='text'?'cut-text-pill':'cut-caption-pill',text:(kind==='text'?'Ｔ ':'▤ ')+(row.text||'文字').slice(0,22),onclick:()=>{
+         selectTimed(kind,row);
+         if(kind==='text'){state.selectedText=row.id;if(!window.__subehaDirectSelect?.('text',row.id)){api.setPanel('text');document.querySelector('.tools-shell')?.classList.add('pro-visible');}}
+         else if(!window.__subehaDirectSelect?.('caption',row.id))onSelectCaption(row.id);
+       }});
+       pill.style.top=((kind==='text'?index:titleCount+lane)*29+2)+'px';
+       pill.dataset[kind==='text'?'textId':'captionId']=row.id;markTimedPill(pill,kind,row,w);
+     }
      renderQuick();
    }finally{rendering=false;}
+ }
+ function selectTimed(kind,row){
+   timedSelection={kind,id:row.id};const {start,end}=timedRange(row,kind);
+   if(state.current<start||state.current>=end){const t=start+Math.min(.02,Math.max(0,end-start)/2);seek(t);blockScroll=true;scroller.scrollLeft=timelineScroll(t,pps());blockScroll=false;}
+   for(const pill of scroller.querySelectorAll('[data-timed-id]'))pill.classList.toggle('cut-timed-selected',pill.dataset.timedKind===kind&&pill.dataset.timedId===row.id);
  }
  function tick(){
    if(state.playing&&!dragging&&!pinching&&document.visibilityState==='visible'){
@@ -266,6 +298,23 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  });
  scroller.addEventListener('click',e=>{if(performance.now()<suppressTapUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
  scroller.addEventListener('pointerdown',e=>{
+   if(state.recording||state.playing||!e.isPrimary||activePointer!==null)return;
+   const timed=e.target.closest('[data-timed-id]');
+   if(timed){
+     const kind=timed.dataset.timedKind,id=timed.dataset.timedId;
+     const rows={layer:state.project.overlays,audio:state.project.audioTracks,text:state.project.texts,caption:state.project.captions}[kind];
+     const row=(rows||[]).find(x=>x.id===id);if(!row)return;
+     activePointer=e.pointerId;const startX=e.clientX,startY=e.clientY;
+     const handle=e.target.closest('[data-timed-trim]');
+     const begin=mode=>{const asset=state.assets.get(row.assetId);const sourceDuration=asset&&['video','audio'].includes(asset.type)?asset.duration:Infinity;
+       dragging=true;dragData={mode:'timed',editMode:mode,kind,id,row,pill:timed,startX,original:{...row},sourceDuration,patch:null};
+       scroller.setPointerCapture(e.pointerId);timed.classList.add('cut-dragging');
+       if(mode==='move'){window.__subehaTrash?.begin(kind,id,{clientX:startX,clientY:startY});navigator.vibrate?.(16);}
+     };
+     if(handle){e.preventDefault();e.stopPropagation();begin(handle.dataset.timedTrim);}
+     else{pendingHoldStart={x:startX,y:startY};longTimer=setTimeout(()=>{longTimer=null;begin('move');},380);}
+     return;
+   }
    const fxHandle=e.target.closest('[data-fx-trim]'),fxPill=e.target.closest('[data-effect-id]');
    if(fxHandle&&fxPill){
     const row=spans(state.project.clips).find(x=>x.clip.id===fxPill.dataset.effectClip);
@@ -293,8 +342,6 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
        window.__subehaTrash?.begin('clip',id,{clientX:startX,clientY:startY});
        navigator.vibrate?.(16);
      },420);
-   }else if(e.target.closest('[data-audio-id],[data-layer-id]')){
-     const pill=e.target.closest('[data-audio-id],[data-layer-id]');scroller.setPointerCapture(e.pointerId);dragData={mode:pill.dataset.audioId?'move-audio':'move-layer',id:pill.dataset.audioId||pill.dataset.layerId,startX:e.clientX,startY:e.clientY,original:null,active:false};
    }else {
      const pill=e.target.closest('[data-text-id],[data-caption-id],[data-cg-id]');
      if(pill){const kind=pill.dataset.textId?'text':pill.dataset.captionId?'caption':'cg';const id=pill.dataset.textId||pill.dataset.captionId||pill.dataset.cgId;const startX=e.clientX,startY=e.clientY;pendingHoldStart={x:startX,y:startY};
@@ -303,17 +350,25 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    }
  },true);
  scroller.addEventListener('pointermove',e=>{
+   if(activePointer!==null&&e.pointerId!==activePointer)return;
    if(longTimer && dragData?.mode!=='reorder'){
      // Allow normal scroll gestures to cancel the long-press.
      // On pointer moves the queued click will still work.
    }
    if(longTimer){
      const p=e.target.closest('[data-clip-id],[data-text-id],[data-caption-id],[data-cg-id]');
-     // A scroll move cancels reordering before the 420ms threshold.
-     if(!p || !pendingHoldStart || Math.hypot(e.clientX-pendingHoldStart.x,e.clientY-pendingHoldStart.y)>10){clearTimeout(longTimer);longTimer=null;pendingHoldStart=null;}
+     // A scroll move cancels long-press before it takes ownership.
+     if(!p || !pendingHoldStart || Math.hypot(e.clientX-pendingHoldStart.x,e.clientY-pendingHoldStart.y)>10){clearTimeout(longTimer);longTimer=null;pendingHoldStart=null;activePointer=null;}
    }
    if(!dragData)return;
-   if(dragData.mode==='trim-fx'){
+   if(dragData.mode==='timed'){
+     e.preventDefault();const data=dragData;if(data.editMode==='move')window.__subehaTrash?.move(e);
+     const points=[0,state.current,projectDuration(),...spans(state.project.clips).flatMap(x=>[x.start,x.end])];
+     data.patch=editTimedRange(data.original,data.kind,data.editMode,(e.clientX-data.startX)/pps(),projectDuration(),data.sourceDuration,points,7/pps());
+     const {start,end}=timedRange({...data.original,...data.patch},data.kind);
+     data.pill.style.left=(scroller.clientWidth/2+start*pps())+'px';data.pill.style.width=Math.max(4,(end-start)*pps())+'px';
+     $('cut-selection').textContent=start.toFixed(2)+' – '+end.toFixed(2)+'秒';
+   }else if(dragData.mode==='trim-fx'){
      e.preventDefault();
      const d=(e.clientX-dragData.startX)/pps();
      const {fx,edge,original,duration}=dragData;
@@ -340,44 +395,47 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      for(const [i,item] of cards.entries())item.classList.toggle('cut-drop-target',i===nearest.index);
    }else if(dragData.mode==='discard'){
      e.preventDefault();window.__subehaTrash?.move(e);
-   }else if(dragData.mode==='move-audio'||dragData.mode==='move-layer'){
-     const arr=dragData.mode==='move-audio'?state.project.audioTracks:state.project.overlays;
-     const row=(arr||[]).find(x=>x.id===dragData.id);if(!row)return;
-     if(Math.hypot(e.clientX-dragData.startX,e.clientY-dragData.startY)<6&&!dragData.active)return;
-     if(!dragData.active){dragData.original=row.start;dragData.active=true;window.__subehaTrash?.begin(dragData.mode==='move-audio'?'audio':'layer',dragData.id,e);}
-     window.__subehaTrash?.move(e);
-     e.preventDefault();dragging=true;
-     row.start=clamp(dragData.original+(e.clientX-dragData.startX)/pps(),0,projectDuration());
-     $('cut-selection').textContent=`開始 ${row.start.toFixed(2)}s`;
    }
  });
  function finishDrag(e){
+   if(activePointer!==null&&e.pointerId!==activePointer)return;
+   activePointer=null;
    if(longTimer){clearTimeout(longTimer);longTimer=null;}pendingHoldStart=null;
    if(!dragData)return;
    const data=dragData;dragData=null;
-   const wasDragging=dragging;dragging=false;
-   const removed=e.type==='pointerup'&&!['trim','trim-fx'].includes(data.mode)?window.__subehaTrash?.finish(e):false;
+   dragging=false;
+   const removed=e.type==='pointerup'&&!['trim','trim-fx'].includes(data.mode)&&(data.mode!=='timed'||data.editMode==='move')?window.__subehaTrash?.finish(e):false;
    window.__subehaTrash?.cancel();
    if(removed){suppressTapUntil=performance.now()+420;lastSelected='';lastSummary='';render();return;}
+   if(data.mode==='timed'){
+     if(e.type==='pointerup'&&data.patch){Object.assign(data.row,data.patch);if(data.kind==='caption')state.project.captions.sort((a,b)=>a.start-b.start);timedSelection={kind:data.kind,id:data.id};save();refreshAll();}
+     suppressTapUntil=performance.now()+300;lastSelected='';lastSummary='';render();return;
+   }
    if(data.mode==='trim-fx'){
-     if(e.type==='pointercancel'){data.fx.start=data.original.start;data.fx.end=data.originalEnd;render();return;}
+     if(e.type!=='pointerup'){data.fx.start=data.original.start;data.fx.end=data.originalEnd;render();return;}
      const after=data.edge==='left'?data.fx.start:data.fx.end;
      const before=data.edge==='left'?data.original.start:data.original.end;
      if(Math.abs(after-before)>.001){save();refreshAll();suppressTapUntil=performance.now()+300;}
    }else if(data.mode==='trim'){
+     if(e.type!=='pointerup'){data.clip.start=data.snapshot.start;data.clip.end=data.snapshot.end;render();return;}
      if(Math.abs(data.snapshot.start-data.clip.start)+Math.abs(data.snapshot.end-data.clip.end)>.001){save();refreshAll();const row=spans(state.project.clips).find(r=>r.clip.id===data.clip.id);seek((row?.start||0)+(data.edge==='right'?row?.length||0:0));}
    }else if(data.mode==='reorder'){
+     if(e.type!=='pointerup'){render();return;}
      const next=moveClip(state.project.clips,data.id,data.currentIndex);
      if(next.some((c,i)=>c.id!==state.project.clips[i]?.id)){state.project.clips=next;save();refreshAll();api.toast('クリップを並べ替えました（変更箇所の転換は解除）');}
-   }else if(wasDragging && (data.mode==='move-layer'||data.mode==='move-audio')){save();refreshAll();}
+   }
    render();
  }
  scroller.addEventListener('pointerup',finishDrag);
  scroller.addEventListener('pointercancel',finishDrag);
- scroller.addEventListener('pointerleave',()=>{if(longTimer){clearTimeout(longTimer);longTimer=null;}});
+ scroller.addEventListener('lostpointercapture',e=>{if(dragData)finishDrag(e);});
+ const interruptDrag=()=>{if(longTimer||dragData)finishDrag({type:'pointercancel',pointerId:activePointer});};
+ window.addEventListener('blur',interruptDrag);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptDrag();});
+ scroller.addEventListener('pointerleave',()=>{if(longTimer){clearTimeout(longTimer);longTimer=null;activePointer=null;}});
  let previousTouchDistance=0,previousZoom=0;
  scroller.addEventListener('touchstart',e=>{
-   if(e.touches.length===2){pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
+   if(e.touches.length===2&&!dragging){if(longTimer){clearTimeout(longTimer);longTimer=null;pendingHoldStart=null;activePointer=null;}pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
  },{passive:true});
  scroller.addEventListener('touchmove',e=>{
    if(dragging&&dragData?.mode!=='trim'){e.preventDefault();return;}
@@ -386,7 +444,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    const gap=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
    if(previousTouchDistance>4){setTimelineScale(previousZoom*gap/previousTouchDistance);}
  },{passive:false});
- scroller.addEventListener('touchend',e=>{if(e.touches.length<2)pinching=false;},{passive:true});
+ for(const type of ['touchend','touchcancel'])scroller.addEventListener(type,e=>{if(e.touches.length<2)pinching=false;},{passive:true});
  function selectedText(){return state.project.texts.find(t=>t.id===state.selectedText);}
  function activeTransform(){
    if(getEditMode?.())return null;
