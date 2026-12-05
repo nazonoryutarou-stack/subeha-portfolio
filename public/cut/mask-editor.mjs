@@ -6,7 +6,7 @@ export function mountMaskEditor({state,canvas,stage,getLayer,getBox,draw,commit,
  const host=document.createElement('div');host.id='cut-mask-editor';host.hidden=true;
  const svg=document.createElementNS(ns,'svg');svg.setAttribute('aria-label','マスクの直接編集');
  const bar=document.createElement('div');bar.className='cut-mask-bar';
- bar.innerHTML='<button data-mask-action="cancel">取消</button><button data-mask-action="undo">1点戻す</button><span role="status"></span><button data-mask-action="done">✓ 確定</button>';
+ bar.innerHTML='<button data-mask-action="cancel">取消</button><button data-mask-action="undo">1点戻す</button><button data-mask-action="clear">描き直す</button><span role="status"></span><button data-mask-action="done">✓ 確定</button>';
  host.append(svg,bar);stage.append(host);
  let session=null,gesture=null,lastLayout='';
  const button=k=>bar.querySelector('[data-mask-action="'+k+'"]');
@@ -34,7 +34,7 @@ export function mountMaskEditor({state,canvas,stage,getLayer,getBox,draw,commit,
    const points=session.draft.points.map(p=>maskToCanvas(p,b));
    if(points.length)node(points.length>=3?'polygon':'polyline',{points:points.map(p=>p.x+','+p.y).join(' '),class:'cut-mask-outline'});
    for(const p of points)node('circle',{cx:p.x,cy:p.y,r:4*unit,class:'cut-mask-point'});
-   status.textContent=points.length+'点';button('undo').hidden=false;button('undo').disabled=!points.length;button('done').disabled=points.length<3;
+   status.textContent=points.length+'点';button('undo').hidden=false;button('clear').hidden=false;button('undo').disabled=!points.length;button('clear').disabled=!points.length;button('done').disabled=points.length<3;
   }else{
    const g=maskSettings(session.draft),c=maskToCanvas(g,b),angle=b.rotation+g.angle;
    const attrs={transform:'translate('+c.x+' '+c.y+') rotate('+angle+')',class:'cut-mask-outline','data-mask-mode':'move'};
@@ -46,7 +46,7 @@ export function mountMaskEditor({state,canvas,stage,getLayer,getBox,draw,commit,
     node('text',{x:p.x,y:p.y+5*unit,'font-size':15*unit,'text-anchor':'middle',class:'cut-mask-symbol'},mode);
     svg.lastChild.textContent=mode==='resize'?'↘':'⟳';
    }
-   status.textContent='指で移動・拡縮・回転';button('undo').hidden=true;button('done').disabled=false;
+   status.textContent='指で移動・拡縮・回転';button('undo').hidden=true;button('clear').hidden=true;button('done').disabled=false;
   }
  }
  const pos=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};};
@@ -74,9 +74,11 @@ export function mountMaskEditor({state,canvas,stage,getLayer,getBox,draw,commit,
  for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,release);
  button('cancel').onclick=()=>finish(false);button('done').onclick=()=>finish(true);
  button('undo').onclick=()=>{session?.draft.points.pop();draw();layout();};
+ button('clear').onclick=()=>{if(session){session.draft.points=[];draw();layout();}};
+ window.addEventListener('keydown',e=>{if(session&&e.key==='Escape'){e.preventDefault();finish(false);}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)finish(false,false);});
  return {start(layer,kind){
-  if(session)finish(false);
+  if(session)finish(false,false);
   if(state.recording||state.playing||layer.visible===false||state.current<layer.start||state.current>layer.start+layer.duration){toast('素材が表示される位置で停止してから編集してください');return false;}
   if(!getBox(layer))return false;
   const draft={mask:kind,maskGeometry:{...maskSettings(layer)},points:kind==='polygon'?(layer.mask==='polygon'?(layer.points||[]).map(p=>({...p})):[]):[]};
