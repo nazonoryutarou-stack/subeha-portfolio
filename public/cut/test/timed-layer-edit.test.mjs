@@ -20,3 +20,6 @@ assert.ok(Math.abs(edit(row,'text','right',-100).duration-.08)<1e-8);
 assert.equal(edit(row,'text','right',100,10).duration,8);
 assert.equal(edit({start:0,duration:2,offset:0},'layer','left',-4,10,8).start,0);
 console.log('timed layer range tests PASS');
+
+assert.deepEqual(edit({start:12,end:14},'caption','right',-30,10),{start:12,end:12.08});
+assert.deepEqual(edit({start:12,duration:2,offset:2},'audio','right',-30,10,2),{start:12,duration:0});
