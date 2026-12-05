@@ -122,6 +122,7 @@ function mount(){
  }
  const current=()=>{const item=itemFor(selection);if(!item)return null;if(selection.kind==='layer'){if(item.visible===false||fps()<item.start||fps()>item.start+item.duration)return null;}else if(!visible(selection.kind,item))return null;return {item,box:region(selection.kind,item)};};
  function layout(){
+  if(window.__subehaDirectSuspend?.()===true){box.hidden=true;bar.hidden=true;guides.hidden=true;return;}
   const cur=current(),canvasRect=canvas.getBoundingClientRect(),parent=stage.getBoundingClientRect();
   if(!cur||canvasRect.width<3){box.hidden=true;bar.hidden=true;return;}
   const B=cur.box,sx=canvasRect.width/canvas.width,sy=canvasRect.height/canvas.height;
