@@ -213,7 +213,7 @@ function installShell(){
   make('‹','back',()=>{modeState.mode='main';renderToolbar();}),
   make('編集','overlay',()=>openTool('overlay')),
   make('レイヤー','layers',()=>window.__subehaLayersOpen?.()),
-  make('マスク','brush',()=>openTool('overlay')),
+  make('マスク','brush',()=>{window.__subehaFXClose?.();mini.hidden=true;sheet.hidden=true;window.__subehaMaskOpen?.();}),
   make('クロマキー','filters',()=>openTool('chroma')),
   make('トラッキング','track',()=>openTool('tracking')),
  ];
