@@ -452,7 +452,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  }
  scroller.addEventListener('pointerup',finishDrag);
  scroller.addEventListener('pointercancel',finishDrag);
- scroller.addEventListener('lostpointercapture',finishDrag);
+ scroller.addEventListener('lostpointercapture',e=>{if(e.target===scroller)finishDrag(e);});
  scroller.addEventListener('pointerleave',e=>{if(!dragging&&activePointer===e.pointerId)finishDrag({pointerId:e.pointerId,type:'pointercancel'});});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&activePointer!==null)finishDrag({pointerId:activePointer,type:'pointercancel'});});
  let previousTouchDistance=0,previousZoom=0;
