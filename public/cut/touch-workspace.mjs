@@ -138,7 +138,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  function selectClip(id,{jump=false}={}){
    if(!state.project.clips.some(c=>c.id===id))return;
    const span=spans(state.project.clips).find(row=>row.clip.id===id);
-   state.selectedClip=id;
+   timedSelection=null;state.selectedClip=id;
    api.setPanel('clips');
    // Selection and current preview must refer to the same clip when adding
    // effects or trimming. Preserve playhead position if already inside.
@@ -281,7 +281,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    renderTransformBox();
  }
  function updateFromScroll(){
-   if(blockScroll||pinching||dragging||state.playing)return;
+   if(blockScroll||pinching||dragging||state.playing||state.recording)return;
    if(renderFrame)cancelAnimationFrame(renderFrame);
    renderFrame=requestAnimationFrame(()=>{
      renderFrame=0;const t=timelineTime(scroller.scrollLeft,pps(),projectDuration());
@@ -298,12 +298,13 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  });
  scroller.addEventListener('click',e=>{if(performance.now()<suppressTapUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
  scroller.addEventListener('pointerdown',e=>{
-   if(state.recording||state.playing||!e.isPrimary||activePointer!==null)return;
+   if(state.recording||state.playing||pinching||!e.isPrimary||activePointer!==null)return;
+   activePointer=e.pointerId;
    const timed=e.target.closest('[data-timed-id]');
    if(timed){
      const kind=timed.dataset.timedKind,id=timed.dataset.timedId;
      const rows={layer:state.project.overlays,audio:state.project.audioTracks,text:state.project.texts,caption:state.project.captions}[kind];
-     const row=(rows||[]).find(x=>x.id===id);if(!row)return;
+     const row=(rows||[]).find(x=>x.id===id);if(!row){activePointer=null;return;}
      activePointer=e.pointerId;const startX=e.clientX,startY=e.clientY;
      const handle=e.target.closest('[data-timed-trim]');
      const begin=mode=>{const asset=state.assets.get(row.assetId);const sourceDuration=asset&&['video','audio'].includes(asset.type)?asset.duration:Infinity;
@@ -318,7 +319,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    const fxHandle=e.target.closest('[data-fx-trim]'),fxPill=e.target.closest('[data-effect-id]');
    if(fxHandle&&fxPill){
     const row=spans(state.project.clips).find(x=>x.clip.id===fxPill.dataset.effectClip);
-    const fx=row?.clip?.fxStack?.find(x=>x.id===fxPill.dataset.effectId);if(!fx)return;
+    const fx=row?.clip?.fxStack?.find(x=>x.id===fxPill.dataset.effectId);if(!fx){activePointer=null;return;}
     e.preventDefault();e.stopPropagation();dragging=true;
     const start=Math.max(0,Number(fx.start)||0);
     const end=Number.isFinite(Number(fx.end))&&Number(fx.end)>start?Number(fx.end):row.length;
@@ -328,7 +329,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    const card=e.target.closest('[data-clip-id]');
    const handle=e.target.closest('[data-trim-edge]');
    if(handle&&card){
-     const clip=state.project.clips.find(c=>c.id===card.dataset.clipId);if(!clip)return;
+     const clip=state.project.clips.find(c=>c.id===card.dataset.clipId);if(!clip){activePointer=null;return;}
      e.preventDefault();e.stopPropagation();dragging=true;
      const snapshot={...clip},edge=handle.dataset.trimEdge,pointer=e.pointerId,startX=e.clientX,asset=state.assets.get(clip.assetId);
      scroller.setPointerCapture(pointer);dragData={mode:'trim',clip,snapshot,edge,startX,assetSeconds:asset?.type==='image'?180:asset?.duration||Infinity};
@@ -350,13 +351,13 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    }
  },true);
  scroller.addEventListener('pointermove',e=>{
-   if(activePointer!==null&&e.pointerId!==activePointer)return;
+   if(e.pointerId!==activePointer||pinching)return;
    if(longTimer && dragData?.mode!=='reorder'){
      // Allow normal scroll gestures to cancel the long-press.
      // On pointer moves the queued click will still work.
    }
    if(longTimer){
-     const p=e.target.closest('[data-clip-id],[data-text-id],[data-caption-id],[data-cg-id]');
+     const p=e.target.closest('[data-clip-id],[data-timed-id],[data-text-id],[data-caption-id],[data-cg-id]');
      // A scroll move cancels long-press before it takes ownership.
      if(!p || !pendingHoldStart || Math.hypot(e.clientX-pendingHoldStart.x,e.clientY-pendingHoldStart.y)>10){clearTimeout(longTimer);longTimer=null;pendingHoldStart=null;activePointer=null;}
    }
@@ -398,7 +399,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    }
  });
  function finishDrag(e){
-   if(activePointer!==null&&e.pointerId!==activePointer)return;
+   if(activePointer===null||e.pointerId!==activePointer)return;
    activePointer=null;
    if(longTimer){clearTimeout(longTimer);longTimer=null;}pendingHoldStart=null;
    if(!dragData)return;
@@ -428,14 +429,14 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  }
  scroller.addEventListener('pointerup',finishDrag);
  scroller.addEventListener('pointercancel',finishDrag);
- scroller.addEventListener('lostpointercapture',e=>{if(dragData)finishDrag(e);});
- const interruptDrag=()=>{if(longTimer||dragData)finishDrag({type:'pointercancel',pointerId:activePointer});};
+ scroller.addEventListener('lostpointercapture',e=>{if(e.target===scroller&&dragData)finishDrag(e);});
+ const interruptDrag=()=>{if(activePointer!==null)finishDrag({type:'pointercancel',pointerId:activePointer});};
  window.addEventListener('blur',interruptDrag);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptDrag();});
- scroller.addEventListener('pointerleave',()=>{if(longTimer){clearTimeout(longTimer);longTimer=null;activePointer=null;}});
+ scroller.addEventListener('pointerleave',e=>{if(!dragging&&e.pointerId===activePointer)interruptDrag();});
  let previousTouchDistance=0,previousZoom=0;
  scroller.addEventListener('touchstart',e=>{
-   if(e.touches.length===2&&!dragging){if(longTimer){clearTimeout(longTimer);longTimer=null;pendingHoldStart=null;activePointer=null;}pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
+   if(e.touches.length===2){interruptDrag();pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
  },{passive:true});
  scroller.addEventListener('touchmove',e=>{
    if(dragging&&dragData?.mode!=='trim'){e.preventDefault();return;}
