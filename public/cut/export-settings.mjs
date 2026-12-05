@@ -17,11 +17,12 @@ export function normalizeExportSettings(value={}){
  const preset=Object.hasOwn(EXPORT_PRESETS,key)?key:'standard';
  return {preset,...EXPORT_PRESETS[preset],format:['auto','mp4','webm'].includes(value?.format)?value.format:'auto',audioBitsPerSecond:128000};
 }
-export function supportedRecorderType(recorder,format='auto'){
- if(!recorder||typeof recorder.isTypeSupported!=='function')return null;
- const preferred=format==='webm'?[...RECORDER_TYPES].reverse():RECORDER_TYPES;
- return preferred.find(t=>recorder.isTypeSupported(t))||null;
+export function supportedRecorderTypes(recorder,format='auto'){
+ if(!recorder||typeof recorder.isTypeSupported!=='function')return [];
+ const preferred=format==='webm'?[...RECORDER_TYPES.filter(t=>t.includes('webm')),...RECORDER_TYPES.filter(t=>t.includes('mp4'))]:RECORDER_TYPES;
+ return preferred.filter(t=>{try{return recorder.isTypeSupported(t);}catch{return false;}});
 }
+export function supportedRecorderType(recorder,format='auto'){return supportedRecorderTypes(recorder,format)[0]||null;}
 export function estimateBytes(seconds,settings){
  const s=normalizeExportSettings(settings);
  return Math.max(0,Number(seconds)||0)*(s.videoBitsPerSecond+s.audioBitsPerSecond)/8;

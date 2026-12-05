@@ -10,7 +10,7 @@ import {TRANSITIONS,transitionAt,spans,totalDuration} from './transitions.mjs';
 import {EFFECT_NAMES} from './effects.mjs';
 import {clipTransform} from './keyframes.mjs';
 import {parseSubtitleFile,exportSRT,drawCaptions,defaultCaptionStyle} from './subtitles.mjs';
-import {createProjectArchive,readProjectArchive} from './project-archive.mjs';
+import {createProjectArchive,readProjectArchive,remapProjectAssets} from './project-archive.mjs';
 import {decodeWaveform,drawPeaks} from './waveform.mjs';
 import {normalizeEQ} from './audio-eq.mjs';
 import {EXPORT_PRESETS,normalizeExportSettings,supportedRecorderType,estimateBytes,exportWarnings} from './export-settings.mjs';
@@ -321,17 +321,7 @@ async function restoreArchive(file){
   try{const {project,assets}=await readProjectArchive(file);
     // Validate the ZIP and its CRC before modifying the running project.
     const idMap=new Map(assets.map(a=>[a.id,newID()]));
-    const loaded=JSON.parse(JSON.stringify(project));
-    for(const clip of loaded.clips)clip.assetId=idMap.get(clip.assetId);
-    for(const layer of loaded.overlays||[])layer.assetId=idMap.get(layer.assetId);
-    for(const track of loaded.audioTracks||[])track.assetId=idMap.get(track.assetId);
-    if(loaded.music)loaded.music.assetId=idMap.get(loaded.music.assetId);
-    for(const scene of loaded.cgScenes||[]){
-      scene.modelAssetId=idMap.get(scene.modelAssetId);
-      if(scene.lipSyncAssetId)scene.lipSyncAssetId=idMap.get(scene.lipSyncAssetId)||null;
-    }
-    for(const credit of loaded.voiceCredits||[])if(credit.assetId)credit.assetId=idMap.get(credit.assetId)||null;
-    for(const credit of loaded.stockCredits||[])if(credit.assetId)credit.assetId=idMap.get(credit.assetId)||null;
+    const loaded=remapProjectAssets(project,idMap);
     for(const a of assets){const id=idMap.get(a.id);await buildAsset(id,a.blob,a.type,a.name);await window.__subehaSaveAsset(id,a.blob,a.type,a.name);}
     api.loadProjectSnapshot(loaded);selectedOverlay=null;selectedAudio=null;selectedCue=null;
     for(const a of assets)if(a.type==='video')makeOverlayVideo(state.assets.get(idMap.get(a.id)));
