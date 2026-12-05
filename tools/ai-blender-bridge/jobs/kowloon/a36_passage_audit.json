@@ -1,0 +1,810 @@
+{
+  "base_job": "kowloon-a35-roof-shell-restoration",
+  "base_blob": "abe49f1241e7d375a56567cb9dcf7ed7959c19de",
+  "source_job": "kwc-phase-a-site-18",
+  "source_blob": "4a6ac2a9632bf89d7b996a31c1cfa560e0668c2b",
+  "source_path": "tools/ai-blender-bridge/jobs/kowloon/phase_a_v18.json",
+  "route_reference": {
+    "path": "tools/ai-blender-bridge/jobs/kowloon/city.json",
+    "blob": "81e535390e121787c86bbfd9b5f55ed8789a7b7a",
+    "parts": [
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K1_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K2_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K3_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K3_01",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K5A_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K5A_01",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K5B_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K5B_01",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_K5B_02",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_X_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_R1_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_R2A_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_S_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_S_01",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_WA_00",
+      "DER_ROUTE_CUT_UNSURVEYED_SIDES_QL_00"
+    ],
+    "note": "D04 p442 Fig3 provisional clearance; floor z7.95m, top z10.48m from prior city display model. Both elevations and horizontal registration provisional."
+  },
+  "method": "Intersect diagram corridor top triangles with source D04 edges in inherited rounded coordinate frame. Clip only vertical shell/attachment faces lying within 0.014m of corresponding edge; subtract corridor interval at z7.95–10.48m. Preserve remaining wall and existing holes. Hold ambiguous overlapping edge assignments. No rooms or stairs added. No historical or Blender runtime verification. Edge crossings with no modified face may already have an opening or no matching wall, and require later inspection.",
+  "records": [
+    {
+      "name": "D04_K1_EDGE_1",
+      "a": [
+        -32.76,
+        9.04,
+        0
+      ],
+      "b": [
+        -24.28,
+        15.12,
+        0
+      ],
+      "len": 10.434404630835434,
+      "u": [
+        0.8126961048587439,
+        0.5826877732949487
+      ],
+      "intervals": [
+        [
+          1.1712977970138276,
+          2.2726603398514684
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_K2_EDGE_4",
+      "a": [
+        -29.82,
+        -3.09,
+        0
+      ],
+      "b": [
+        -31.29,
+        -0.21,
+        0
+      ],
+      "len": 3.233465633032149,
+      "u": [
+        -0.45462057335105227,
+        0.8906852049326746
+      ],
+      "intervals": [
+        [
+          0,
+          2.7123977535114046
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_K2_EDGE_5",
+      "a": [
+        -31.29,
+        -0.21,
+        0
+      ],
+      "b": [
+        -27.44,
+        3.34,
+        0
+      ],
+      "len": 5.236888389110463,
+      "u": [
+        0.7351693818805938,
+        0.6778834560197686
+      ],
+      "intervals": [
+        [
+          5.009164420080583,
+          5.236888389110463
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_K2_EDGE_6",
+      "a": [
+        -27.44,
+        3.34,
+        0
+      ],
+      "b": [
+        -29.56,
+        6.02,
+        0
+      ],
+      "len": 3.4171333014677656,
+      "u": [
+        -0.6204030726835827,
+        0.7842831296188697
+      ],
+      "intervals": [
+        [
+          0,
+          2.70859389702579
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0091,
+      "mesh_names": [
+        "KWC_P_D04_K2"
+      ]
+    },
+    {
+      "name": "D04_K3_EDGE_1",
+      "a": [
+        -24.04,
+        -18,
+        0
+      ],
+      "b": [
+        -14.28,
+        -12.47,
+        0
+      ],
+      "len": 11.21777607193155,
+      "u": [
+        0.8700476758865681,
+        0.4929675868496641
+      ],
+      "intervals": [
+        [
+          0.9674248245883446,
+          2.673196575847942
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_K3_EDGE_3",
+      "a": [
+        -16.96,
+        -7.43,
+        0
+      ],
+      "b": [
+        -26.64,
+        -12.69,
+        0
+      ],
+      "len": 11.016805344563368,
+      "u": [
+        -0.8786576232625312,
+        -0.4774523861943093
+      ],
+      "intervals": [
+        [
+          8.2087956689471,
+          9.287383835078645
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0061,
+      "mesh_names": [
+        "KWC_P_D04_K2"
+      ]
+    },
+    {
+      "name": "D04_K5A_EDGE_0",
+      "a": [
+        -27.44,
+        3.34,
+        0
+      ],
+      "b": [
+        -24.43,
+        -0.82,
+        0
+      ],
+      "len": 5.134754132380635,
+      "u": [
+        0.5862013881090096,
+        -0.8101653735991623
+      ],
+      "intervals": [
+        [
+          0,
+          0.973619898043394
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_K5A_EDGE_1",
+      "a": [
+        -24.43,
+        -0.82,
+        0
+      ],
+      "b": [
+        -22.88,
+        2.25,
+        0
+      ],
+      "len": 3.4390987191413975,
+      "u": [
+        0.4506994787247551,
+        0.8926757417322564
+      ],
+      "intervals": [
+        [
+          1.8330342748993347,
+          3.202359292918356
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0127,
+      "mesh_names": [
+        "KWC_P_D04_K4"
+      ]
+    },
+    {
+      "name": "D04_K5A_EDGE_5",
+      "a": [
+        -18.68,
+        9.69,
+        0
+      ],
+      "b": [
+        -27.44,
+        3.34,
+        0
+      ],
+      "len": 10.819431593203038,
+      "u": [
+        -0.8096543634975418,
+        -0.5869069872385148
+      ],
+      "intervals": [
+        [
+          7.913344390334769,
+          10.819431593203038
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0142,
+      "mesh_names": [
+        "KWC_Attachment_008"
+      ]
+    },
+    {
+      "name": "D04_K5B_EDGE_0",
+      "a": [
+        -22.88,
+        2.25,
+        0
+      ],
+      "b": [
+        -22.97,
+        0.33,
+        0
+      ],
+      "len": 1.9221082175569617,
+      "u": [
+        -0.04682358629858608,
+        -0.9989031743698379
+      ],
+      "intervals": [
+        [
+          0.2426590676603097,
+          1.6461935132703804
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0104,
+      "mesh_names": [
+        "KWC_P_D04_K5B"
+      ]
+    },
+    {
+      "name": "D04_K5B_EDGE_1",
+      "a": [
+        -22.97,
+        0.33,
+        0
+      ],
+      "b": [
+        -20.47,
+        0.61,
+        0
+      ],
+      "len": 2.515631133532895,
+      "u": [
+        0.9937863968510586,
+        0.11130407644731856
+      ],
+      "intervals": [
+        [
+          0.6432050810520296,
+          1.0889732715026612
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0059,
+      "mesh_names": [
+        "KWC_P_D04_K5B"
+      ]
+    },
+    {
+      "name": "D04_K5B_EDGE_2",
+      "a": [
+        -20.47,
+        0.61,
+        0
+      ],
+      "b": [
+        -9.48,
+        6.51,
+        0
+      ],
+      "len": 12.473576071039128,
+      "u": [
+        0.8810624906129636,
+        0.4729998812207903
+      ],
+      "intervals": [
+        [
+          0.2109563179540286,
+          4.194043283253688
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0093,
+      "mesh_names": [
+        "KWC_Attachment_010"
+      ]
+    },
+    {
+      "name": "D04_X_EDGE_0",
+      "a": [
+        -31.59,
+        9.83,
+        0
+      ],
+      "b": [
+        -27.8,
+        3.5,
+        0
+      ],
+      "len": 7.377872322018049,
+      "u": [
+        0.513698236372208,
+        -0.85797093304382
+      ],
+      "intervals": [
+        [
+          0,
+          7.377872322018049
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_X_EDGE_1",
+      "a": [
+        -27.8,
+        3.5,
+        0
+      ],
+      "b": [
+        -19.15,
+        9.73,
+        0
+      ],
+      "len": 10.659990619132836,
+      "u": [
+        0.8114453669851033,
+        0.5844282816551667
+      ],
+      "intervals": [
+        [
+          0,
+          1.3220317533971668
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0095,
+      "mesh_names": [
+        "KWC_Attachment_022"
+      ]
+    },
+    {
+      "name": "D04_X_EDGE_3",
+      "a": [
+        -23.07,
+        15.75,
+        0
+      ],
+      "b": [
+        -31.59,
+        9.83,
+        0
+      ],
+      "len": 10.374815661012969,
+      "u": [
+        -0.8212194103859509,
+        -0.5706125480615997
+      ],
+      "intervals": [
+        [
+          9.525023784307034,
+          10.374815661012969
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_R1_EDGE_1",
+      "a": [
+        -33,
+        3.81,
+        0
+      ],
+      "b": [
+        -29.53,
+        6.43,
+        0
+      ],
+      "len": 4.3480225390400165,
+      "u": [
+        0.7980639402955181,
+        0.6025727733643395
+      ],
+      "intervals": [
+        [
+          4.1685698760148036,
+          4.3480225390400165
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_R1_EDGE_2",
+      "a": [
+        -29.53,
+        6.43,
+        0
+      ],
+      "b": [
+        -31.74,
+        9.98,
+        0
+      ],
+      "len": 4.181698219623218,
+      "u": [
+        -0.5284934215552083,
+        0.8489373966158335
+      ],
+      "intervals": [
+        [
+          0,
+          4.181698219623218
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_R1_EDGE_3",
+      "a": [
+        -31.74,
+        9.98,
+        0
+      ],
+      "b": [
+        -35.75,
+        7.82,
+        0
+      ],
+      "len": 4.554744778799358,
+      "u": [
+        -0.8804005920737995,
+        -0.47423074286269484
+      ],
+      "intervals": [
+        [
+          0,
+          0.16377152460582084
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0065,
+      "mesh_names": [
+        "KWC_P_D04_X"
+      ]
+    },
+    {
+      "name": "D04_S_EDGE_3",
+      "a": [
+        -27.35,
+        -11.51,
+        0
+      ],
+      "b": [
+        -17.16,
+        -5.88,
+        0
+      ],
+      "len": 11.641864111902356,
+      "u": [
+        0.8752893782347103,
+        0.483599528897097
+      ],
+      "intervals": [
+        [
+          1.7735586370714131,
+          2.8518145367437224
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_S_EDGE_8",
+      "a": [
+        -30.94,
+        -0.46,
+        0
+      ],
+      "b": [
+        -28.49,
+        -4.27,
+        0
+      ],
+      "len": 4.529746129751645,
+      "u": [
+        0.5408691634854005,
+        -0.8411067399507647
+      ],
+      "intervals": [
+        [
+          0.1250242534255621,
+          4.529746129751645
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_S_EDGE_9",
+      "a": [
+        -28.49,
+        -4.27,
+        0
+      ],
+      "b": [
+        -34.21,
+        -7.43,
+        0
+      ],
+      "len": 6.534829760598207,
+      "u": [
+        -0.8753097187762678,
+        -0.48356271177150445
+      ],
+      "intervals": [
+        [
+          0,
+          0.6693740776753353
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_WA_EDGE_0",
+      "a": [
+        -23.4,
+        -18.66,
+        0
+      ],
+      "b": [
+        -21.91,
+        -22.68,
+        0
+      ],
+      "len": 4.287248534899742,
+      "u": [
+        0.34754224950358337,
+        -0.9376643241640311
+      ],
+      "intervals": [
+        [
+          0,
+          4.287248534899742
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_WA_EDGE_1",
+      "a": [
+        -21.91,
+        -22.68,
+        0
+      ],
+      "b": [
+        -20.17,
+        -21.94,
+        0
+      ],
+      "len": 1.8908199279677564,
+      "u": [
+        0.9202357000066852,
+        0.3913646080488197
+      ],
+      "intervals": [
+        [
+          0,
+          1.7186681760651628
+        ]
+      ],
+      "faces_changed": 1,
+      "removed_area_m2": 0.0061,
+      "mesh_names": [
+        "KWC_P_D04_S"
+      ]
+    },
+    {
+      "name": "D04_WA_EDGE_2",
+      "a": [
+        -20.17,
+        -21.94,
+        0
+      ],
+      "b": [
+        -18.9,
+        -24.73,
+        0
+      ],
+      "len": 3.0654526582545687,
+      "u": [
+        0.41429444247986713,
+        -0.9101429090699418
+      ],
+      "intervals": [
+        [
+          2.1252282594416125,
+          3.0654526582545687
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_WA_EDGE_3",
+      "a": [
+        -18.9,
+        -24.73,
+        0
+      ],
+      "b": [
+        -20.2,
+        -26.6,
+        0
+      ],
+      "len": 2.27747667386518,
+      "u": [
+        -0.5708071634357195,
+        -0.8210841504806119
+      ],
+      "intervals": [
+        [
+          0,
+          0.5756992021440865
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_WA_EDGE_9",
+      "a": [
+        -13.56,
+        -13.35,
+        0
+      ],
+      "b": [
+        -23.4,
+        -18.66,
+        0
+      ],
+      "len": 11.181310298887157,
+      "u": [
+        -0.8800399717892942,
+        -0.47489961892288146
+      ],
+      "intervals": [
+        [
+          9.980173363836387,
+          11.181310298887157
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    },
+    {
+      "name": "D04_QL_EDGE_3",
+      "a": [
+        -9.07,
+        6.31,
+        0
+      ],
+      "b": [
+        -20.13,
+        0.25,
+        0
+      ],
+      "len": 12.61139167578265,
+      "u": [
+        -0.8769848946360336,
+        -0.48051794407724807
+      ],
+      "intervals": [
+        [
+          7.295219090209054,
+          11.182262985237267
+        ]
+      ],
+      "faces_changed": 0,
+      "removed_area_m2": 0,
+      "mesh_names": []
+    }
+  ],
+  "meshNames": [
+    "KWC_P_D04_K2",
+    "KWC_P_D04_K4",
+    "KWC_P_D04_K5B",
+    "KWC_P_D04_X",
+    "KWC_P_D04_S",
+    "KWC_Attachment_008",
+    "KWC_Attachment_010",
+    "KWC_Attachment_022"
+  ],
+  "validation": {
+    "id": "kowloon-a36-mapped-passage-openings",
+    "steps": 229,
+    "meshes": 220,
+    "vertices": 18715,
+    "faces": 19062,
+    "bytes": 637959,
+    "serverBytes": 759755,
+    "route_edges": 27,
+    "edges_modified": 10,
+    "wall_faces_modified": 10,
+    "meshes_modified": 8,
+    "removed_wall_area_m2": 0.09,
+    "face_delta": 10,
+    "ambiguous_faces_held": 0,
+    "rounding_degenerate_discarded": 0,
+    "errors": []
+  }
+}
