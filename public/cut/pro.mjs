@@ -204,7 +204,7 @@ function renderLayers(){
     let view=asset.image;
     if(asset.type==='video'){
       const v=makeOverlayVideo(asset);view=v;
-      const target=clamp(local,0,asset.duration||local);
+      const target=clamp((Number(layer.offset)||0)+local,0,asset.duration||local);
       if(v.readyState>=1&&Math.abs(v.currentTime-target)>.15)try{v.currentTime=target;}catch{}
       if(state.playing&&v.paused)v.play().catch(()=>{});
       if(!state.playing&&!v.paused)v.pause();
