@@ -19,6 +19,7 @@ import {retouchFrame,normalizedRetouch} from './video-retouch.mjs';
 import {mountTouchWorkspace} from './touch-workspace.mjs';
 import {installTrashZone} from './trash-zone.mjs';
 import {mountMaskEditor} from './mask-editor.mjs';
+import {layerFilterStyle} from './layer-filter-core.mjs';
 const $ = id => document.getElementById(id);
 const api = window.__subehaCut;
 const {state,canvas,ctx,buildAsset,seek,save,refreshAll,draw,selectedClip,updateClip,setPanel,renderHooks,toast,newID,undo,redo} = api;
@@ -131,6 +132,8 @@ function renderTimeline(){
 }
 window.__subehaSelectLayer=(id)=>{selectedOverlay=id;renderTimeline();};
 window.__subehaMaskOpen=()=>showPanel('mask');
+window.__subehaSelectedLayerFX=(page='filters')=>{const l=selectedLayer();if(!l){toast('先に重ねた素材を選択してください');return;}window.__subehaLayerFXOpen?.(l.id,page);};
+window.__subehaLayerEditOpen=()=>showPanel('overlay');
 window.__subehaDirectSuspend=()=>editMode!==null||maskEditor?.active()===true||window.__subehaCGTouchActive===true;
 function selectedLayer(){return (state.project.overlays||[]).find(x=>x.id===selectedOverlay)||null;}
 async function importOverlay(files){
@@ -230,6 +233,7 @@ function renderLayers(){
     if(!(w>0&&h>0))continue;
     ctx.save();ctx.globalAlpha=clamp(props.opacity,0,1);ctx.globalCompositeOperation=mix[layer.blend]||'source-over';
     ctx.translate(props.x*W,props.y*H);ctx.rotate(props.rotation*Math.PI/180);
+    ctx.filter=layerFilterStyle(layer,{compareId:window.__subehaCompareLayerId,recording:state.recording});
     if(layer.pipStyle)drawPipFrame(ctx,rendered,w,h,layer.pipStyle,W);else ctx.drawImage(rendered,-w/2,-h/2,w,h);ctx.restore();
   }
   for(const [id,v] of playbackVideos)if(!activeVideos.has(id)&&!v.paused)v.pause();
@@ -471,7 +475,8 @@ function showPanel(which){
     if(!layer){panel('素材を重ねる','<p>画像・動画を重ね、キーフレームや合成方法を設定できます。</p><button id="pro-import-layer" class="pro-primary">＋ 画像・動画レイヤー</button>');}
     else{
       const fields=[['x',0,1,.01],['y',0,1,.01],['scale',.1,1.9,.01],['opacity',0,1,.01],['rotation',-180,180,1],['duration',.2,180,.1],['start',0,180,.1]];
-      panel('重ねた素材を編集','<button id="pro-import-layer" class="pro-primary">＋ レイヤーを追加</button><div class="pro-controls">'+fields.map(([k,a,b,c])=>createControl(k,'pro-'+k,a,b,c,layer[k])).join('')+'</div><label class="pro-select">重なり方 <select id="pro-blend">'+Object.keys(mix).map(k=>'<option value="'+k+'" '+(layer.blend===k?'selected':'')+'>'+(mixLabels[k]||k)+'</option>').join('')+'</select></label><label class="pro-select">見せる形 <select id="pro-mask"><option value="rect">通常</option><option value="circle">円形</option><option value="soft">柔らかい円</option><option value="box">四角形</option><option value="polygon">多角形</option></select></label><div class="pro-controls">'+createControl('境界ぼかし','pro-feather',0,.25,.005,layer.feather??0)+'</div><div class="pro-inline"><button id="pro-polygon">✎ 輪郭を描く</button><button id="pro-finish-polygon">輪郭確定</button><button id="pro-keyframe">◆ この位置を動きの記録点を追加</button><button id="pro-remove-layer" class="pro-danger">レイヤー削除</button></div><div class="pro-motion-presets"><strong>登場アニメーション</strong><div class="pro-motion-options">'+Object.entries(OVERLAY_MOTIONS).map(([key,label])=>'<button data-overlay-motion="'+key+'">'+label+'</button>').join('')+'</div></div><p class="pro-tip">動きの記録点: '+(layer.keyframes?.length||0)+' / レイヤーを選ぶと時間軸に表示</p>');
+      panel('重ねた素材を編集','<button id="pro-import-layer" class="pro-primary">＋ レイヤーを追加</button><div class="pro-composite-choices"><button id="pro-layer-filter">フィルタ</button><button id="pro-layer-grade">色調整</button></div><div class="pro-controls">'+fields.map(([k,a,b,c])=>createControl(k,'pro-'+k,a,b,c,layer[k])).join('')+'</div><label class="pro-select">重なり方 <select id="pro-blend">'+Object.keys(mix).map(k=>'<option value="'+k+'" '+(layer.blend===k?'selected':'')+'>'+(mixLabels[k]||k)+'</option>').join('')+'</select></label><label class="pro-select">見せる形 <select id="pro-mask"><option value="rect">通常</option><option value="circle">円形</option><option value="soft">柔らかい円</option><option value="box">四角形</option><option value="polygon">多角形</option></select></label><div class="pro-controls">'+createControl('境界ぼかし','pro-feather',0,.25,.005,layer.feather??0)+'</div><div class="pro-inline"><button id="pro-polygon">✎ 輪郭を描く</button><button id="pro-finish-polygon">輪郭確定</button><button id="pro-keyframe">◆ この位置を動きの記録点を追加</button><button id="pro-remove-layer" class="pro-danger">レイヤー削除</button></div><div class="pro-motion-presets"><strong>登場アニメーション</strong><div class="pro-motion-options">'+Object.entries(OVERLAY_MOTIONS).map(([key,label])=>'<button data-overlay-motion="'+key+'">'+label+'</button>').join('')+'</div></div><p class="pro-tip">動きの記録点: '+(layer.keyframes?.length||0)+' / レイヤーを選ぶと時間軸に表示</p>');
+      $('pro-layer-filter').onclick=()=>window.__subehaLayerFXOpen?.(layer.id,'filters');$('pro-layer-grade').onclick=()=>window.__subehaLayerFXOpen?.(layer.id,'grade');
       $('pro-mask').value=layer.mask||'rect';$('pro-feather').oninput=e=>{const n=Number(e.target.value);$('pro-feather-value').textContent=n;changeLayer(l=>l.feather=n);};$('pro-polygon').onclick=beginPolygon;$('pro-finish-polygon').onclick=()=>{editMode=null;toast('多角形を確定しました');showPanel('overlay');};$('pro-blend').onchange=e=>changeLayer(l=>l.blend=e.target.value);$('pro-mask').onchange=e=>changeLayer(l=>l.mask=e.target.value);
       bindSliders('overlay',fields,(k,n)=>changeLayer(l=>l[k]=n));
       $('pro-content').querySelectorAll('[data-overlay-motion]').forEach(button=>button.onclick=()=>{const next=overlayMotion(layer,button.dataset.overlayMotion);changeLayer(l=>{l.keyframes=next.keyframes;});showPanel('overlay');toast('アニメーションを設定しました');});
