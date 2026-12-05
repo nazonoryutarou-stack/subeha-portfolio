@@ -129,3 +129,5 @@ body.cut-effects-mode.leap-layout .bottomnav{visibility:hidden}
 .cut-fx-cover-tape{background:repeating-linear-gradient(0deg,#121222 0 2px,transparent 2px 5px),linear-gradient(105deg,#ff6787,#5bc2c4 45%,#4a5689)}
 .cut-fx-cover-retrocomputer{background:repeating-conic-gradient(#e6b5f0 0% 25%,#624bc0 0% 50%) 0 0/8px 8px; color:#0d1129}
 .cut-fx-cover-crtmonitor{background:repeating-linear-gradient(0deg,#0c1e14 0 2px,transparent 2px 4px),radial-gradient(ellipse,#72ffa0,#163f32 70%,#080e0a)}
+
+#cut-fx-lab [data-page][hidden],#cut-direct-bar [data-do][hidden]{display:none!important}
