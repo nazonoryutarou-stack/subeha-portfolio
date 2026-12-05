@@ -1,6 +1,6 @@
 /* SUBEHA CUT — original WebGL1 optical post-process for clip FX.
- * Captures a separate source bitmap: never draws a canvas back onto itself.
- * Uses a lightweight CPU Canvas2D approximation if the GPU is unavailable.
+ * Uploads the native source directly to a separate GPU target; never self-blits.
+ * Uses a separate lightweight CPU Canvas2D capture if the GPU is unavailable.
  */
 export const OPTICAL_TYPES=Object.freeze([
  'chromatic','lenswarp','displace','ripple','halation',
