@@ -1,4 +1,4 @@
-import {projectAssetIds} from './project-archive.mjs';
+import {projectAssetIds,missingProjectAssets} from './project-archive.mjs';
 import {drawAnimatedTitle} from './text-motion-render.mjs';
 import {RATIOS,clipLength,duration,locate,splitAt,clampTime,formatClock,safeName,newID} from './timeline.mjs';
 import {advanceTimeline} from './export-timing.mjs';
@@ -27,6 +27,7 @@ const renderHooks=[];
 const sourceFrameHooks=[];
 const history={undo:[],redo:[],current:null};
 let bootstrapped=false, saveRevision=0, exportSession=null, pendingSnapshot=null;
+const unsavedAssets=new Set();
 
 function toast(message){const box=$('snackbar');box.textContent=message;box.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('visible'),3200);}
 function fail(error){console.error(error);toast(error?.message||String(error));}
@@ -53,7 +54,7 @@ async function flushProjectSave(){
  pendingSnapshot=null;
  try{
   await idbPut('projects','current',JSON.parse(job.snap));
-  if(job.revision===saveRevision)saveIndicator('自動保存済み');
+  if(job.revision===saveRevision){const missing=missingProjectAssets(JSON.parse(job.snap),state.assets);const unsaved=projectAssetIds(JSON.parse(job.snap)).filter(id=>unsavedAssets.has(id));if(missing.length||unsaved.length)saveIndicator('素材未保存／不足','error');else saveIndicator('自動保存済み');}
  }catch(e){
   if(job.revision===saveRevision){pendingSnapshot=job;saveIndicator('保存失敗','error');toast('自動保存できません。素材を含めて保存してください。');}
   console.warn('autosave',e);
@@ -102,7 +103,7 @@ async function importFiles(files,music=false){
    try{
      const asset=await buildAsset(id,file,type,file.name);
      try{await idbPut('files',id,{blob:file,type,name:file.name});}
-     catch(e){console.warn('quota',e);toast('容量不足：素材はこの画面内のみ保持されます');}
+     catch(e){unsavedAssets.add(id);console.warn('quota',e);toast('容量不足：素材はこの画面内のみ保持されます');}
      if(music){state.project.music={assetId:id,volume:.6};bgm.pause();bgm.src=asset.url;bgm.loop=true;bgm.load();}
      else {if(asset.duration<=0){toast(`${file.name}: 再生時間を取得できません`);continue;}
        const clip={id:newID(),assetId:id,name:file.name,type,start:0,end:asset.duration,speed:1,filter:'none'};
@@ -118,17 +119,17 @@ async function restore(){
  try{
    db=await openDB(); const project=await idbGet('projects','current');
    if(project?.clips && Array.isArray(project.clips)){
-     state.project={name:project.name||'UNTITLED 01',ratio:RATIOS[project.ratio]?project.ratio:'9:16',fit:project.fit==='contain'?'contain':'cover',backgroundColor:project.backgroundColor||'#07080b',blurBackground:!!project.blurBackground,clips:[],texts:Array.isArray(project.texts)?project.texts:[],overlays:Array.isArray(project.overlays)?project.overlays:[],music:project.music||null,audioTracks:Array.isArray(project.audioTracks)?project.audioTracks:[],cgScenes:Array.isArray(project.cgScenes)?project.cgScenes:[],stockCredits:Array.isArray(project.stockCredits)?project.stockCredits:[],analysisMarkers:Array.isArray(project.analysisMarkers)?project.analysisMarkers:[],editBranches:Array.isArray(project.editBranches)?project.editBranches:[],voiceCredits:Array.isArray(project.voiceCredits)?project.voiceCredits:[],captions:Array.isArray(project.captions)?project.captions:[],captionStyle:project.captionStyle||null,captionEnabled:project.captionEnabled!==false,exportSettings:{preset:normalizeExportSettings(project.exportSettings).preset,format:normalizeExportSettings(project.exportSettings).format}};
+     state.project={...project,name:project.name||'UNTITLED 01',ratio:RATIOS[project.ratio]?project.ratio:'9:16',fit:project.fit==='contain'?'contain':'cover',backgroundColor:project.backgroundColor||'#07080b',blurBackground:!!project.blurBackground,clips:[],texts:Array.isArray(project.texts)?project.texts:[],overlays:Array.isArray(project.overlays)?project.overlays:[],music:project.music||null,audioTracks:Array.isArray(project.audioTracks)?project.audioTracks:[],cgScenes:Array.isArray(project.cgScenes)?project.cgScenes:[],stockCredits:Array.isArray(project.stockCredits)?project.stockCredits:[],analysisMarkers:Array.isArray(project.analysisMarkers)?project.analysisMarkers:[],editBranches:Array.isArray(project.editBranches)?project.editBranches:[],voiceCredits:Array.isArray(project.voiceCredits)?project.voiceCredits:[],captions:Array.isArray(project.captions)?project.captions:[],captionStyle:project.captionStyle||null,captionEnabled:project.captionEnabled!==false,exportSettings:{preset:normalizeExportSettings(project.exportSettings).preset,format:normalizeExportSettings(project.exportSettings).format}};
      const ids=new Set(projectAssetIds(project));
      for(const id of ids){try{const item=await idbGet('files',id);if(item?.blob)await buildAsset(id,item.blob,item.type,item.name);}catch(e){console.warn('restore file',id,e);}}
-     state.project.clips=project.clips.filter(c=>state.assets.has(c.assetId));state.project.overlays=state.project.overlays.filter(o=>state.assets.has(o.assetId));state.project.audioTracks=state.project.audioTracks.filter(o=>state.assets.has(o.assetId));state.project.cgScenes=state.project.cgScenes.filter(o=>state.assets.has(o.modelAssetId));
-     if(project.music&&!state.assets.has(project.music.assetId))state.project.music=null;
-     if(state.project.music){bgm.src=state.assets.get(state.project.music.assetId).url;bgm.load();}
+     state.project.clips=project.clips;
+     // Missing media must not silently delete edit decisions or branch snapshots.
+     if(state.project.music&&state.assets.has(state.project.music.assetId)){bgm.src=state.assets.get(state.project.music.assetId).url;bgm.load();}
      state.selectedClip=state.project.clips[0]?.id||null;
    }
  }catch(e){console.warn('Project storage unavailable',e);toast('この環境では自動保存できません');}
  [canvas.width,canvas.height]=RATIOS[state.project.ratio]||RATIOS['9:16'];
- history.undo=[];history.redo=[];history.current=JSON.stringify(state.project);refreshAll();await positionMedia();saveIndicator(db?'自動保存済み':'自動保存不可',db?'ok':'error');
+ history.undo=[];history.redo=[];history.current=JSON.stringify(state.project);refreshAll();await positionMedia();const missing=missingProjectAssets(state.project,state.assets);saveIndicator(!db?'自動保存不可':missing.length?'素材不足 '+missing.length+'件':'自動保存済み',db&&!missing.length?'ok':'error');if(missing.length)toast('不足している素材が '+missing.length+'件あります。編集情報は保持しました。');
 }
 function selectedClip(){return state.project.clips.find(c=>c.id===state.selectedClip)||null;}
 function selectedText(){return state.project.texts.find(t=>t.id===state.selectedText)||null;}
@@ -338,6 +339,7 @@ async function exportMovie(){
  if(state.recording)return;
  const d=duration(state.project.clips);
  if(!d){toast('先に動画または画像を取り込んでください');return;}
+ const missing=missingProjectAssets({...state.project,editBranches:[]},state.assets);if(missing.length){toast('不足している素材が '+missing.length+'件あります。復元または削除してから書き出してください');return;}
  if(d>180){toast('この版では180秒を超える動画を安全に書き出せません。短くしてから保存してください');return;}
  if(document.hidden){toast('画面を表示した状態で書き出してください');return;}
  if(typeof MediaRecorder==='undefined'||!canvas.captureStream){toast('このブラウザは動画書き出しに非対応です');return;}
@@ -459,7 +461,7 @@ function loadProjectSnapshot(snapshot){
 function applyHistory(snapshot){state.playing=false;media.pause();bgm.pause();transMedia.pause();state.project=JSON.parse(snapshot);state.selectedClip=state.project.clips[0]?.id||null;state.selectedText=null;state.activeClip=null;state.current=0;state.project.overlays ||= [];state.project.audioTracks ||= [];state.project.cgScenes ||= [];[canvas.width,canvas.height]=RATIOS[state.project.ratio]||RATIOS['9:16'];if(state.project.music&&state.assets.has(state.project.music.assetId)){bgm.src=state.assets.get(state.project.music.assetId).url;bgm.load();}else {bgm.removeAttribute('src');bgm.load();}refreshAll();positionMedia().catch(fail);save();}
 function undo(){if(state.recording)return;if(!history.undo.length)return toast('戻す操作がありません');history.redo.push(history.current);history.current=history.undo.pop();applyHistory(history.current);}
 function redo(){if(state.recording)return;if(!history.redo.length)return toast('やり直す操作がありません');history.undo.push(history.current);history.current=history.redo.pop();applyHistory(history.current);}
-window.__subehaSaveAsset=async(id,file,type,name)=>idbPut('files',id,{blob:file,type,name});
+window.__subehaSaveAsset=async(id,file,type,name)=>{try{await idbPut('files',id,{blob:file,type,name});unsavedAssets.delete(id);}catch(e){unsavedAssets.add(id);throw e;}};
 window.__subehaCut={state,canvas,ctx,buildAsset,seek,save,refreshAll,refreshTimeline,draw,selectedClip,updateClip,setPanel,renderHooks,sourceFrameHooks,toast,newID,assetOf,undo,redo,duration,locate,spans,renderBaseClip,getAudioGraph:()=>{audioReady();return {audioCtx,mixer};},loadProjectSnapshot,setRatio};
 async function init(){bind();setRatio('9:16');setPanel('clips');try{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))await navigator.serviceWorker.register('./sw.js');}catch(e){console.warn('Service worker',e);}await restore();bootstrapped=true;window.dispatchEvent(new Event('subeha-cut-ready'));requestAnimationFrame(animationLoop);}
 init().catch(fail);
