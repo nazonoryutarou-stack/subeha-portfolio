@@ -61,9 +61,9 @@ export function editTimedRange(row,kind,mode,delta,total,sourceDuration=Infinity
  let a=start,b=end,o=offset;
  if(mode==='move'){
   const target=start+delta;
-  const snappedStart=snap(target),snappedEnd=snap(target+length)-length;
-  a=clamp(Math.abs(snappedStart-target)<=Math.abs(snappedEnd-target)&&snappedStart!==target?snappedStart:snappedEnd,0,Math.max(0,limit-length));
-  if(snappedStart===target&&snappedEnd===target)a=clamp(target,0,Math.max(0,limit-length));
+  let best=target,dist=Math.max(0,tolerance);
+  for(const p of snapPoints){if(!Number.isFinite(p))continue;for(const candidate of [p,p-length]){const d=Math.abs(candidate-target);if(d<dist){best=candidate;dist=d;}}}
+  a=clamp(best,0,Math.max(0,limit-length));
   b=a+length;
  }else if(mode==='left'){
   // Expanding media to the left requires unused source frames.
