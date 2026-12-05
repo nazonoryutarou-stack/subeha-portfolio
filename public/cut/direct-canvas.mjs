@@ -19,7 +19,7 @@ function mount(){
  stage.append(box);
  const guides=document.createElement('div');guides.id='cut-title-guides';guides.hidden=true;guides.innerHTML='<i class="cut-guide-v"></i><i class="cut-guide-h"></i>';stage.append(guides);
  const bar=document.createElement('div');bar.id='cut-direct-bar';bar.hidden=true;
- bar.innerHTML='<button data-do="edit">編集</button><button data-do="straighten" aria-label="角度を0度に戻す">⟲ 0°</button><button data-do="duplicate">複製</button><button data-do="delete">削除</button><button data-do="close">✓</button>';
+ bar.innerHTML='<button data-do="edit">編集</button><button data-do="filter" hidden>フィルタ</button><button data-do="straighten" aria-label="角度を0度に戻す">⟲ 0°</button><button data-do="duplicate">複製</button><button data-do="delete">削除</button><button data-do="close">✓</button>';
  stage.append(bar);
  const panel=document.createElement('div');panel.id='cut-direct-sheet';panel.hidden=true;
  panel.innerHTML=`<header><strong id="cut-direct-title">文字を編集</strong><button id="cut-direct-close" aria-label="閉じる">×</button></header>
@@ -131,7 +131,7 @@ function mount(){
   box.style.transform=`translate(-50%,-50%) rotate(${B.rotation||0}deg)`;
   box.querySelector('.cut-direct-caption').textContent=selection.kind==='caption'?'字幕':selection.kind==='layer'?'レイヤー':'テキスト';
   box.hidden=false;bar.hidden=false;
-  const widthHandle=box.querySelector('.cut-direct-width');widthHandle.hidden=selection.kind==='layer';
+  const widthHandle=box.querySelector('.cut-direct-width');widthHandle.hidden=selection.kind==='layer';bar.querySelector('[data-do="filter"]').hidden=selection.kind!=='layer';
  }
  function pick(sel){selection=sel;if(sel?.kind==='text')state.selectedText=sel.id;
   if(sel?.kind==='layer')window.__subehaSelectLayer?.(sel.id);
@@ -386,6 +386,8 @@ function mount(){
  $('cut-direct-close').onclick=()=>{panel.hidden=true;};
  bar.addEventListener('click',e=>{const action=e.target.closest('[data-do]')?.dataset.do,t=itemFor(selection);if(!action||!t)return;
   if(action==='close'){clear();return;}
+  if(action==='filter'&&selection.kind==='layer'){window.__subehaLayerFXOpen?.(t.id,'filters');return;}
+  if(action==='edit'&&selection.kind==='layer'){window.__subehaLayerEditOpen?.();return;}
   if(action==='straighten'){
    if(state.recording)return;
    // Never rely on the base rotation when an existing keyframe overrides it.
