@@ -2,7 +2,7 @@ import {makeNarrationCues} from './narration-cues.mjs';
 import {drawPipFrame} from './pip-style.mjs'; // read-only compatibility for pre-v1.2 projects
 import {OVERLAY_MOTIONS,overlayMotion} from './overlay-motion.mjs';
 /* SUBEHA CUT Pro 0.3 - original offline compositing and tracking studio. */
-import {chromaPixels,trackingPosition,bound} from './compositor.mjs';
+import {chromaPixels,trackingPosition,bound,normalizeChroma,sampleKeyColor,maskSettings,layerNeedsProcessing} from './compositor.mjs';
 import {createMultiAudioEngine} from './multi-audio.mjs';
 import {startPointTrack,trackPoint} from './point-tracker.mjs';
 import {locate,splitAt} from './timeline.mjs';
@@ -25,7 +25,7 @@ const root = $('app');
 const shell = document.querySelector('.timeline-shell');
 let selectedOverlay = null;
 let selectedAudio=null, selectedCue=null, captionOffset=0, editMode=null, trackingSession=null, lastTrackingAt=-1;
-const layerBuffers=new Map();
+const layerBuffers=new Map(),maskBuffers=new Map();
 const waveformCache=new Map(),waveformPending=new Set();
 const audioEngine=createMultiAudioEngine({state,getGraph:api.getAudioGraph});
 const trackCanvas=document.createElement('canvas');trackCanvas.width=180;trackCanvas.height=320;
@@ -34,8 +34,8 @@ let zoom = 126;
 let syncing = false;
 let touchWorkspace=null;
 const playbackVideos = new Map();
-const mixLabels={normal:'普通に重ねる',screen:'明るく重ねる',multiply:'暗く重ねる',lighten:'明るい部分を残す',darken:'暗い部分を残す',overlay:'明暗を強める',difference:'色の違いを出す'};
-const mix = {normal:'source-over',screen:'screen',multiply:'multiply',lighten:'lighten',darken:'darken',overlay:'overlay',difference:'difference'};
+const mixLabels={normal:'普通に重ねる',screen:'明るく重ねる',multiply:'暗く重ねる',lighten:'明るい部分を残す',darken:'暗い部分を残す',overlay:'明暗を強める',difference:'色の違いを出す',add:'加算・発光',softlight:'柔らかな光',hardlight:'強い光',exclusion:'除外',dodge:'覆い焼き',burn:'焼き込み'};
+const mix = {normal:'source-over',screen:'screen',multiply:'multiply',lighten:'lighten',darken:'darken',overlay:'overlay',difference:'difference',add:'lighter',softlight:'soft-light',hardlight:'hard-light',exclusion:'exclusion',dodge:'color-dodge',burn:'color-burn'};
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const totalTime=()=>totalDuration(state.project.clips);
 const time=(n)=>{let x=Math.max(0,Math.floor(n||0));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');};
@@ -128,6 +128,7 @@ function renderTimeline(){
   }finally{syncing=false;}
 }
 window.__subehaSelectLayer=(id)=>{selectedOverlay=id;renderTimeline();};
+window.__subehaMaskOpen=()=>showPanel('mask');
 window.__subehaDirectSuspend=()=>editMode!==null||window.__subehaCGTouchActive===true;
 function selectedLayer(){return (state.project.overlays||[]).find(x=>x.id===selectedOverlay)||null;}
 async function importOverlay(files){
@@ -150,13 +151,14 @@ function keyframeValue(layer,t){
   return base;
 }
 function overlayImage(layer,view,asset){
+  if(!layerNeedsProcessing(layer))return view;
   const sw=asset.width||view.videoWidth||1,sh=asset.height||view.videoHeight||1;
   const cfg=normalizedRetouch(layer.videoRetouch);
   const scale=Math.min(1,(cfg?.enabled?cfg.quality:640)/Math.max(sw,sh));
   const w=Math.max(2,Math.round(sw*scale)),h=Math.max(2,Math.round(sh*scale));
-  const signature=JSON.stringify([asset.id,layer.key,layer.mask,layer.points,layer.feather,layer.chroma,layer.videoRetouch]);
+  const signature=JSON.stringify([asset.id,layer.key,layer.mask,layer.points,layer.feather,layer.maskGeometry,layer.chroma,layer.videoRetouch]);
   const cache=layerBuffers.get(layer.id);
-  if(asset.type==='image'&&!layer.videoRetouch&&cache?.signature===signature)return cache.canvas;
+  if(asset.type==='image'&&!layer.videoRetouch&&cache?.signature===signature&&cache.canvas.width===w&&cache.canvas.height===h)return cache.canvas;
   let buffer=cache?.canvas;
   if(!buffer||buffer.width!==w||buffer.height!==h){buffer=document.createElement('canvas');buffer.width=w;buffer.height=h;}
   const b=buffer.getContext('2d',{willReadFrequently:true});b.clearRect(0,0,w,h);
@@ -173,21 +175,27 @@ function overlayImage(layer,view,asset){
     try{const pixels=b.getImageData(0,0,w,h);chromaPixels(pixels,layer.chroma);b.putImageData(pixels,0,0);}catch(e){console.warn('Chroma',e);}
   }
   if(layer.mask&&layer.mask!=='rect'){
-    const mask=document.createElement('canvas');mask.width=w;mask.height=h;
-    const m=mask.getContext('2d');
-    m.fillStyle='#fff';m.beginPath();
-    if(layer.mask==='circle'||layer.mask==='soft')m.ellipse(w/2,h/2,w*.49,h*.49,0,0,Math.PI*2);
-    else if(layer.mask==='polygon'&&(layer.points?.length||0)>=3){
-      for(let i=0;i<layer.points.length;i++){const p=layer.points[i];i===0?m.moveTo(p.x*w,p.y*h):m.lineTo(p.x*w,p.y*h);}m.closePath();
-    }else m.rect(0,0,w,h);
-    // A soft mask is an actual alpha mask, not a decorative gradient.
-    const feather=Math.min(40,Math.max(0,Number(layer.feather)||((layer.mask==='soft')?0.12:0))*Math.min(w,h));
-    if(feather>0)m.filter=`blur(${feather}px)`;
-    m.fill();m.filter='none';
-    b.save();b.globalCompositeOperation='destination-in';b.drawImage(mask,0,0);b.restore();
+    const g=maskSettings(layer),key=JSON.stringify([w,h,layer.mask,layer.points,g]);
+    let entry=maskBuffers.get(layer.id);
+    if(entry?.key!==key){
+     const mask=entry?.canvas||document.createElement('canvas');mask.width=w;mask.height=h;
+     const m=mask.getContext('2d');m.clearRect(0,0,w,h);m.fillStyle='#fff';m.beginPath();
+     if(layer.mask==='polygon'&&(layer.points?.length||0)>=3){
+      for(let i=0;i<layer.points.length;i++){const q=layer.points[i];i===0?m.moveTo(q.x*w,q.y*h):m.lineTo(q.x*w,q.y*h);}m.closePath();
+     }else if(['circle','soft','box'].includes(layer.mask)){
+      m.save();m.translate(g.x*w,g.y*h);m.rotate(g.angle*Math.PI/180);
+      if(layer.mask==='box')m.rect(-g.width*w/2,-g.height*h/2,g.width*w,g.height*h);
+      else m.ellipse(0,0,g.width*w/2,g.height*h/2,0,0,Math.PI*2);
+      m.restore();
+     }else m.rect(0,0,w,h);
+     const feather=Math.min(80,g.feather*Math.min(w,h));if(feather>0)m.filter='blur('+feather+'px)';
+     m.fill();m.filter='none';
+     if(g.invert){m.globalCompositeOperation='xor';m.fillRect(0,0,w,h);m.globalCompositeOperation='source-over';}
+     entry={key,canvas:mask};maskBuffers.set(layer.id,entry);
+    }
+    b.save();b.globalCompositeOperation='destination-in';b.drawImage(entry.canvas,0,0);b.restore();
   }
-  if(asset.type==='image')layerBuffers.set(layer.id,{signature,canvas:buffer});
-  else layerBuffers.delete(layer.id);
+  layerBuffers.set(layer.id,{signature,canvas:buffer});
   return buffer;
 }
 function effectivePosition(layer,props){
@@ -198,6 +206,7 @@ function effectivePosition(layer,props){
 function renderLayers(){
   const W=canvas.width,H=canvas.height;
   const layers=state.project.overlays||[],ids=new Set(layers.map(l=>l.id)),activeVideos=new Set();
+  for(const cache of [layerBuffers,maskBuffers])for(const id of cache.keys())if(!ids.has(id))cache.delete(id);
   for(const [id,v] of playbackVideos)if(!ids.has(id)){v.pause();v.removeAttribute('src');v.load();playbackVideos.delete(id);}
   for(const layer of layers){
     if(layer.visible===false)continue;
@@ -214,7 +223,7 @@ function renderLayers(){
     if(!view||(asset.type==='video'&&view.readyState<2))continue;
     const rendered=overlayImage(layer,view,asset);if(!rendered)continue;
     const props=effectivePosition(layer,keyframeValue(layer,local));
-    const w=W*props.scale,h=w*rendered.height/rendered.width;
+    const w=W*props.scale,h=w*(rendered.videoHeight||rendered.naturalHeight||rendered.height)/(rendered.videoWidth||rendered.naturalWidth||rendered.width);
     if(!(w>0&&h>0))continue;
     ctx.save();ctx.globalAlpha=clamp(props.opacity,0,1);ctx.globalCompositeOperation=mix[layer.blend]||'source-over';
     ctx.translate(props.x*W,props.y*H);ctx.rotate(props.rotation*Math.PI/180);
@@ -467,7 +476,7 @@ function showPanel(which){
     if(!layer){panel('素材を重ねる','<p>画像・動画を重ね、キーフレームや合成方法を設定できます。</p><button id="pro-import-layer" class="pro-primary">＋ 画像・動画レイヤー</button>');}
     else{
       const fields=[['x',0,1,.01],['y',0,1,.01],['scale',.1,1.9,.01],['opacity',0,1,.01],['rotation',-180,180,1],['duration',.2,180,.1],['start',0,180,.1]];
-      panel('重ねた素材を編集','<button id="pro-import-layer" class="pro-primary">＋ レイヤーを追加</button><div class="pro-controls">'+fields.map(([k,a,b,c])=>createControl(k,'pro-'+k,a,b,c,layer[k])).join('')+'</div><label class="pro-select">重なり方 <select id="pro-blend">'+Object.keys(mix).map(k=>'<option value="'+k+'" '+(layer.blend===k?'selected':'')+'>'+(mixLabels[k]||k)+'</option>').join('')+'</select></label><label class="pro-select">見せる形 <select id="pro-mask"><option value="rect">通常</option><option value="circle">円形</option><option value="soft">柔らかい円</option><option value="polygon">多角形</option></select></label><div class="pro-controls">'+createControl('境界ぼかし','pro-feather',0,.25,.005,layer.feather??0)+'</div><div class="pro-inline"><button id="pro-polygon">✎ 輪郭を描く</button><button id="pro-finish-polygon">輪郭確定</button><button id="pro-keyframe">◆ この位置を動きの記録点を追加</button><button id="pro-remove-layer" class="pro-danger">レイヤー削除</button></div><div class="pro-motion-presets"><strong>登場アニメーション</strong><div class="pro-motion-options">'+Object.entries(OVERLAY_MOTIONS).map(([key,label])=>'<button data-overlay-motion="'+key+'">'+label+'</button>').join('')+'</div></div><p class="pro-tip">動きの記録点: '+(layer.keyframes?.length||0)+' / レイヤーを選ぶと時間軸に表示</p>');
+      panel('重ねた素材を編集','<button id="pro-import-layer" class="pro-primary">＋ レイヤーを追加</button><div class="pro-controls">'+fields.map(([k,a,b,c])=>createControl(k,'pro-'+k,a,b,c,layer[k])).join('')+'</div><label class="pro-select">重なり方 <select id="pro-blend">'+Object.keys(mix).map(k=>'<option value="'+k+'" '+(layer.blend===k?'selected':'')+'>'+(mixLabels[k]||k)+'</option>').join('')+'</select></label><label class="pro-select">見せる形 <select id="pro-mask"><option value="rect">通常</option><option value="circle">円形</option><option value="soft">柔らかい円</option><option value="box">四角形</option><option value="polygon">多角形</option></select></label><div class="pro-controls">'+createControl('境界ぼかし','pro-feather',0,.25,.005,layer.feather??0)+'</div><div class="pro-inline"><button id="pro-polygon">✎ 輪郭を描く</button><button id="pro-finish-polygon">輪郭確定</button><button id="pro-keyframe">◆ この位置を動きの記録点を追加</button><button id="pro-remove-layer" class="pro-danger">レイヤー削除</button></div><div class="pro-motion-presets"><strong>登場アニメーション</strong><div class="pro-motion-options">'+Object.entries(OVERLAY_MOTIONS).map(([key,label])=>'<button data-overlay-motion="'+key+'">'+label+'</button>').join('')+'</div></div><p class="pro-tip">動きの記録点: '+(layer.keyframes?.length||0)+' / レイヤーを選ぶと時間軸に表示</p>');
       $('pro-mask').value=layer.mask||'rect';$('pro-feather').oninput=e=>{const n=Number(e.target.value);$('pro-feather-value').textContent=n;changeLayer(l=>l.feather=n);};$('pro-polygon').onclick=beginPolygon;$('pro-finish-polygon').onclick=()=>{editMode=null;toast('多角形を確定しました');showPanel('overlay');};$('pro-blend').onchange=e=>changeLayer(l=>l.blend=e.target.value);$('pro-mask').onchange=e=>changeLayer(l=>l.mask=e.target.value);
       bindSliders('overlay',fields,(k,n)=>changeLayer(l=>l[k]=n));
       $('pro-content').querySelectorAll('[data-overlay-motion]').forEach(button=>button.onclick=()=>{const next=overlayMotion(layer,button.dataset.overlayMotion);changeLayer(l=>{l.keyframes=next.keyframes;});showPanel('overlay');toast('アニメーションを設定しました');});
@@ -475,16 +484,37 @@ function showPanel(which){
       $('pro-remove-layer').onclick=()=>{state.project.overlays=state.project.overlays.filter(l=>l.id!==layer.id);selectedOverlay=null;save();renderTimeline();showPanel('overlay');draw();};
     }
     $('pro-import-layer').onclick=()=>$('pro-overlay-picker').click();
+  }else if(which==='mask'){
+    const l=selectedLayer();if(!l){panel('マスク','<p>先に重ねた素材を選択してください。</p>');return;}
+    const g=maskSettings(l),kind=l.mask||'rect';
+    panel('マスク','<div class="pro-composite-choices">'+[['rect','なし'],['circle','楕円'],['box','四角'],['soft','柔らかい円'],['polygon','自由輪郭']].map(([key,label])=>'<button data-mask-shape="'+key+'" class="'+(kind===key?'selected':'')+'">'+label+'</button>').join('')+'</div>'+
+      (kind==='rect'?'':kind==='polygon'?'<div class="pro-inline"><button id="pro-mask-draw">輪郭を描く</button><button id="pro-mask-done">確定</button></div>':'<div class="pro-controls">'+[['x','中心 X',0,1,.01],['y','中心 Y',0,1,.01],['width','幅',.05,2,.01],['height','高さ',.05,2,.01],['angle','角度',-180,180,1]].map(([k,label,min,max,step])=>createControl(label,'pro-mask-'+k,min,max,step,g[k])).join('')+'</div>')+
+      (kind==='rect'?'':'<details class="pro-composite-details"><summary>境界・反転</summary>'+createControl('境界ぼかし','pro-mask-feather',0,.25,.005,g.feather)+'<label class="pro-select"><input id="pro-mask-invert" type="checkbox" '+(g.invert?'checked':'')+'> 内外を反転</label></details>')+'<button id="pro-mask-reset">マスクを解除</button>');
+    const update=patch=>changeLayer(layer=>{layer.maskGeometry={...(layer.maskGeometry||{}),...patch};});
+    for(const button of $('pro-content').querySelectorAll('[data-mask-shape]'))button.onclick=()=>{changeLayer(layer=>{layer.mask=button.dataset.maskShape;if(layer.mask==='soft'&&layer.feather==null)layer.feather=.12;});showPanel('mask');};
+    for(const k of ['x','y','width','height','angle']){const el=$('pro-mask-'+k);if(el)bindCompositeSlider(el,n=>{l.maskGeometry={...(l.maskGeometry||{}),[k]:n};});}
+    if($('pro-mask-feather'))bindCompositeSlider($('pro-mask-feather'),n=>{l.feather=n;});
+    if($('pro-mask-invert'))$('pro-mask-invert').onchange=e=>update({invert:e.target.checked});
+    if($('pro-mask-draw'))$('pro-mask-draw').onclick=beginPolygon;
+    if($('pro-mask-done'))$('pro-mask-done').onclick=()=>{editMode=null;showPanel('mask');};
+    $('pro-mask-reset').onclick=()=>{changeLayer(layer=>{layer.mask='rect';delete layer.maskGeometry;delete layer.feather;});showPanel('mask');};
   }else if(which==='chroma'){
-    const l=selectedLayer();if(!l){panel('背景色を消す','<p>先にオーバーレイから動画・画像レイヤーを選択してください。</p>');return;}
-    const cfg=l.chroma||{enabled:false,color:'#00ff00',similarity:.23,softness:.12,spill:.4};
-    panel('背景の色を透明にする','<label class="pro-select"><input type="checkbox" id="pro-key-enable" '+(cfg.enabled?'checked':'')+'> 背景色を消す処理を使う</label><label class="pro-select">消す色 <input id="pro-key-color" type="color" value="'+(cfg.color||'#00ff00')+'"></label><div class="pro-controls">'+[
-      ['similarity',0,.8,.01],['softness',.005,.5,.005],['spill',0,1,.05]
-    ].map(([k,a,b,step])=>createControl(k,'pro-key-'+k,a,b,step,cfg[k]??0)).join('')+'</div><p class="pro-tip">グリーンバック・ブルーバック等の単色背景向け。被写体と背景が似た色の場合、輪郭が欠けます。</p>');
-    const update=(k,val)=>changeLayer(layer=>{layer.chroma={enabled:false,color:'#00ff00',similarity:.23,softness:.12,spill:.4,...layer.chroma,[k]:val};layerBuffers.delete(layer.id);});
-    $('pro-key-enable').onchange=e=>update('enabled',e.target.checked);
-    $('pro-key-color').oninput=e=>update('color',e.target.value);
-    for(const k of ['similarity','softness','spill'])$('pro-key-'+k).oninput=e=>{const val=Number(e.target.value);$('pro-key-'+k+'-value').textContent=val;update(k,val);};
+    const l=selectedLayer();if(!l){panel('背景色を消す','<p>先に重ねた素材を選択してください。</p>');return;}
+    const cfg=normalizeChroma(l.chroma);
+    panel('クロマキー','<div class="pro-composite-choices"><button data-key-preset="#00ff00">緑</button><button data-key-preset="#0000ff">青</button><button data-key-preset="#ffffff">白</button><button data-key-preset="#000000">黒</button></div>'+
+      '<label class="pro-select"><input type="checkbox" id="pro-key-enable" '+(cfg.enabled?'checked':'')+'> 背景色を消す</label><label class="pro-select">消す色 <input id="pro-key-color" type="color" value="'+cfg.color+'"></label>'+
+      '<button id="pro-key-sample" class="pro-primary">素材から色を選ぶ</button><div id="pro-key-sample-area" hidden><p class="pro-tip">元の素材の消したい背景をタップ</p><canvas id="pro-key-sample-view" aria-label="背景色のサンプル"></canvas><p id="pro-key-sample-status" role="status"></p></div>'+
+      createControl('色の近さ','pro-key-similarity',0,.8,.01,cfg.similarity)+
+      '<details class="pro-composite-details"><summary>輪郭・色かぶりの調整</summary>'+createControl('輪郭の柔らかさ','pro-key-softness',.005,.5,.005,cfg.softness)+createControl('色かぶり除去','pro-key-spill',0,1,.05,cfg.spill)+'<label class="pro-select">色の判定 <select id="pro-key-mode"><option value="rgb">明るさも考慮</option><option value="chroma">色味を優先</option></select></label></details><button id="pro-key-reset">解除</button>');
+    const update=patch=>changeLayer(layer=>{layer.chroma={...normalizeChroma(layer.chroma),...patch};});
+    const choose=color=>{update({color,enabled:true});$('pro-key-color').value=color;$('pro-key-enable').checked=true;};
+    $('pro-key-mode').value=cfg.mode;$('pro-key-mode').onchange=e=>update({mode:e.target.value});
+    $('pro-key-enable').onchange=e=>update({enabled:e.target.checked});
+    $('pro-key-color').onchange=e=>choose(e.target.value);
+    for(const button of $('pro-content').querySelectorAll('[data-key-preset]'))button.onclick=()=>choose(button.dataset.keyPreset);
+    for(const k of ['similarity','softness','spill'])bindCompositeSlider($('pro-key-'+k),n=>{l.chroma={...normalizeChroma(l.chroma),[k]:n};});
+    $('pro-key-reset').onclick=()=>{update({enabled:false});showPanel('chroma');};
+    $('pro-key-sample').onclick=()=>openKeySample(l,choose);
   }else if(which==='tracking'){
     const l=selectedLayer();if(!l){panel('簡易ポイント追跡','<p>追従させるレイヤーを先に選択してください。</p>');return;}
     panel('簡易ポイント追跡','<p>ベース動画の模様・角などをタップして再生すると、その点の動きをレイヤーへ適用します。</p><div class="pro-inline"><button id="pro-begin-track" class="pro-primary">⊙ 追跡点を選択</button><button id="pro-end-track">追跡終了</button><button id="pro-clear-track" class="pro-danger">軌跡を削除</button></div><p class="pro-tip">記録点: '+(l.tracking?.points?.length||0)+'。パン・平行移動向けの軽量ブロック照合。遮蔽、回転、激しい動きには弱く、AI人物認識ではありません。</p>');
@@ -552,6 +582,33 @@ function showPanel(which){
     $('pro-effect-amount').oninput=e=>{const n=Number(e.target.value);$('pro-effect-amount-value').textContent=n;updateClip(x=>x.effectAmount=n);};
 
   }
+}
+function bindCompositeSlider(el,apply){
+ let dirty=false;const flush=()=>{if(dirty){dirty=false;save();renderTimeline();}};
+ el.oninput=()=>{if(state.recording)return;const v=Number(el.value);apply(v);const out=$(el.id+'-value');if(out)out.textContent=v;dirty=true;draw();};
+ for(const type of ['change','pointerup','pointercancel','blur'])el.addEventListener(type,flush);
+}
+function openKeySample(layer,choose){
+ if(state.recording)return;
+ const area=$('pro-key-sample-area'),surface=$('pro-key-sample-view'),status=$('pro-key-sample-status'),asset=state.assets.get(layer.assetId);
+ if(!asset)return toast('素材が見つかりません');
+ area.hidden=false;status.textContent='素材を準備中…';
+ const sample=surface.getContext('2d',{willReadFrequently:true});
+ let video=null,ready=false,timer;
+ const cleanup=()=>{clearTimeout(timer);if(video){video.pause();video.removeAttribute('src');video.load();video=null;}};
+ const render=view=>{if(!surface.isConnected){cleanup();return;}const w=asset.width||view.videoWidth||view.naturalWidth,h=asset.height||view.videoHeight||view.naturalHeight;if(!w||!h)return;
+  const scale=Math.min(1,480/Math.max(w,h));surface.width=Math.max(1,Math.round(w*scale));surface.height=Math.max(1,Math.round(h*scale));sample.drawImage(view,0,0,surface.width,surface.height);ready=true;status.textContent='背景の色をタップ';cleanup();};
+ if(asset.type==='image'&&asset.image)render(asset.image);
+ else if(asset.type==='video'){
+  video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='auto';
+  const target=Math.max(0,Math.min(Math.max(0,asset.duration-.04),(Number(layer.offset)||0)+Math.max(0,state.current-layer.start)));
+  video.onloadeddata=()=>{if(!video)return;if(Math.abs(video.currentTime-target)>.03){try{video.currentTime=target;}catch{render(video);}}else render(video);};
+  video.onseeked=()=>{if(video)render(video);};video.onerror=()=>{status.textContent='素材を開けませんでした';cleanup();};
+  timer=setTimeout(()=>{status.textContent='フレームを取得できませんでした。再試行してください';cleanup();},8000);video.src=asset.url;
+ }
+ surface.onclick=e=>{if(!ready||state.recording||selectedLayer()?.id!==layer.id)return;const rect=surface.getBoundingClientRect();
+  try{const color=sampleKeyColor(sample.getImageData(0,0,surface.width,surface.height),(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);if(color){choose(color);status.textContent='選択した色 '+color;}}
+  catch{status.textContent='色を読み取れませんでした';}};
 }
 function changeLayer(fn){const layer=selectedLayer();if(!layer||state.recording)return;fn(layer);layerBuffers.delete(layer.id);save();renderTimeline();draw();}
 function setupTextStudio(){
