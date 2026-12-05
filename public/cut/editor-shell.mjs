@@ -212,6 +212,8 @@ function installShell(){
  const layerTools=()=>[
   make('‹','back',()=>{modeState.mode='main';renderToolbar();}),
   make('編集','overlay',()=>openTool('overlay')),
+  make('フィルタ','filters',()=>window.__subehaSelectedLayerFX?.('filters')),
+  make('調整','adjust',()=>window.__subehaSelectedLayerFX?.('grade')),
   make('レイヤー','layers',()=>window.__subehaLayersOpen?.()),
   make('マスク','brush',()=>{window.__subehaFXClose?.();mini.hidden=true;sheet.hidden=true;window.__subehaMaskOpen?.();}),
   make('クロマキー','filters',()=>openTool('chroma')),
