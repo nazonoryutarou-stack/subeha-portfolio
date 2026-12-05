@@ -141,7 +141,7 @@ async function importOverlay(files){
   }
   save();renderTimeline();closeDrawer();draw();toast('素材を重ねました。指で動かせます。');
 }
-function makeOverlayVideo(asset,layerId){const key=layerId||asset.id;let v=playbackVideos.get(key);if(v&&v.dataset.assetId===asset.id)return v;if(v){v.pause();v.removeAttribute('src');v.load();}v=document.createElement('video');v.src=asset.url;v.dataset.assetId=asset.id;v.muted=true;v.playsInline=true;v.preload='auto';playbackVideos.set(key,v);return v;}
+function makeOverlayVideo(asset,layerId){const key=layerId||asset.id;let v=playbackVideos.get(key);if(v&&v.dataset.assetId===asset.id)return v;if(v){v.pause();v.removeAttribute('src');v.load();}v=document.createElement('video');v.src=asset.url;v.dataset.assetId=asset.id;v.muted=true;v.playsInline=true;v.preload='auto';playbackVideos.set(key,v);for(const event of ['loadeddata','seeked'])v.addEventListener(event,()=>{if(!state.playing&&playbackVideos.get(key)===v)draw();});return v;}
 function keyframeValue(layer,t){
   const points=(layer.keyframes||[]).slice().sort((a,b)=>a.time-b.time);const base={x:layer.x,y:layer.y,scale:layer.scale,opacity:layer.opacity,rotation:layer.rotation};
   if(!points.length)return base;if(t<=points[0].time)return {...base,...points[0]};
