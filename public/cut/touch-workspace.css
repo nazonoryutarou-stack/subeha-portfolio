@@ -101,3 +101,11 @@
 .cut-layer-hint{flex:0 0 auto;margin:0;padding:10px 13px;font-size:10px;color:#a4a6b1;border-top:1px solid #393a42}
 .cut-layer-empty{margin:0;padding:18px;text-align:center;font-size:12px;color:#b7b7bf}
 @media(max-width:370px){.cut-layer-inventory{padding-inline:5px}.cut-layer-entry{gap:3px}.cut-layer-reorder,.cut-layer-visibility{flex-basis:31px;min-width:31px}.cut-workspace-foot>span{display:none}}
+
+/* Independent timed tracks with selected range handles. Vertical scroll stays native. */
+#cut-timeline-content [data-timed-id]{touch-action:pan-y;box-sizing:border-box}
+#cut-timeline-content .cut-timed-selected{outline:1px solid #fff;outline-offset:-1px;padding-left:13px;padding-right:13px;min-width:28px}
+.cut-timed-trim{position:absolute;top:0;bottom:0;width:12px;background:#f5f5f7;z-index:8;touch-action:none;cursor:ew-resize}
+.cut-timed-trim.left{left:0;border-radius:2px 0 0 2px}
+.cut-timed-trim.right{right:0;border-radius:0 2px 2px 0}
+.cut-timed-trim:after{content:'';position:absolute;left:5px;top:5px;bottom:5px;width:2px;background:#74747c}
