@@ -26,6 +26,7 @@ const shell = document.querySelector('.timeline-shell');
 let selectedOverlay = null;
 let selectedAudio=null, selectedCue=null, captionOffset=0, editMode=null, trackingSession=null, lastTrackingAt=-1;
 const layerBuffers=new Map(),maskBuffers=new Map();
+let keySampleCleanup=null;
 const waveformCache=new Map(),waveformPending=new Set();
 const audioEngine=createMultiAudioEngine({state,getGraph:api.getAudioGraph});
 const trackCanvas=document.createElement('canvas');trackCanvas.width=180;trackCanvas.height=320;
@@ -43,9 +44,9 @@ const safe=(v)=>String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>
 
 const proFieldNames={x:'左右の位置',y:'上下の位置',scale:'大きさ',opacity:'透明度',rotation:'回転角度',duration:'表示する長さ（秒）',start:'開始する時刻（秒）',brightness:'明るさ',contrast:'くっきり度',saturation:'色の鮮やかさ',hue:'色合い',blur:'ぼかし',zoomscale:'拡大率',clipopacity:'透明度',feather:'境界をぼかす',clipvolume:'動画の音量'};
 function createControl(label,id,min,max,step,value){return '<label class="pro-slider">'+(proFieldNames[label]||label)+' <output id="'+id+'-value">'+value+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';}
-function panel(title,body){$('pro-title').textContent=title;$('pro-content').innerHTML=body;openDrawer();}
+function panel(title,body){keySampleCleanup?.();$('pro-title').textContent=title;$('pro-content').innerHTML=body;openDrawer();}
 function openDrawer(){document.body.classList.add('pro-open');document.querySelector('.tools-shell').classList.remove('pro-visible');}
-function closeDrawer(){document.body.classList.remove('pro-open');}
+function closeDrawer(){keySampleCleanup?.();document.body.classList.remove('pro-open');}
 function installChrome(){
   document.title='動画編集';
   document.querySelector('.brand').textContent='動画編集';
@@ -151,7 +152,7 @@ function keyframeValue(layer,t){
   return base;
 }
 function overlayImage(layer,view,asset){
-  if(!layerNeedsProcessing(layer))return view;
+  if(!layerNeedsProcessing(layer)){layerBuffers.delete(layer.id);maskBuffers.delete(layer.id);return view;}
   const sw=asset.width||view.videoWidth||1,sh=asset.height||view.videoHeight||1;
   const cfg=normalizedRetouch(layer.videoRetouch);
   const scale=Math.min(1,(cfg?.enabled?cfg.quality:640)/Math.max(sw,sh));
@@ -223,7 +224,7 @@ function renderLayers(){
     if(!view||(asset.type==='video'&&view.readyState<2))continue;
     const rendered=overlayImage(layer,view,asset);if(!rendered)continue;
     const props=effectivePosition(layer,keyframeValue(layer,local));
-    const w=W*props.scale,h=w*(rendered.videoHeight||rendered.naturalHeight||rendered.height)/(rendered.videoWidth||rendered.naturalWidth||rendered.width);
+    const w=W*props.scale,h=w*(asset.height||rendered.videoHeight||rendered.naturalHeight||rendered.height)/(asset.width||rendered.videoWidth||rendered.naturalWidth||rendered.width);
     if(!(w>0&&h>0))continue;
     ctx.save();ctx.globalAlpha=clamp(props.opacity,0,1);ctx.globalCompositeOperation=mix[layer.blend]||'source-over';
     ctx.translate(props.x*W,props.y*H);ctx.rotate(props.rotation*Math.PI/180);
@@ -590,12 +591,13 @@ function bindCompositeSlider(el,apply){
 }
 function openKeySample(layer,choose){
  if(state.recording)return;
+ keySampleCleanup?.();
  const area=$('pro-key-sample-area'),surface=$('pro-key-sample-view'),status=$('pro-key-sample-status'),asset=state.assets.get(layer.assetId);
  if(!asset)return toast('素材が見つかりません');
  area.hidden=false;status.textContent='素材を準備中…';
  const sample=surface.getContext('2d',{willReadFrequently:true});
  let video=null,ready=false,timer;
- const cleanup=()=>{clearTimeout(timer);if(video){video.pause();video.removeAttribute('src');video.load();video=null;}};
+ const cleanup=()=>{clearTimeout(timer);if(video){video.onloadeddata=video.onseeked=video.onerror=null;video.pause();video.removeAttribute('src');video.load();video=null;}if(keySampleCleanup===cleanup)keySampleCleanup=null;};keySampleCleanup=cleanup;
  const render=view=>{if(!surface.isConnected){cleanup();return;}const w=asset.width||view.videoWidth||view.naturalWidth,h=asset.height||view.videoHeight||view.naturalHeight;if(!w||!h)return;
   const scale=Math.min(1,480/Math.max(w,h));surface.width=Math.max(1,Math.round(w*scale));surface.height=Math.max(1,Math.round(h*scale));sample.drawImage(view,0,0,surface.width,surface.height);ready=true;status.textContent='背景の色をタップ';cleanup();};
  if(asset.type==='image'&&asset.image)render(asset.image);
