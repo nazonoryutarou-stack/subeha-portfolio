@@ -44,3 +44,27 @@ export function applyOverlayTransform(layer,second,patch){
   else copy.push({time:local,x:layer.x??.5,y:layer.y??.5,scale:layer.scale??.5,rotation:layer.rotation??0,opacity:layer.opacity??1,...patch});
   changed.keyframes=copy.sort((a,b)=>a.time-b.time);return changed;
 }
+
+/* Timed layers share a project-time window; audio/video also have a source offset. */
+export function timedBounds(item,kind){
+ const start=Math.max(0,Number(item.start)||0);
+ const end=kind==='caption'?Math.max(start,Number(item.end)||start):start+Math.max(0,Number(item.duration)||0);
+ return {start,end,duration:end-start};
+}
+export function moveTimedItem(item,kind,delta,total){
+ const b=timedBounds(item,kind);
+ const start=clamp(b.start+delta,0,Math.max(0,total-b.duration));
+ return kind==='caption'?{start,end:start+b.duration}:{start};
+}
+export function trimTimedItem(item,kind,edge,delta,total,sourceDuration=Infinity){
+ const b=timedBounds(item,kind),source=Number.isFinite(sourceDuration)&&sourceDuration>0;
+ const offset=Math.max(0,Number(item.offset)||0);
+ const minimum=Math.min(.08,b.duration||.08);
+ let start=b.start,end=b.end;
+ if(edge==='left')start=clamp(b.start+delta,source?Math.max(0,b.start-offset):0,Math.max(b.start,b.end-minimum));
+ if(edge==='right')end=clamp(b.end+delta,b.start+minimum,Math.max(b.start+minimum,Math.min(Math.max(total,b.end),source?b.start+Math.max(minimum,sourceDuration-offset):Infinity)));
+ if(kind==='caption')return {start,end};
+ const out={start,duration:end-start};
+ if(source)out.offset=offset+start-b.start;
+ return out;
+}
