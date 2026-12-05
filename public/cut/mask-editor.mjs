@@ -8,23 +8,25 @@ export function mountMaskEditor({state,canvas,stage,getLayer,getBox,draw,commit,
  const bar=document.createElement('div');bar.className='cut-mask-bar';
  bar.innerHTML='<button data-mask-action="cancel">取消</button><button data-mask-action="undo">1点戻す</button><span role="status"></span><button data-mask-action="done">✓ 確定</button>';
  host.append(svg,bar);stage.append(host);
- let session=null,gesture=null;
+ let session=null,gesture=null,lastLayout='';
  const button=k=>bar.querySelector('[data-mask-action="'+k+'"]');
  const status=bar.querySelector('[role="status"]');
  const node=(tag,attrs)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));svg.append(el);return el;};
- function valid(){return session&&getLayer()?.id===session.id&&!state.recording&&!state.playing&&state.current>=session.start&&state.current<=session.end;}
- function finish(ok){
+ function valid(){return session&&getLayer()===session.layer&&!state.recording&&!state.playing&&state.current>=session.start&&state.current<=session.end;}
+ function finish(ok,reopen=true){
   if(!session)return;
   if(ok&&session.draft.mask==='polygon'&&session.draft.points.length<3){toast('輪郭には3点以上必要です');return;}
   const s=session;session=null;gesture=null;host.hidden=true;
-  if(ok&&getLayer()?.id===s.id&&!state.recording)commit(s.draft);
-  draw();onClose(ok);
+  if(ok&&getLayer()===s.layer&&!state.recording)commit(s.draft);
+  draw();onClose(ok,reopen);
  }
  function layout(){
   if(!session)return;
-  if(!valid()){finish(false);return;}
+  if(!valid()){finish(false,false);return;}
   const r=canvas.getBoundingClientRect(),parent=stage.getBoundingClientRect(),b=getBox(getLayer());
   if(!b||r.width<2||r.height<2)return;
+  const signature=JSON.stringify([r.left,r.top,r.width,r.height,parent.left,parent.top,canvas.width,canvas.height,b,session.draft]);
+  if(signature===lastLayout)return;lastLayout=signature;
   Object.assign(svg.style,{left:(r.left-parent.left)+'px',top:(r.top-parent.top)+'px',width:r.width+'px',height:r.height+'px'});
   svg.setAttribute('viewBox','0 0 '+canvas.width+' '+canvas.height);svg.replaceChildren();
   const unit=canvas.width/r.width,handleRadius=15*unit;
@@ -72,12 +74,12 @@ export function mountMaskEditor({state,canvas,stage,getLayer,getBox,draw,commit,
  for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,release);
  button('cancel').onclick=()=>finish(false);button('done').onclick=()=>finish(true);
  button('undo').onclick=()=>{session?.draft.points.pop();draw();layout();};
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)finish(false);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)finish(false,false);});
  return {start(layer,kind){
   if(session)finish(false);
   if(state.recording||state.playing||layer.visible===false||state.current<layer.start||state.current>layer.start+layer.duration){toast('素材が表示される位置で停止してから編集してください');return false;}
   if(!getBox(layer))return false;
   const draft={mask:kind,maskGeometry:{...maskSettings(layer)},points:kind==='polygon'?(layer.mask==='polygon'?(layer.points||[]).map(p=>({...p})):[]):[]};
-  session={id:layer.id,start:layer.start,end:layer.start+layer.duration,draft};host.hidden=false;draw();layout();return true;
- },active:()=>!!session,preview:layer=>session?.id===layer.id?{...layer,...session.draft}:layer,tick:layout,cancel:()=>finish(false)};
+  session={id:layer.id,layer,start:layer.start,end:layer.start+layer.duration,draft};lastLayout='';host.hidden=false;draw();layout();return true;
+ },active:()=>!!session,preview:layer=>valid()&&session.layer===layer?{...layer,...session.draft,mask:session.draft.mask==='polygon'&&session.draft.points.length<3?'rect':session.draft.mask}:layer,tick:layout,cancel:()=>finish(false)};
 }
