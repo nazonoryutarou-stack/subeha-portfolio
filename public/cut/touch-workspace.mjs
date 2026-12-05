@@ -4,7 +4,7 @@ import {layerSummary,moveOverlayOrder,stackTime,displayLayerEntries} from './lay
 import {effectEntriesAtSpans} from './fx-timeline-core.mjs';
 import {FX_LABELS} from './fx-lab-core.mjs';
 import {createFilmstripCache} from './filmstrip-cache.mjs';
-import {clamp,timelineScroll,timelineTime,rulerStep,clipTrim,moveClip,applyOverlayTransform} from './touch-edit.mjs';
+import {clamp,timelineScroll,timelineTime,rulerStep,clipTrim,moveClip,applyOverlayTransform,timedBounds,moveTimedItem,trimTimedItem} from './touch-edit.mjs';
 
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
 const clock=t=>`${String(Math.floor(Math.max(0,t)/60)).padStart(2,'0')}:${String(Math.floor(Math.max(0,t)%60)).padStart(2,'0')}`;
@@ -123,8 +123,37 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  }
 
  let blockScroll=false,pinching=false,dragging=false,longTimer=null,rendering=false,renderFrame=0,dragData=null,gestureOrigin=null;
- let lastSelected='',lastSummary='',pendingHoldStart=null,suppressTapUntil=0;
+ let lastSelected='',lastSummary='',pendingHoldStart=null,suppressTapUntil=0,timedSelection=null,activePointer=null;
  const projectDuration=()=>totalDuration(state.project.clips);
+ const timedRows=kind=>({audio:state.project.audioTracks,layer:state.project.overlays,text:state.project.texts,caption:state.project.captions})[kind]||[];
+ const timedRow=(kind,id)=>timedRows(kind).find(x=>x.id===id);
+ function selectTimed(kind,id){
+  const row=timedRow(kind,id);if(!row)return;
+  timedSelection={kind,id};
+  const b=timedBounds(row,kind);
+  if(state.current<b.start||state.current>=b.end)seek(Math.min(projectDuration(),b.start+Math.min(.01,b.duration/2)));
+  if(kind==='layer'){if(!window.__subehaDirectSelect?.('layer',id)||row.visible===false)onSelectLayer(id);}
+  else if(kind==='audio')onSelectAudio(id);
+  else if(kind==='text'){state.selectedText=id;if(!window.__subehaDirectSelect?.('text',id))api.setPanel('text');}
+  else if(kind==='caption'){if(!window.__subehaDirectSelect?.('caption',id))onSelectCaption(id);}
+  render();
+ }
+ function setupTimedPill(pill,kind,id,rowIndex){
+  pill.dataset.timedKind=kind;pill.dataset.timedId=id;
+  pill.style.top=(rowIndex*29+2)+'px';
+  if(timedSelection?.kind!==kind||timedSelection?.id!==id)return;
+  pill.classList.add('cut-timed-selected');
+  for(const edge of ['left','right']){
+   const h=el('span','cut-timed-trim '+edge);h.dataset.timedTrim=edge;h.setAttribute('aria-label',edge==='left'?'開始を調整':'終了を調整');pill.append(h);
+  }
+ }
+ function updateTimedPill(data){
+  const b=timedBounds(data.row,data.kind);
+  data.pill.style.left=(scroller.clientWidth/2+b.start*pps())+'px';data.pill.style.width=Math.max(7,b.duration*pps())+'px';
+  $('cut-selection').textContent='開始 '+b.start.toFixed(2)+'秒 · 長さ '+b.duration.toFixed(2)+'秒';
+  draw();
+ }
+
  const pps=()=>getZoom();
  function setTimelineScale(value){
    const t=timelineTime(scroller.scrollLeft,pps(),projectDuration());
@@ -138,7 +167,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  function selectClip(id,{jump=false}={}){
    if(!state.project.clips.some(c=>c.id===id))return;
    const span=spans(state.project.clips).find(row=>row.clip.id===id);
-   state.selectedClip=id;
+   timedSelection=null;state.selectedClip=id;
    api.setPanel('clips');
    // Selection and current preview must refer to the same clip when adding
    // effects or trimming. Preserve playhead position if already inside.
@@ -201,8 +230,8 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      overlay.style.height=(overlayRows.length?overlayRows.length*29:0)+'px';
      for(const [rowIndex,record] of overlayRows.entries()){
       const l=record.item,x=pad+number(l.start)*scale,w=number(l.duration)*scale;
-      const pill=addPill(overlay,{left:x,width:w,cls:'cut-overlay-pill'+(l.visible===false?' cut-layer-invisible':''),text:'▧ '+(state.assets.get(l.assetId)?.name||'レイヤー').slice(0,18),title:'この素材を選択',onclick:()=>{seek(Math.max(0,l.start+.02));if(!window.__subehaDirectSelect?.('layer',l.id))onSelectLayer(l.id);}});
-      pill.style.top=(rowIndex*29+2)+'px';pill.dataset.layerId=l.id;
+      const pill=addPill(overlay,{left:x,width:w,cls:'cut-overlay-pill'+(l.visible===false?' cut-layer-invisible':''),text:'▧ '+(state.assets.get(l.assetId)?.name||'レイヤー').slice(0,18),title:'この素材を選択',onclick:()=>selectTimed('layer',l.id)});
+      pill.dataset.layerId=l.id;setupTimedPill(pill,'layer',l.id,rowIndex);
      }
      $('cut-layer-stack-count').textContent=String(layerSummary(state.project,state.assets,state.current).entries.filter(item=>item.kind!=='cg').length);
      // The purple effect strips belong to the same timeline, not a detached
@@ -232,12 +261,23 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      }
      if(!drawer.hidden)renderInventory();
      const audio=$('cut-audio-lane');audio.replaceChildren();
-     for(const a of state.project.audioTracks||[]){const x=pad+number(a.start)*scale,w=number(a.duration)*scale;
-       addPill(audio,{left:x,width:w,cls:'cut-audio-pill',text:'♫ '+(state.assets.get(a.assetId)?.name||'音声').slice(0,17),title:'音声トラックを編集・移動',onclick:()=>onSelectAudio(a.id)}).dataset.audioId=a.id;
+     const audioRows=state.project.audioTracks||[];audio.style.height=(audioRows.length*29)+'px';
+     for(const [i,a] of audioRows.entries()){
+       const pill=addPill(audio,{left:pad+number(a.start)*scale,width:number(a.duration)*scale,cls:'cut-audio-pill',text:'♫ '+(state.assets.get(a.assetId)?.name||'音声').slice(0,17),title:'音声を選択・移動',onclick:()=>selectTimed('audio',a.id)});
+       pill.dataset.audioId=a.id;setupTimedPill(pill,'audio',a.id,i);
      }
      const sub=$('cut-caption-lane');sub.replaceChildren();
-     for(const t of state.project.texts||[]){addPill(sub,{left:pad+number(t.start)*scale,width:number(t.duration)*scale,cls:'cut-text-pill',text:'Ｔ '+(t.text||'文字').slice(0,22),onclick:()=>{state.selectedText=t.id;api.setPanel('text');document.querySelector('.tools-shell')?.classList.add('pro-visible');}}).dataset.textId=t.id;}
-     for(const c of state.project.captions||[]){addPill(sub,{left:pad+number(c.start)*scale,width:Math.max(.08,number(c.end)-number(c.start))*scale,cls:'cut-caption-pill',text:'▤ '+(c.text||'字幕').slice(0,22),onclick:()=>onSelectCaption(c.id)}).dataset.captionId=c.id;}
+     const titles=[...(state.project.texts||[]).map(row=>({kind:'text',row})),...(state.project.captions||[]).map(row=>({kind:'caption',row}))];
+     // Each title has its own lane; subtitles use packed non-overlapping lanes.
+     const cueEnds=[];let titleCount=0;
+     for(const {kind,row} of titles.sort((a,b)=>a.kind===b.kind?number(a.row.start)-number(b.row.start):a.kind==='text'?-1:1)){
+       const b=timedBounds(row,kind);let index;
+       if(kind==='text')index=titleCount++;
+       else{let lane=cueEnds.findIndex(end=>end<=b.start);if(lane<0)lane=cueEnds.length;cueEnds[lane]=b.end;index=titleCount+lane;}
+       const pill=addPill(sub,{left:pad+b.start*scale,width:Math.max(.08,b.duration)*scale,cls:kind==='text'?'cut-text-pill':'cut-caption-pill',text:(kind==='text'?'Ｔ ':'▤ ')+(row.text||'文字').slice(0,22),onclick:()=>selectTimed(kind,row.id)});
+       pill.dataset[kind==='text'?'textId':'captionId']=row.id;setupTimedPill(pill,kind,row.id,index);
+     }
+     sub.style.height=((titleCount+cueEnds.length)*29)+'px';
      renderQuick();
    }finally{rendering=false;}
  }
@@ -249,7 +289,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    renderTransformBox();
  }
  function updateFromScroll(){
-   if(blockScroll||pinching||dragging||state.playing)return;
+   if(blockScroll||pinching||dragging||state.playing||state.recording)return;
    if(renderFrame)cancelAnimationFrame(renderFrame);
    renderFrame=requestAnimationFrame(()=>{
      renderFrame=0;const t=timelineTime(scroller.scrollLeft,pps(),projectDuration());
@@ -266,6 +306,18 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  });
  scroller.addEventListener('click',e=>{if(performance.now()<suppressTapUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
  scroller.addEventListener('pointerdown',e=>{
+   if(state.recording||pinching||activePointer!==null)return;
+   activePointer=e.pointerId;
+   const timed=e.target.closest('[data-timed-id]');
+   if(timed){
+     const kind=timed.dataset.timedKind,id=timed.dataset.timedId,row=timedRow(kind,id);if(!row){activePointer=null;return;}
+     const edge=e.target.closest('[data-timed-trim]')?.dataset.timedTrim;
+     const asset=state.assets.get(row.assetId);
+     const sourceDuration=kind==='audio'||(kind==='layer'&&asset?.type==='video')?asset?.duration:Infinity;
+     dragData={mode:edge?'trim-timed':'move-timed',kind,id,row,pill:timed,edge,startX:e.clientX,startY:e.clientY,snapshot:{...row},sourceDuration,active:!!edge};
+     if(edge){e.preventDefault();e.stopPropagation();dragging=true;scroller.setPointerCapture(e.pointerId);timed.classList.add('cut-dragging');}
+     return;
+   }
    const fxHandle=e.target.closest('[data-fx-trim]'),fxPill=e.target.closest('[data-effect-id]');
    if(fxHandle&&fxPill){
     const row=spans(state.project.clips).find(x=>x.clip.id===fxPill.dataset.effectClip);
@@ -303,6 +355,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    }
  },true);
  scroller.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activePointer||pinching)return;
    if(longTimer && dragData?.mode!=='reorder'){
      // Allow normal scroll gestures to cancel the long-press.
      // On pointer moves the queued click will still work.
@@ -313,7 +366,19 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      if(!p || !pendingHoldStart || Math.hypot(e.clientX-pendingHoldStart.x,e.clientY-pendingHoldStart.y)>10){clearTimeout(longTimer);longTimer=null;pendingHoldStart=null;}
    }
    if(!dragData)return;
-   if(dragData.mode==='trim-fx'){
+   if(dragData.mode==='trim-timed'||dragData.mode==='move-timed'){
+     const data=dragData,dx=e.clientX-data.startX,dy=e.clientY-data.startY;
+     if(!data.active){
+      if(Math.abs(dx)<7||Math.abs(dy)>Math.abs(dx))return;
+      data.active=true;dragging=true;scroller.setPointerCapture(e.pointerId);
+      data.pill.classList.add('cut-dragging');window.__subehaTrash?.begin(data.kind,data.id,e);
+     }
+     e.preventDefault();
+     const delta=dx/pps();
+     Object.assign(data.row,data.mode==='trim-timed'?trimTimedItem(data.snapshot,data.kind,data.edge,delta,projectDuration(),data.sourceDuration):moveTimedItem(data.snapshot,data.kind,delta,projectDuration()));
+     if(data.mode==='move-timed')window.__subehaTrash?.move(e);
+     updateTimedPill(data);
+   }else if(dragData.mode==='trim-fx'){
      e.preventDefault();
      const d=(e.clientX-dragData.startX)/pps();
      const {fx,edge,original,duration}=dragData;
@@ -352,21 +417,34 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    }
  });
  function finishDrag(e){
+   if(e.pointerId!==activePointer)return;
+   activePointer=null;
    if(longTimer){clearTimeout(longTimer);longTimer=null;}pendingHoldStart=null;
    if(!dragData)return;
    const data=dragData;dragData=null;
    const wasDragging=dragging;dragging=false;
-   const removed=e.type==='pointerup'&&!['trim','trim-fx'].includes(data.mode)?window.__subehaTrash?.finish(e):false;
+   const removed=e.type==='pointerup'&&!['trim','trim-fx','trim-timed'].includes(data.mode)&&data.active!==false?window.__subehaTrash?.finish(e):false;
    window.__subehaTrash?.cancel();
    if(removed){suppressTapUntil=performance.now()+420;lastSelected='';lastSummary='';render();return;}
-   if(data.mode==='trim-fx'){
-     if(e.type==='pointercancel'){data.fx.start=data.original.start;data.fx.end=data.originalEnd;render();return;}
+   if(data.mode==='trim-timed'||data.mode==='move-timed'){
+     if(e.type!=='pointerup'){
+      for(const key of ['start','end','duration','offset']){if(key in data.snapshot)data.row[key]=data.snapshot[key];else delete data.row[key];}
+      draw();render();return;
+     }
+     if(data.active){
+      if(data.kind==='caption')state.project.captions.sort((a,b)=>a.start-b.start);
+      timedSelection={kind:data.kind,id:data.id};save();refreshAll();suppressTapUntil=performance.now()+300;
+     }else if(Math.hypot(e.clientX-data.startX,e.clientY-data.startY)<7){selectTimed(data.kind,data.id);suppressTapUntil=performance.now()+300;}
+   }else if(data.mode==='trim-fx'){
+     if(e.type!=='pointerup'){data.fx.start=data.original.start;data.fx.end=data.originalEnd;render();return;}
      const after=data.edge==='left'?data.fx.start:data.fx.end;
      const before=data.edge==='left'?data.original.start:data.original.end;
      if(Math.abs(after-before)>.001){save();refreshAll();suppressTapUntil=performance.now()+300;}
    }else if(data.mode==='trim'){
+     if(e.type!=='pointerup'){Object.assign(data.clip,data.snapshot);draw();render();return;}
      if(Math.abs(data.snapshot.start-data.clip.start)+Math.abs(data.snapshot.end-data.clip.end)>.001){save();refreshAll();const row=spans(state.project.clips).find(r=>r.clip.id===data.clip.id);seek((row?.start||0)+(data.edge==='right'?row?.length||0:0));}
    }else if(data.mode==='reorder'){
+     if(e.type!=='pointerup'){render();return;}
      const next=moveClip(state.project.clips,data.id,data.currentIndex);
      if(next.some((c,i)=>c.id!==state.project.clips[i]?.id)){state.project.clips=next;save();refreshAll();api.toast('クリップを並べ替えました（変更箇所の転換は解除）');}
    }else if(wasDragging && (data.mode==='move-layer'||data.mode==='move-audio')){save();refreshAll();}
@@ -374,10 +452,11 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
  }
  scroller.addEventListener('pointerup',finishDrag);
  scroller.addEventListener('pointercancel',finishDrag);
+ scroller.addEventListener('lostpointercapture',finishDrag);
  scroller.addEventListener('pointerleave',()=>{if(longTimer){clearTimeout(longTimer);longTimer=null;}});
  let previousTouchDistance=0,previousZoom=0;
  scroller.addEventListener('touchstart',e=>{
-   if(e.touches.length===2){pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
+   if(e.touches.length===2){if(activePointer!==null)finishDrag({pointerId:activePointer,type:'pointercancel'});pinching=true;previousTouchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);previousZoom=pps();}
  },{passive:true});
  scroller.addEventListener('touchmove',e=>{
    if(dragging&&dragData?.mode!=='trim'){e.preventDefault();return;}
@@ -386,7 +465,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    const gap=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
    if(previousTouchDistance>4){setTimelineScale(previousZoom*gap/previousTouchDistance);}
  },{passive:false});
- scroller.addEventListener('touchend',e=>{if(e.touches.length<2)pinching=false;},{passive:true});
+ for(const type of ['touchend','touchcancel'])scroller.addEventListener(type,e=>{if(e.touches.length<2)pinching=false;},{passive:true});
  function selectedText(){return state.project.texts.find(t=>t.id===state.selectedText);}
  function activeTransform(){
    if(getEditMode?.())return null;
