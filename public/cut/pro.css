@@ -135,3 +135,15 @@ body{background:#0b0c10!important;font-size:13px}
 .pro-composite-details{margin:8px 0;padding:8px 0;border-top:1px solid #555}
 .pro-composite-details summary{cursor:pointer;padding:8px 0}
 #pro-key-sample-view{display:block;max-width:100%;max-height:30dvh;width:auto;height:auto;margin:6px auto;touch-action:manipulation;cursor:crosshair;border:1px solid #777;border-radius:6px}
+
+#cut-mask-editor[hidden]{display:none!important}
+#cut-mask-editor{position:absolute;inset:0;z-index:18;pointer-events:none}
+#cut-mask-editor svg{position:absolute;overflow:hidden;touch-action:none;pointer-events:auto}
+.cut-mask-outline{fill:#ffffff13;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:5 3}
+.cut-mask-handle{fill:#d94561;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;cursor:grab}
+.cut-mask-point{fill:#f95d79;stroke:white;stroke-width:1;vector-effect:non-scaling-stroke}
+.cut-mask-symbol{fill:#fff;pointer-events:none;font-weight:bold}
+.cut-mask-bar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;max-width:98%;padding:4px;background:#23232bea;border-radius:12px;pointer-events:auto;color:white;font-size:10px;white-space:nowrap}
+.cut-mask-bar button{min-height:38px;padding:5px 9px;border-radius:8px;border:1px solid #777;background:#393943;color:white;white-space:nowrap}
+.cut-mask-bar [data-mask-action="done"]{background:#c33d59}
+.cut-mask-bar button:disabled{opacity:.45}
