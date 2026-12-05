@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {timelineScroll,timelineTime,rulerStep,clipTrim,moveClip,applyOverlayTransform} from '../touch-edit.mjs';
+import {timelineScroll,timelineTime,rulerStep,clipTrim,moveClip,applyOverlayTransform,timedBounds,moveTimedItem,trimTimedItem} from '../touch-edit.mjs';
 assert.equal(timelineScroll(3,36),108);
 assert.equal(timelineTime(108,36,100),3);
 assert.equal(timelineTime(1000,36,9),9);
@@ -29,3 +29,16 @@ assert.equal(inserted.keyframes.length,2);
 assert.equal(inserted.keyframes[1].time,2);
 assert.equal(applyOverlayTransform({x:.5,start:0,duration:3},2,{x:.8}).x,.8);
 console.log('touch timeline geometry: PASS');
+
+const audio={start:2,duration:4,offset:1};
+assert.deepEqual(trimTimedItem(audio,'audio','left',1,12,10),{start:3,duration:3,offset:2});
+assert.deepEqual(trimTimedItem(audio,'audio','left',-9,12,10),{start:1,duration:5,offset:0});
+assert.deepEqual(trimTimedItem(audio,'audio','right',20,12,10),{start:2,duration:9,offset:1});
+assert.deepEqual(moveTimedItem(audio,'audio',30,12),{start:8});
+const cue={start:3,end:5,text:'字幕'};
+assert.deepEqual(moveTimedItem(cue,'caption',-10,12),{start:0,end:2});
+assert.deepEqual(trimTimedItem(cue,'caption','left',1,12),{start:4,end:5});
+assert.deepEqual(trimTimedItem(cue,'caption','right',20,12),{start:3,end:12});
+assert.deepEqual(timedBounds(cue,'caption'),{start:3,end:5,duration:2});
+assert.deepEqual(trimTimedItem({start:2,duration:4},'text','right',20,12),{start:2,duration:10});
+assert.equal(audio.offset,1);
