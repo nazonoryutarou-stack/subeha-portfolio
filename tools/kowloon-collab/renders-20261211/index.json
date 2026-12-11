@@ -1,0 +1,530 @@
+[
+ {
+  "file": "v20-south-front-ortho.jpg.b64.txt",
+  "description": "南面正面（直交投影、v20）（カラー）",
+  "jpeg_bytes": 32067,
+  "base64_chars": 42756,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "4dc7878fd94ea991dd74d0afa62de82a4f682c2fe83258291b3a9434b63b2579",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    0,
+    -300,
+    24
+   ],
+   "look_at": [
+    0,
+    -40,
+    24
+   ],
+   "type": "ORTHO",
+   "lens_mm": null,
+   "ortho_scale": 235.0,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     -1.0,
+     -300.0
+    ],
+    [
+     0.0,
+     1.0,
+     -0.0,
+     24.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-south-front-ortho-gray.jpg.b64.txt",
+  "description": "南面正面（直交投影、v20）（無彩色）",
+  "jpeg_bytes": 31234,
+  "base64_chars": 41648,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "aad3760c01cd9414626fb6b4a3119dfef8f41a19ee4907ef893a84ec1167db3b",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    0,
+    -300,
+    24
+   ],
+   "look_at": [
+    0,
+    -40,
+    24
+   ],
+   "type": "ORTHO",
+   "lens_mm": null,
+   "ortho_scale": 235.0,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     -1.0,
+     -300.0
+    ],
+    [
+     0.0,
+     1.0,
+     -0.0,
+     24.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-south-close-sw.jpg.b64.txt",
+  "description": "南面西南寄り近景（直交投影、v20）（カラー）",
+  "jpeg_bytes": 63238,
+  "base64_chars": 84320,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "fd51bfd7f5fd8f317a877c72aa102e3412bf7f1fd658ece6dabb4aed5cffd66b",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    -68,
+    -165,
+    24
+   ],
+   "look_at": [
+    -68,
+    -52,
+    22
+   ],
+   "type": "ORTHO",
+   "lens_mm": null,
+   "ortho_scale": 85.0,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -68.0
+    ],
+    [
+     0.0,
+     0.0177,
+     -0.9998,
+     -165.0
+    ],
+    [
+     0.0,
+     0.9998,
+     0.0177,
+     24.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-south-close-sw-gray.jpg.b64.txt",
+  "description": "南面西南寄り近景（直交投影、v20）（無彩色）",
+  "jpeg_bytes": 60057,
+  "base64_chars": 80076,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "93f48c2427235ac716b029f463b9acd38a4842a35b3847a429c361368abf2291",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    -68,
+    -165,
+    24
+   ],
+   "look_at": [
+    -68,
+    -52,
+    22
+   ],
+   "type": "ORTHO",
+   "lens_mm": null,
+   "ortho_scale": 85.0,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -68.0
+    ],
+    [
+     0.0,
+     0.0177,
+     -0.9998,
+     -165.0
+    ],
+    [
+     0.0,
+     0.9998,
+     0.0177,
+     24.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-sw-p0cam.jpg.b64.txt",
+  "description": "西南角P0カメラ（52mm、v20）（カラー）",
+  "jpeg_bytes": 40364,
+  "base64_chars": 53820,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "66ab06e2bcd5ba78f6198c1cb22a074cfa9cb279812290d2d544579b51c0ecfd",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    -261,
+    -123,
+    14
+   ],
+   "look_at": [
+    -28,
+    10,
+    16
+   ],
+   "type": "PERSP",
+   "lens_mm": 52.0,
+   "ortho_scale": null,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     0.4957,
+     -0.0065,
+     -0.8684,
+     -261.0
+    ],
+    [
+     -0.8685,
+     -0.0037,
+     -0.4957,
+     -123.0
+    ],
+    [
+     -0.0,
+     1.0,
+     -0.0075,
+     14.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-sw-p0cam-gray.jpg.b64.txt",
+  "description": "西南角P0カメラ（52mm、v20）（無彩色）",
+  "jpeg_bytes": 38541,
+  "base64_chars": 51388,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "2dcd1b8784c49c2ea1abc5f48fc7cb85e96f69de4b10590738368726fdb0b92c",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    -261,
+    -123,
+    14
+   ],
+   "look_at": [
+    -28,
+    10,
+    16
+   ],
+   "type": "PERSP",
+   "lens_mm": 52.0,
+   "ortho_scale": null,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     0.4957,
+     -0.0065,
+     -0.8684,
+     -261.0
+    ],
+    [
+     -0.8685,
+     -0.0037,
+     -0.4957,
+     -123.0
+    ],
+    [
+     -0.0,
+     1.0,
+     -0.0075,
+     14.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-north-front-ortho.jpg.b64.txt",
+  "description": "北面正面（直交投影、v20）（カラー）",
+  "jpeg_bytes": 26637,
+  "base64_chars": 35516,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "f79fe16fe7e2c4db04d11a9933218f09fd1761e2e68499e404a7a919e58f8392",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    0,
+    300,
+    26
+   ],
+   "look_at": [
+    0,
+    40,
+    24
+   ],
+   "type": "ORTHO",
+   "lens_mm": null,
+   "ortho_scale": 235.0,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     -1.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     -0.0077,
+     1.0,
+     300.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0077,
+     26.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v20-north-front-ortho-gray.jpg.b64.txt",
+  "description": "北面正面（直交投影、v20）（無彩色）",
+  "jpeg_bytes": 25769,
+  "base64_chars": 34360,
+  "size": [
+   800,
+   533
+  ],
+  "sha256_jpeg": "df4f0014da857bbfc138eb0ca1f06352f0e5f1297222806c8ae2cb2a37b04ff0",
+  "camera": {
+   "model": "kowloon-base-v20.blend (v19形状+南面採録立面は非表示)",
+   "camera_location": [
+    0,
+    300,
+    26
+   ],
+   "look_at": [
+    0,
+    40,
+    24
+   ],
+   "type": "ORTHO",
+   "lens_mm": null,
+   "ortho_scale": 235.0,
+   "clip_start": 0.1,
+   "clip_end": 2000,
+   "matrix_world": [
+    [
+     -1.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     -0.0077,
+     1.0,
+     300.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0077,
+     26.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "resolution": [
+    960,
+    640
+   ],
+   "engine": "BLENDER_EEVEE"
+  }
+ },
+ {
+  "file": "v19-north-section.jpg.b64.txt",
+  "description": "北部断面寄り（v19既存レンダ、カメラ行列未記録）（カラー）",
+  "jpeg_bytes": 33471,
+  "base64_chars": 44628,
+  "size": [
+   800,
+   514
+  ],
+  "sha256_jpeg": "361335f7768006be6b2ccdf599738cb80915ec1ac4871c1f00f36ef8d1f9a833",
+  "camera": "未記録（既存レンダ）"
+ },
+ {
+  "file": "v19-north-section-gray.jpg.b64.txt",
+  "description": "北部断面寄り（v19既存レンダ、カメラ行列未記録）（無彩色）",
+  "jpeg_bytes": 32032,
+  "base64_chars": 42712,
+  "size": [
+   800,
+   514
+  ],
+  "sha256_jpeg": "ee8c10d88c946e7c993e36dce3da6ae32577ea0bd2906626ea948182df7d34ca",
+  "camera": "未記録（既存レンダ）"
+ },
+ {
+  "file": "v20-south-facade-source.jpg.b64.txt",
+  "description": "南面資料採録用独立立面A-D（v20、写真同定未成立）（カラー）",
+  "jpeg_bytes": 60796,
+  "base64_chars": 81064,
+  "size": [
+   800,
+   571
+  ],
+  "sha256_jpeg": "d45ed718cbbeb24e2560fc2c65e898b43fed3efef99cb2f7f94e342008935efb",
+  "camera": "未記録（既存レンダ）"
+ },
+ {
+  "file": "v20-south-facade-source-gray.jpg.b64.txt",
+  "description": "南面資料採録用独立立面A-D（v20、写真同定未成立）（無彩色）",
+  "jpeg_bytes": 59259,
+  "base64_chars": 79012,
+  "size": [
+   800,
+   571
+  ],
+  "sha256_jpeg": "b712ca89c2b458f16b3861d8992367590fdb7816a6583cf4d9da15eaa9462a44",
+  "camera": "未記録（既存レンダ）"
+ }
+]
