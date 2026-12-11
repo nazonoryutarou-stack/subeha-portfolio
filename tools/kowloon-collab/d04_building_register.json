@@ -1,0 +1,483 @@
+{
+  "schema": "kowloon-d04-building-register-v1",
+  "source_csv_blob": "4ed2ef0caae18b34dc93eac7390efa2e4c6fbed9",
+  "source_csv": "correspondence_d04_19.csv",
+  "historical_source": "Watanabe & Ibayashi 1993 Fig.4 as transcribed by Muse; this script does not independently verify the original",
+  "notes": [
+    "Building names and mappings inherited from Muse, not independently confirmed",
+    "Recorded units belong to a D04 building, never its constituent mesh pieces",
+    "Scenario roof = hypothetical v16 ground + recorded storeys × assumed pitch; model coordinates, NOT historical absolute elevations",
+    "44.5m is the v16 model hypothesis, not a verified legal altitude limit",
+    "Overlap sums cannot substitute for polygon union; no new geometric validation"
+  ],
+  "stats": {
+    "buildings": 19,
+    "pieces": 22,
+    "recorded_units_unique": 676,
+    "recorded_units_naive": 925,
+    "recorded_storeys_sum": 252,
+    "roof_above_hypothetical_44_5m_by_pitch": {
+      "3": {
+        "known_buildings": 18,
+        "above": 15,
+        "unknown": [
+          "QL"
+        ]
+      },
+      "2.65": {
+        "known_buildings": 18,
+        "above": 10,
+        "unknown": [
+          "QL"
+        ]
+      },
+      "2.75": {
+        "known_buildings": 18,
+        "above": 12,
+        "unknown": [
+          "QL"
+        ]
+      }
+    }
+  },
+  "buildings": [
+    {
+      "d04_id": "K1",
+      "name_as_in_muse_csv": "聯興樓一期",
+      "recorded_storeys": 13,
+      "recorded_units": 53,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_S023_1_F10",
+          "overlap_area_m2": 89.5,
+          "iou": 0.576,
+          "cover_of_d04": 0.576,
+          "model_ground_v16_m": 10.84,
+          "model_roof_v18_m": 40.39,
+          "scenario_roof_m": {
+            "3": 49.84,
+            "2.65": 45.29,
+            "2.75": 46.59
+          }
+        },
+        {
+          "model_id": "KWC_BLD_S023_0_F10",
+          "overlap_area_m2": 67.8,
+          "iou": 0.436,
+          "cover_of_d04": 0.436,
+          "model_ground_v16_m": 10.91,
+          "model_roof_v18_m": 40.39,
+          "scenario_roof_m": {
+            "3": 49.91,
+            "2.65": 45.36,
+            "2.75": 46.66
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K2",
+      "name_as_in_muse_csv": "聯興樓二期",
+      "recorded_storeys": 15,
+      "recorded_units": 53,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_214_F13",
+          "overlap_area_m2": 95,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 9.5,
+          "model_roof_v18_m": 44.5,
+          "scenario_roof_m": {
+            "3": 54.5,
+            "2.65": 49.25,
+            "2.75": 50.75
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K3",
+      "name_as_in_muse_csv": "聯興樓三期",
+      "recorded_storeys": 14,
+      "recorded_units": 41,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_215_F12",
+          "overlap_area_m2": 55.2,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 7.61,
+          "model_roof_v18_m": 44.01,
+          "scenario_roof_m": {
+            "3": 49.61,
+            "2.65": 44.71,
+            "2.75": 46.11
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K4",
+      "name_as_in_muse_csv": "聯興樓四期",
+      "recorded_storeys": 12,
+      "recorded_units": 12,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_216_F10",
+          "overlap_area_m2": 129.5,
+          "iou": 0.989,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 7.46,
+          "model_roof_v18_m": 40.98,
+          "scenario_roof_m": {
+            "3": 43.46,
+            "2.65": 39.26,
+            "2.75": 40.46
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K5A",
+      "name_as_in_muse_csv": "聯興樓五期A",
+      "recorded_storeys": 14,
+      "recorded_units": 14,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_217_F12",
+          "overlap_area_m2": 19.5,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 8.94,
+          "model_roof_v18_m": 43.92,
+          "scenario_roof_m": {
+            "3": 50.94,
+            "2.65": 46.04,
+            "2.75": 47.44
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K5B",
+      "name_as_in_muse_csv": "聯興樓五期B",
+      "recorded_storeys": 14,
+      "recorded_units": 27,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_218_F12",
+          "overlap_area_m2": 53.5,
+          "iou": 0.986,
+          "cover_of_d04": 0.995,
+          "model_ground_v16_m": 8.58,
+          "model_roof_v18_m": 43.92,
+          "scenario_roof_m": {
+            "3": 50.58,
+            "2.65": 45.68,
+            "2.75": 47.08
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K6",
+      "name_as_in_muse_csv": "聯興樓六期",
+      "recorded_storeys": 12,
+      "recorded_units": 12,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_219_F10",
+          "overlap_area_m2": 39.8,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 6.26,
+          "model_roof_v18_m": 41.15,
+          "scenario_roof_m": {
+            "3": 42.26,
+            "2.65": 38.06,
+            "2.75": 39.26
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K7A",
+      "name_as_in_muse_csv": "聯興樓七期A",
+      "recorded_storeys": 13,
+      "recorded_units": 13,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_220_F11",
+          "overlap_area_m2": 101.8,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 11.08,
+          "model_roof_v18_m": 42.32,
+          "scenario_roof_m": {
+            "3": 50.08,
+            "2.65": 45.53,
+            "2.75": 46.83
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K7B",
+      "name_as_in_muse_csv": "聯興樓七期B",
+      "recorded_storeys": 12,
+      "recorded_units": 12,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_221_F10",
+          "overlap_area_m2": 28.8,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 10.38,
+          "model_roof_v18_m": 40.74,
+          "scenario_roof_m": {
+            "3": 46.38,
+            "2.65": 42.18,
+            "2.75": 43.38
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K7C",
+      "name_as_in_muse_csv": "聯興樓七期C",
+      "recorded_storeys": 13,
+      "recorded_units": 26,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_222_F11",
+          "overlap_area_m2": 32.2,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 9.95,
+          "model_roof_v18_m": 42.41,
+          "scenario_roof_m": {
+            "3": 48.95,
+            "2.65": 44.4,
+            "2.75": 45.7
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "K8",
+      "name_as_in_muse_csv": "聯興樓八期",
+      "recorded_storeys": 14,
+      "recorded_units": 27,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_223_F12",
+          "overlap_area_m2": 25.8,
+          "iou": 0.99,
+          "cover_of_d04": 0.99,
+          "model_ground_v16_m": 9.84,
+          "model_roof_v18_m": 43.98,
+          "scenario_roof_m": {
+            "3": 51.84,
+            "2.65": 46.94,
+            "2.75": 48.34
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "X",
+      "name_as_in_muse_csv": "X樓",
+      "recorded_storeys": 14,
+      "recorded_units": 31,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_224_F12",
+          "overlap_area_m2": 65.2,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 9.5,
+          "model_roof_v18_m": 43.91,
+          "scenario_roof_m": {
+            "3": 51.5,
+            "2.65": 46.6,
+            "2.75": 48
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "R1",
+      "name_as_in_muse_csv": "榮華樓",
+      "recorded_storeys": 13,
+      "recorded_units": 14,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_225_F11",
+          "overlap_area_m2": 17,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 9.8,
+          "model_roof_v18_m": 42.33,
+          "scenario_roof_m": {
+            "3": 48.8,
+            "2.65": 44.25,
+            "2.75": 45.55
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "R2A",
+      "name_as_in_muse_csv": "榮貴樓A",
+      "recorded_storeys": 12,
+      "recorded_units": 13,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_226_F10",
+          "overlap_area_m2": 70.2,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 8.8,
+          "model_roof_v18_m": 40.88,
+          "scenario_roof_m": {
+            "3": 44.8,
+            "2.65": 40.6,
+            "2.75": 41.8
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "R2B",
+      "name_as_in_muse_csv": "榮貴樓B",
+      "recorded_storeys": 12,
+      "recorded_units": 33,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_227_F10",
+          "overlap_area_m2": 32.8,
+          "iou": 1,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 8.64,
+          "model_roof_v18_m": 40.92,
+          "scenario_roof_m": {
+            "3": 44.64,
+            "2.65": 40.44,
+            "2.75": 41.64
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "S",
+      "name_as_in_muse_csv": "三興樓",
+      "recorded_storeys": 14,
+      "recorded_units": 54,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_228_F12",
+          "overlap_area_m2": 109,
+          "iou": 0.998,
+          "cover_of_d04": 1,
+          "model_ground_v16_m": 8.51,
+          "model_roof_v18_m": 43.97,
+          "scenario_roof_m": {
+            "3": 50.51,
+            "2.65": 45.61,
+            "2.75": 47.01
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "WA",
+      "name_as_in_muse_csv": "萬安樓",
+      "recorded_storeys": 15,
+      "recorded_units": 73,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_S024_0_F13",
+          "overlap_area_m2": 75.5,
+          "iou": 0.707,
+          "cover_of_d04": 0.709,
+          "model_ground_v16_m": 6.59,
+          "model_roof_v18_m": 44.5,
+          "scenario_roof_m": {
+            "3": 51.59,
+            "2.65": 46.34,
+            "2.75": 47.84
+          }
+        },
+        {
+          "model_id": "KWC_BLD_S024_1_F14",
+          "overlap_area_m2": 31.5,
+          "iou": 0.296,
+          "cover_of_d04": 0.296,
+          "model_ground_v16_m": 6.79,
+          "model_roof_v18_m": 44.5,
+          "scenario_roof_m": {
+            "3": 51.79,
+            "2.65": 46.54,
+            "2.75": 48.04
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "WC",
+      "name_as_in_muse_csv": "萬成樓",
+      "recorded_storeys": 12,
+      "recorded_units": 45,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_230_F10",
+          "overlap_area_m2": 118.5,
+          "iou": 0.996,
+          "cover_of_d04": 0.998,
+          "model_ground_v16_m": 5.73,
+          "model_roof_v18_m": 41.05,
+          "scenario_roof_m": {
+            "3": 41.73,
+            "2.65": 37.53,
+            "2.75": 38.73
+          }
+        }
+      ]
+    },
+    {
+      "d04_id": "QL",
+      "name_as_in_muse_csv": "義學大樓",
+      "recorded_storeys": 14,
+      "recorded_units": 123,
+      "pieces": [
+        {
+          "model_id": "KWC_BLD_S025_4_F12",
+          "overlap_area_m2": 245.2,
+          "iou": 0.544,
+          "cover_of_d04": 0.544,
+          "model_ground_v16_m": null,
+          "model_roof_v18_m": null,
+          "scenario_roof_m": {
+            "3": null,
+            "2.65": null,
+            "2.75": null
+          }
+        },
+        {
+          "model_id": "KWC_BLD_S025_0_F11",
+          "overlap_area_m2": 213,
+          "iou": 0.473,
+          "cover_of_d04": 0.473,
+          "model_ground_v16_m": null,
+          "model_roof_v18_m": null,
+          "scenario_roof_m": {
+            "3": null,
+            "2.65": null,
+            "2.75": null
+          }
+        }
+      ]
+    }
+  ]
+}
