@@ -1,0 +1,213 @@
+{
+ "sheets": [
+  {
+   "sheet": "11-NE-11A",
+   "edition": "1987-05",
+   "file": "survey/HP1C-11NE11A-198705.tif",
+   "size_px": [
+    13228,
+    11811
+   ],
+   "tfw_pixel_m": [
+    0.06352807,
+    -0.06351677
+   ],
+   "tfw_origin": [
+    837454.81,
+    821644.74
+   ],
+   "geotiff_tags": "なし（TFWのみ）",
+   "grid": "Hong Kong 1980 Grid (EPSG:2326)［図葉表記1980 Grid］"
+  },
+  {
+   "sheet": "11-NW-15B",
+   "edition": "1985-02",
+   "file": "survey/HP1C-11NW15B-198502.tif",
+   "note": "城寨は図葉外（東縁以東）。周辺確認用"
+  },
+  {
+   "sheet": "11-NW-15B",
+   "edition": "1988-06",
+   "file": "survey/HP1C-11NW15B-198806.tif",
+   "note": "同上"
+  }
+ ],
+ "similarity_transform_model_to_grid": {
+  "rotation_deg": 32,
+  "scale": 1.08,
+  "origin_grid": [
+   837647.5,
+   821466.25
+  ],
+  "method": "モデル317棟輪郭辺と測量図インク（城寨マスク内）の距離変換スコア最小化。平均距離0.68m、中央値0.35m、0.75m以内67%",
+  "status": "暫定登録［推定］。形状不一致のため基準点残差は大きい"
+ },
+ "control_points": [
+  {
+   "name": "NW 40号西角",
+   "survey_grid": [
+    837515.7,
+    821475.1
+   ],
+   "model": [
+    -104.4,
+    55.4
+   ],
+   "residual_m": 18.4
+  },
+  {
+   "name": "SW 160号先端",
+   "survey_grid": [
+    837578.2,
+    821362.3
+   ],
+   "model": [
+    -102.2,
+    -45.5
+   ],
+   "residual_m": 4.2
+  },
+  {
+   "name": "SE 72号先端",
+   "survey_grid": [
+    837774.9,
+    821444.7
+   ],
+   "model": [
+    95.4,
+    -63.0
+   ],
+   "residual_m": 18.9
+  },
+  {
+   "name": "NE Garden/Shr",
+   "survey_grid": [
+    837742.1,
+    821536.4
+   ],
+   "model": [
+    88.8,
+    55.4
+   ],
+   "residual_m": 54.9,
+   "note": "モデル側対応点自体が不明瞭"
+  },
+  {
+   "name": "School中心",
+   "survey_grid": [
+    837657.2,
+    821461.6
+   ],
+   "model": [
+    32,
+    5
+   ],
+   "residual_m": 32.2,
+   "note": "モデル空地中心は推定"
+  },
+  {
+   "name": "東頭村道24号(K1)",
+   "survey_grid": [
+    837606.7,
+    821501.9
+   ],
+   "model": [
+    -10,
+    32
+   ],
+   "residual_m": 18.0
+  },
+  {
+   "name": "天后廟",
+   "survey_grid": [
+    837666.0,
+    821520.9
+   ],
+   "model": null,
+   "residual_m": null,
+   "note": "モデル側未同定、留保"
+  },
+  {
+   "name": "南門付近 龍津道屈曲",
+   "survey_grid": [
+    837651.4,
+    821381.6
+   ],
+   "model": null,
+   "residual_m": null,
+   "note": "モデル側未同定、留保"
+  }
+ ],
+ "shape_mismatch": {
+  "survey_edges_m": {
+   "NW-SW": 129.0,
+   "SW-SE": 213.3,
+   "SE-NE": 97.4,
+   "NE-NW": 234.6
+  },
+  "model_edges_m": {
+   "NW-SW": 100.9,
+   "SW-SE": 198.4,
+   "SE-NE": 118.6,
+   "NE-NW": 193.2
+  },
+  "note": "測量図は台形（北辺長・東辺短）、モデルは210x120矩形への強制変形。相似変換では同時一致しない［確定：寸法比較］"
+ },
+ "spot_heights": {
+  "datum": "Principal Datum上メートル（平均海面の約1.2m下）。spot heightはマンホール/十字位置、近似値、要検証（凡例）",
+  "contour_interval_m": 2,
+  "points": [
+   {
+    "value_m": 22.3,
+    "where": "東頭村道 西部",
+    "grid_approx": [
+     837545,
+     821490
+    ]
+   },
+   {
+    "value_m": 22.9,
+    "where": "東頭村道 24号付近",
+    "grid_approx": [
+     837605,
+     821505
+    ]
+   },
+   {
+    "value_m": 17.7,
+    "where": "東頭村道 北東部",
+    "grid_approx": [
+     837685,
+     821545
+    ]
+   },
+   {
+    "value_m": 17.5,
+    "where": "東頭村道 北東端",
+    "grid_approx": [
+     837700,
+     821550
+    ]
+   },
+   {
+    "value_m": 14.6,
+    "where": "東正道 北部",
+    "grid_approx": [
+     837760,
+     821560
+    ]
+   },
+   {
+    "value_m": 6.6,
+    "where": "東正道 南東部",
+    "grid_approx": [
+     837800,
+     821430
+    ]
+   }
+  ],
+  "inside_city": "城寨内部・龍津道沿いにspot heightなし［確定：図葉確認］。等高線も城寨内になし",
+  "interpretation": "北側道路22.9→南東6.6で差16.3m。渡辺・居林「最大約17m」と整合するが、道路標高であり城寨地盤そのものではない。13.7m一様斜面の根拠にはならない［推定］"
+ },
+ "south_identification": "Lambot台帳A-Dとの棟単位同定は未成立。登録残差（基準点18m級）が棟幅5-8mより大きく、第5回基準（独立6点・留保RMSE2%）を満たせない。独立立面のまま維持。南面チェーン22ピースの暫定対応はsouth-chain-survey-v21.csv"
+}
