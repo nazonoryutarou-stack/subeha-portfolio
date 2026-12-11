@@ -1,0 +1,13 @@
+{
+  "documentsTouched": 5,
+  "pagesLatest": 9,
+  "byStatus": {
+    "ok": 7,
+    "missing": 2
+  },
+  "storedPresentOkEmpty": 7,
+  "charsOkEmpty": 12068,
+  "sqlitePages": 9,
+  "sqliteFtsPages": 7,
+  "sqliteRuns": 2
+}

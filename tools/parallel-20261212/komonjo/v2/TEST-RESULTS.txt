@@ -1,0 +1,24 @@
+$ python3 -m unittest discover tests -v
+test_audit_missing_numbers (test_importer_v2.TestSampleReal.test_audit_missing_numbers) ... ok
+test_body_stored_ledger_ok_search_verify (test_importer_v2.TestSampleReal.test_body_stored_ledger_ok_search_verify) ... ok
+test_idempotency_ledger_and_store (test_importer_v2.TestSampleReal.test_idempotency_ledger_and_store) ... ok
+test_missing_and_corrupt_stored_refetched (test_importer_v2.TestSampleReal.test_missing_and_corrupt_stored_refetched) ... ok
+test_audit_classification (test_importer_v2.TestSynthetic.test_audit_classification) ... ok
+test_git_source_verification (test_importer_v2.TestSynthetic.test_git_source_verification) ... ok
+test_http_guard (test_importer_v2.TestSynthetic.test_http_guard) ... ok
+test_index_repair_and_rebuild (test_importer_v2.TestSynthetic.test_index_repair_and_rebuild) ... ok
+test_pair_selection (test_importer_v2.TestSynthetic.test_pair_selection) ... ok
+test_raw_vs_normalized_sha_and_empty (test_importer_v2.TestSynthetic.test_raw_vs_normalized_sha_and_empty) ... ok
+test_revision_and_source_verification (test_importer_v2.TestSynthetic.test_revision_and_source_verification) ... ok
+test_strict_utf8_decode_error_and_retry (test_importer_v2.TestSynthetic.test_strict_utf8_decode_error_and_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.002s
+
+OK
+
+$ sample CLI: import x2 / verify / stats / search (see sample/*.json)
+import-1 {'planned': 9, 'skippedExisting': 0, 'ok': 7, 'missing': 2, 'chars': 12068, 'rawBytes': 34769}
+import-2-rerun {'planned': 0, 'skippedExisting': 9, 'ok': 0, 'missing': 0, 'chars': 0, 'rawBytes': 0}
+verify {'ledgerLatestPages': 9, 'byStatus': {'ok': 7, 'missing': 2}, 'problems': [], 'ok': True}
+stats {'documentsTouched': 5, 'pagesLatest': 9, 'byStatus': {'ok': 7, 'missing': 2}, 'storedPresentOkEmpty': 7, 'charsOkEmpty': 12068, 'sqlitePages': 9, 'sqliteFtsPages': 7, 'sqliteRuns': 2}

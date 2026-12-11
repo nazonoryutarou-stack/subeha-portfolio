@@ -1,0 +1,1329 @@
+{
+  "title": "千里馬ベンチマーク例文48例",
+  "version": "v2-2026-12-12-chappy-review-dd3a660",
+  "source": "BENCHMARK.md §5（日本語正解文・カテゴリ設計）",
+  "rules": {
+    "dev": "各カテゴリ1-3: 調整・辞書追加に使用可。朝鮮語は自作候補（未検証、実放送引用ではない）",
+    "holdout": "各カテゴリ4-6: 真の盲検とは呼ばない。別評価者が朝鮮語原文（Gは日本語参照・意味単位も）を固定し調整側に見せず、モデル設定凍結後に評価する。固定時にSHA-256を記録する（HOLDOUT_PROTOCOL.md）",
+    "g_category": "audio_condition（音声条件）とja_reference（期待する意味）を分離する。ja_referenceに条件文を流用しない",
+    "scoring": "数値・否定・固有名詞等はmeaning_unitsの意味単位で採点する。単位の欠落・反転・取り違えは致命的誤りとして別集計する"
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "category": "A",
+      "category_name": "数値・日付・単位",
+      "split": "dev",
+      "ja_reference": "明日の平壌の最低気温はマイナス7度、最高気温は3度でしょう。",
+      "check_points": "負数・範囲",
+      "ko_candidate": "래일 평양의 최저기온은 령하 7도, 최고기온은 3도가 되겠습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "マイナス7度"
+        },
+        {
+          "kind": "numeric",
+          "text": "3度"
+        },
+        {
+          "kind": "proper_noun",
+          "text": "平壌"
+        },
+        {
+          "kind": "modality",
+          "text": "でしょう（推量）"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "A",
+      "category_name": "数値・日付・単位",
+      "split": "dev",
+      "ja_reference": "工場は今年の生産計画を112パーセント達成しました。",
+      "check_points": "%・超過",
+      "ko_candidate": "공장은 올해 생산계획을 112프로 수행하였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "112パーセント"
+        },
+        {
+          "kind": "predicate",
+          "text": "生産計画を達成した"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "category": "A",
+      "category_name": "数値・日付・単位",
+      "split": "dev",
+      "ja_reference": "会議は来月15日午前10時から開かれます。",
+      "check_points": "日付・時刻",
+      "ko_candidate": "회의는 다음달 15일 오전 10시부터 열립니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "来月15日"
+        },
+        {
+          "kind": "numeric",
+          "text": "午前10時"
+        },
+        {
+          "kind": "predicate",
+          "text": "会議が開かれる"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "category": "A",
+      "category_name": "数値・日付・単位",
+      "split": "holdout",
+      "ja_reference": "この橋の長さは1,250メートル、幅は18メートルです。",
+      "check_points": "桁・単位",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "1,250メートル"
+        },
+        {
+          "kind": "numeric",
+          "text": "18メートル"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "category": "A",
+      "category_name": "数値・日付・単位",
+      "split": "holdout",
+      "ja_reference": "参加者はおよそ3万5千人と伝えられています。",
+      "check_points": "概数・万単位",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "およそ3万5千人"
+        },
+        {
+          "kind": "modality",
+          "text": "伝えられている（伝聞）"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "category": "A",
+      "category_name": "数値・日付・単位",
+      "split": "holdout",
+      "ja_reference": "収穫量は昨年より2.4倍に増えました。",
+      "check_points": "小数・倍率",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "2.4倍"
+        },
+        {
+          "kind": "predicate",
+          "text": "昨年より増えた"
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "category": "B",
+      "category_name": "固有名詞・人名・機関名",
+      "split": "dev",
+      "ja_reference": "朝鮮労働党中央委員会が会議を行いました。",
+      "check_points": "辞書収録語",
+      "ko_candidate": "조선로동당 중앙위원회가 회의를 진행하였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": true,
+      "note": "自作候補・未検証。実放送の引用ではない。mt/benchmark.py既知文と重なる",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "朝鮮労働党中央委員会"
+        },
+        {
+          "kind": "predicate",
+          "text": "会議を行った"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "category": "B",
+      "category_name": "固有名詞・人名・機関名",
+      "split": "dev",
+      "ja_reference": "金正恩同志が新たに建設された工場を視察されました。",
+      "check_points": "人名＋敬称",
+      "ko_candidate": "김정은동지께서 새로 일떠선 공장을 돌아보시였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": true,
+      "note": "自作候補・未検証。実放送の引用ではない。mt/benchmark.py既知文と重なる",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "金正恩同志"
+        },
+        {
+          "kind": "predicate",
+          "text": "新たに建設された工場を視察した"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "category": "B",
+      "category_name": "固有名詞・人名・機関名",
+      "split": "dev",
+      "ja_reference": "労働新聞は今日の社説で増産を呼びかけました。",
+      "check_points": "機関紙名",
+      "ko_candidate": "로동신문은 오늘 사설에서 증산을 호소하였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "労働新聞"
+        },
+        {
+          "kind": "predicate",
+          "text": "社説で増産を呼びかけた"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "category": "B",
+      "category_name": "固有名詞・人名・機関名",
+      "split": "holdout",
+      "ja_reference": "最高人民会議の代議員たちが平壌に到着しました。",
+      "check_points": "機関名＋地名",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "最高人民会議"
+        },
+        {
+          "kind": "proper_noun",
+          "text": "平壌"
+        },
+        {
+          "kind": "predicate",
+          "text": "代議員たちが到着した"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "category": "B",
+      "category_name": "固有名詞・人名・機関名",
+      "split": "holdout",
+      "ja_reference": "万寿台の丘では式典の準備が進んでいます。",
+      "check_points": "地名・辞書収録語",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "万寿台"
+        },
+        {
+          "kind": "predicate",
+          "text": "式典の準備が進んでいる"
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "category": "B",
+      "category_name": "固有名詞・人名・機関名",
+      "split": "holdout",
+      "ja_reference": "開城の工場では新しい生産ラインが稼働を始めました。",
+      "check_points": "地名",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "開城"
+        },
+        {
+          "kind": "predicate",
+          "text": "新しい生産ラインが稼働を始めた"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "C",
+      "category_name": "敬語・放送調・定型表現",
+      "split": "dev",
+      "ja_reference": "次は子供たちのためのアニメ作品です。",
+      "check_points": "番組案内。만화영화はアニメ作品（長編映画に限定しない）",
+      "ko_candidate": "다음은 어린이들을 위한 만화영화입니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": true,
+      "note": "自作候補・未検証。実放送の引用ではない。mt/benchmark.py既知文と重なる",
+      "audio_condition": null,
+      "ja_acceptable_variants": [
+        "次は子供たちのためのアニメ映画です。"
+      ],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 만화영화=アニメ作品。長編映画限定の訳を正解条件にしない。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "次は子供たちのためのアニメ作品"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "C",
+      "category_name": "敬語・放送調・定型表現",
+      "split": "dev",
+      "ja_reference": "ご覧のとおり、会議場は大勢の人でいっぱいです。",
+      "check_points": "実況定型。회의장=会議場（「会場」とぼかさない）",
+      "ko_candidate": "보시는바와 같이 회의장은 많은 사람들로 꽉 차있습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [
+        "ご覧のとおり、会議場は多くの人々で埋め尽くされています。"
+      ],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 회의장は会議場。日本語参照を候補文の意味に寄せた。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "会議場は大勢の人でいっぱい"
+        },
+        {
+          "kind": "modality",
+          "text": "ご覧のとおり（実況）"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "C",
+      "category_name": "敬語・放送調・定型表現",
+      "split": "dev",
+      "ja_reference": "皆さん、こんにちは。今日のニュースをお伝えします。",
+      "check_points": "挨拶。안녕하십니까は時間帯指定なし（「こんばんは」だけを正解にしない）",
+      "ko_candidate": "여러분, 안녕하십니까. 오늘 소식을 전해드리겠습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [
+        "皆さん、こんばんは。今日のニュースをお伝えします。"
+      ],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 안녕하십니까に時間帯指定はない。こんにちはを参照とし、こんばんはも文脈次第で許容。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "挨拶（時間帯指定なし）"
+        },
+        {
+          "kind": "predicate",
+          "text": "今日のニュースをお伝えする"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "category": "C",
+      "category_name": "敬語・放送調・定型表現",
+      "split": "holdout",
+      "ja_reference": "労働者たちは決意を新たに生産に励んでいます。",
+      "check_points": "放送調の常套句",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "決意を新たに生産に励んでいる"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "category": "C",
+      "category_name": "敬語・放送調・定型表現",
+      "split": "holdout",
+      "ja_reference": "式典では功労者たちに表彰状が授与されました。",
+      "check_points": "受身・敬意表現",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "功労者たちに表彰状が授与された"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "category": "C",
+      "category_name": "敬語・放送調・定型表現",
+      "split": "holdout",
+      "ja_reference": "天気予報をお伝えします。明日は全国的に晴れるでしょう。",
+      "check_points": "定型＋推量",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "天気予報をお伝えする"
+        },
+        {
+          "kind": "modality",
+          "text": "明日は全国的に晴れるでしょう（推量）"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "category": "D",
+      "category_name": "口語・会話",
+      "split": "dev",
+      "ja_reference": "いや、私はまだ家に帰っていないよ。",
+      "check_points": "否定・口語",
+      "ko_candidate": "아니, 나는 아직 집에 돌아가지 않았어.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": true,
+      "note": "自作候補・未検証。実放送の引用ではない。mt/benchmark.py既知文と重なる",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "まだ家に帰っていない"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "D",
+      "category_name": "口語・会話",
+      "split": "dev",
+      "ja_reference": "ちょっと待って、今すぐ行くから。",
+      "check_points": "命令・理由",
+      "ko_candidate": "잠간만 기다려, 지금 곧 갈게.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "ちょっと待って"
+        },
+        {
+          "kind": "predicate",
+          "text": "今すぐ行く"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "D",
+      "category_name": "口語・会話",
+      "split": "dev",
+      "ja_reference": "えっ、本当に？ そんな話、初めて聞いた。",
+      "check_points": "感嘆・疑問",
+      "ko_candidate": "어, 정말이야? 그런 이야기 처음 들었어.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "本当に？（疑問・感嘆）"
+        },
+        {
+          "kind": "predicate",
+          "text": "そんな話は初めて聞いた"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "D",
+      "category_name": "口語・会話",
+      "split": "holdout",
+      "ja_reference": "ご飯食べた？ まだなら一緒に食べよう。",
+      "check_points": "疑問・勧誘",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "ご飯食べた？（疑問）"
+        },
+        {
+          "kind": "modality",
+          "text": "一緒に食べよう（勧誘）"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "category": "D",
+      "category_name": "口語・会話",
+      "split": "holdout",
+      "ja_reference": "あの店、昨日は閉まってたけど今日は開いてるみたい。",
+      "check_points": "推量・対比",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "昨日は閉まっていた"
+        },
+        {
+          "kind": "modality",
+          "text": "今日は開いているみたい（推量）"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "category": "D",
+      "category_name": "口語・会話",
+      "split": "holdout",
+      "ja_reference": "まあ、仕方ないね。明日また考えよう。",
+      "check_points": "相づち・保留",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "仕方ない（保留）"
+        },
+        {
+          "kind": "predicate",
+          "text": "明日また考えよう"
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "category": "E",
+      "category_name": "北朝鮮式綴り・語彙（正規化の検証）",
+      "split": "dev",
+      "ja_reference": "労働者たちは工場で新しい機械を使い始めました。",
+      "check_points": "",
+      "ko_candidate": "로동자들은 공장에서 새 기계를 쓰기 시작하였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "労働者たちが新しい機械を使い始めた"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "E",
+      "category_name": "北朝鮮式綴り・語彙（正規化の検証）",
+      "split": "dev",
+      "ja_reference": "女性労働者たちが生産競争で先頭に立っています。",
+      "check_points": "",
+      "ko_candidate": "녀성로동자들이 생산경쟁에서 앞장에 서있습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "女性労働者たちが生産競争で先頭に立っている"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "category": "E",
+      "category_name": "北朝鮮式綴り・語彙（正規化の検証）",
+      "split": "dev",
+      "ja_reference": "この博物館では国の歴史を学ぶことができます。",
+      "check_points": "",
+      "ko_candidate": "이 박물관에서는 나라의 력사를 배울수 있습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "国の歴史を学ぶことができる（可能）"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "category": "E",
+      "category_name": "北朝鮮式綴り・語彙（正規化の検証）",
+      "split": "holdout",
+      "ja_reference": "明日、列車は午前6時に平壌駅を出発します。",
+      "check_points": "",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "午前6時"
+        },
+        {
+          "kind": "proper_noun",
+          "text": "平壌駅"
+        },
+        {
+          "kind": "predicate",
+          "text": "列車が出発する"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "category": "E",
+      "category_name": "北朝鮮式綴り・語彙（正規化の検証）",
+      "split": "holdout",
+      "ja_reference": "青年たちは農村支援のために出発しました。",
+      "check_points": "",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "青年たちが農村支援のために出発した"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "category": "E",
+      "category_name": "北朝鮮式綴り・語彙（正規化の検証）",
+      "split": "holdout",
+      "ja_reference": "映画館では新しい芸術映画が上映されています。",
+      "check_points": "",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "新しい芸術映画が上映されている"
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "category": "F",
+      "category_name": "否定・様態・疑問（致命的誤りの検出）",
+      "split": "dev",
+      "ja_reference": "この計画はまだ完成していません。",
+      "check_points": "未完了・否定。완성は「完成/完了」どちらもあり得る曖昧さを含む",
+      "ko_candidate": "이 계획은 아직 완성되지 않았습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [
+        "この計画はまだ完了していません。"
+      ],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 완성の対応は曖昧。「完成していません」を参照とし「完了」も許容。否定の保持が採点の核。",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "まだ完成していない"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "F",
+      "category_name": "否定・様態・疑問（致命的誤りの検出）",
+      "split": "dev",
+      "ja_reference": "雨は降らないでしょう。",
+      "check_points": "否定推量。-겠습니다の推量用法を許容する",
+      "ko_candidate": "비가 내리지 않겠습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [
+        "비는 내리지 않겠습니다."
+      ],
+      "review_note": "チャッピー暫定評価: -겠습니다推量は許容。비가 내리지 않겠습니다を候補とし、旧候補비는…は代替として保持。",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "雨は降らない"
+        },
+        {
+          "kind": "modality",
+          "text": "でしょう（推量）"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "category": "F",
+      "category_name": "否定・様態・疑問（致命的誤りの検出）",
+      "split": "dev",
+      "ja_reference": "誰もその知らせを知らなかった。",
+      "check_points": "全面否定",
+      "ko_candidate": "누구도 그 소식을 알지 못하였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "誰もその知らせを知らなかった（全面否定）"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "category": "F",
+      "category_name": "否定・様態・疑問（致命的誤りの検出）",
+      "split": "holdout",
+      "ja_reference": "行くべきかどうか、まだ決めていません。",
+      "check_points": "疑問の埋め込み",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "まだ決めていない"
+        },
+        {
+          "kind": "modality",
+          "text": "行くべきかどうか（疑問の埋め込み）"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "category": "F",
+      "category_name": "否定・様態・疑問（致命的誤りの検出）",
+      "split": "holdout",
+      "ja_reference": "彼は来るはずだったが、来なかった。",
+      "check_points": "期待と反事実",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "来るはずだった（期待）"
+        },
+        {
+          "kind": "negation",
+          "text": "来なかった（反事実）"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "category": "F",
+      "category_name": "否定・様態・疑問（致命的誤りの検出）",
+      "split": "holdout",
+      "ja_reference": "二度とこのような事故があってはなりません。",
+      "check_points": "禁止",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "negation",
+          "text": "二度とこのような事故があってはならない（禁止）"
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "category": "G",
+      "category_name": "ASRノイズ・断片・強制区切り（音声側の条件を変える）",
+      "split": "dev",
+      "ja_reference": "次の演目は歌と踊りです。",
+      "check_points": "音声条件（音楽混在）＋演目案内の意味保持",
+      "ko_candidate": "다음 순서는 노래와 춤입니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": "音楽の上に声が重なる混在で、案内だけ拾えるか",
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 「次の演目は歌と踊りです」。ja_referenceは期待する意味、条件はaudio_conditionに分離。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "次の演目は歌と踊り"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "category": "G",
+      "category_name": "ASRノイズ・断片・強制区切り（音声側の条件を変える）",
+      "split": "dev",
+      "ja_reference": "今日、平壌では大きな会議が開かれました。",
+      "check_points": "音声条件（速口）＋固有名詞・述語の意味保持",
+      "ko_candidate": "오늘 평양에서는 큰 회의가 열렸습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": "通常の1.3倍速のニュース読み上げ",
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: audio_conditionとja_referenceを分離。ja_referenceに条件文を流用しない。",
+      "meaning_units": [
+        {
+          "kind": "proper_noun",
+          "text": "平壌"
+        },
+        {
+          "kind": "predicate",
+          "text": "大きな会議が開かれた"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "category": "G",
+      "category_name": "ASRノイズ・断片・強制区切り（音声側の条件を変える）",
+      "split": "dev",
+      "ja_reference": "明日は全国的に晴れるでしょう。",
+      "check_points": "音声条件（小音量/ノイズ）＋推量の意味保持",
+      "ko_candidate": "래일은 전국적으로 맑겠습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": "小音量＋背景雑音の読み上げ",
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: audio_conditionとja_referenceを分離。ja_referenceに条件文を流用しない。",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "明日は全国的に晴れるでしょう（推量）"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "category": "G",
+      "category_name": "ASRノイズ・断片・強制区切り（音声側の条件を変える）",
+      "split": "holdout",
+      "ja_reference": null,
+      "check_points": "音声条件。下地文・日本語参照・意味単位は別評価者が固定する（調整側に見せない）",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文・日本語参照とも未作成。audio_conditionのみ先行固定。真の盲検ではない（HOLDOUT_PROTOCOL.md参照）",
+      "audio_condition": "長文の途中切断。6秒強制区切りで文が割れた場合、後半だけでも意味が取れるか",
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: audio_conditionとja_referenceを分離し、条件文をja_referenceに流用しない。",
+      "meaning_units": []
+    },
+    {
+      "id": "G5",
+      "category": "G",
+      "category_name": "ASRノイズ・断片・強制区切り（音声側の条件を変える）",
+      "split": "holdout",
+      "ja_reference": null,
+      "check_points": "音声条件。下地文・日本語参照・意味単位は別評価者が固定する（調整側に見せない）",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文・日本語参照とも未作成。audio_conditionのみ先行固定。真の盲検ではない（HOLDOUT_PROTOCOL.md参照）",
+      "audio_condition": "言い淀み・繰り返し（「あの、その、つまり…」を含む発話）",
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: audio_conditionとja_referenceを分離し、条件文をja_referenceに流用しない。",
+      "meaning_units": []
+    },
+    {
+      "id": "G6",
+      "category": "G",
+      "category_name": "ASRノイズ・断片・強制区切り（音声側の条件を変える）",
+      "split": "holdout",
+      "ja_reference": null,
+      "check_points": "音声条件。下地文・日本語参照・意味単位は別評価者が固定する（調整側に見せない）",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文・日本語参照とも未作成。audio_conditionのみ先行固定。真の盲検ではない（HOLDOUT_PROTOCOL.md参照）",
+      "audio_condition": "固有名詞の連続（人名・地名が3つ以上続く文）",
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: audio_conditionとja_referenceを分離し、条件文をja_referenceに流用しない。",
+      "meaning_units": []
+    },
+    {
+      "id": "H1",
+      "category": "H",
+      "category_name": "長文・複文・情報密度",
+      "split": "dev",
+      "ja_reference": "農業部門では、今年の穀物生産計画を超過達成するため、灌漑施設の整備と肥料の供給を前倒しで進めています。",
+      "check_points": "目的節＋並列",
+      "ko_candidate": "농업부문에서는 올해 알곡생산계획을 넘쳐 수행하기 위하여 관개시설 정비와 비료 공급을 앞당겨 진행하고있습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "numeric",
+          "text": "今年の穀物生産計画"
+        },
+        {
+          "kind": "predicate",
+          "text": "超過達成のため灌漑整備と肥料供給を前倒しで進めている"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "category": "H",
+      "category_name": "長文・複文・情報密度",
+      "split": "dev",
+      "ja_reference": "会議では、経済発展と人民生活の向上を両立させる方策について、各部門の責任者が報告を行いました。",
+      "check_points": "名詞句の重なり",
+      "ko_candidate": "회의에서는 경제발전과 인민생활 향상을 다같이 실현할 방도에 대하여 각 부문 책임자들이 보고하였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "経済発展と人民生活の向上を両立させる方策"
+        },
+        {
+          "kind": "predicate",
+          "text": "各部門の責任者が報告した"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "category": "H",
+      "category_name": "長文・複文・情報密度",
+      "split": "dev",
+      "ja_reference": "新しく建設された病院には最新の医療設備が備えられ、地域住民が無料で治療を受けられるようになりました。",
+      "check_points": "受身＋変化",
+      "ko_candidate": "새로 일떠선 병원에는 최신 의료설비가 갖추어져 지역주민들이 무상으로 치료를 받을수 있게 되였습니다.",
+      "ko_source": "self_authored_candidate",
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "自作候補・未検証。実放送の引用ではない",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "チャッピー暫定評価: 概ね意味一致。分かち書き・放送調は規範/実例照合保留（韓国標準で機械訂正しない）。",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "最新の医療設備が備えられた"
+        },
+        {
+          "kind": "modality",
+          "text": "無料で治療を受けられるようになった（可能・変化）"
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "category": "H",
+      "category_name": "長文・複文・情報密度",
+      "split": "holdout",
+      "ja_reference": "選手たちは厳しい訓練を乗り越え、国際大会で金メダルを獲得し、祖国の栄誉を高めました。",
+      "check_points": "連続述語",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "predicate",
+          "text": "厳しい訓練を乗り越えた"
+        },
+        {
+          "kind": "predicate",
+          "text": "国際大会で金メダルを獲得した"
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "category": "H",
+      "category_name": "長文・複文・情報密度",
+      "split": "holdout",
+      "ja_reference": "この技術を導入すれば、生産効率が上がるだけでなく、労働者の負担も大幅に減る見通しです。",
+      "check_points": "条件＋見通し",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "導入すれば効率が上がる（条件）"
+        },
+        {
+          "kind": "modality",
+          "text": "負担も大幅に減る見通し"
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "category": "H",
+      "category_name": "長文・複文・情報密度",
+      "split": "holdout",
+      "ja_reference": "代表団は明日帰国する予定で、滞在中には工場と学校を視察し、関係者と意見を交換しました。",
+      "check_points": "予定＋過去の並列",
+      "ko_candidate": null,
+      "ko_source": null,
+      "ko_verified": false,
+      "broadcast_quote": false,
+      "known_from_mt_benchmark": false,
+      "note": "留保例: 朝鮮語原文は未作成（調整後に作成しSHA-256記録）",
+      "audio_condition": null,
+      "ja_acceptable_variants": [],
+      "ko_alternatives": [],
+      "review_note": "",
+      "meaning_units": [
+        {
+          "kind": "modality",
+          "text": "明日帰国する予定"
+        },
+        {
+          "kind": "predicate",
+          "text": "工場と学校を視察し意見を交換した"
+        }
+      ]
+    }
+  ],
+  "language_review": {
+    "reviewer": "チャッピー",
+    "review_id": "dd3a660",
+    "status": "provisional",
+    "summary": "開発例24例は概ね意味一致。C1/C2/C3/F1/F2/G1/G2/G3に修正反映。",
+    "ko_verified": false,
+    "ko_verified_policy": "暫定評価ではko_verified=trueにしない。格上げには規範/実例照合等の根拠が別途必要。",
+    "spacing_and_broadcast_style": "分かち書き・放送調は規範/実例照合保留。韓国標準で機械訂正しない。",
+    "authorship": "朝鮮語候補は全て自作・未検証。実放送引用ではない（broadcast_quote=false）。"
+  },
+  "scoring": {
+    "unit_kinds": [
+      "numeric",
+      "negation",
+      "proper_noun",
+      "predicate",
+      "modality"
+    ],
+    "fatal_kinds": [
+      "numeric",
+      "negation",
+      "proper_noun"
+    ],
+    "note": "意味単位ごとに保持/欠落/反転を判定。全文一致や表記ゆれだけで落とさない。許容変異はja_acceptable_variants参照。"
+  }
+}

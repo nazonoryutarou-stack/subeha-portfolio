@@ -1,0 +1,9 @@
+{
+  "ledgerLatestPages": 9,
+  "byStatus": {
+    "ok": 7,
+    "missing": 2
+  },
+  "problems": [],
+  "ok": true
+}
