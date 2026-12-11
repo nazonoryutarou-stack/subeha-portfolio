@@ -1,0 +1,213 @@
+{
+ "version": "v28工程A K1実史料平面1層台帳 + K1/X/K2接続階局所試作",
+ "date": "2026-12-12",
+ "provenance": {
+  "read_from_sources": [
+   "K1=東頭村道24号/聯興樓一期、13階・53住戸 [確定:記載 D04/D01]",
+   "廊下は5/7/9/11/13階向けと図面明記 [確定:記載 D01 Fig.1中央]",
+   "住戸A-G 7戸の面積表示・玄関・中央階段・採光井戸2箇所・各戸便所台所・Aバルコニー図示 [確定:記載]",
+   "廊下の二重壁・各住戸の扉開き・階段図示線・バルコニー採録あり [確定:旧台帳記載]",
+   "K1-X-K2道路同レベル(4階相当)廊下接続の存在 [確定:記載 D04]",
+   "1975年: 24号は14号と敷地統合、約3000ft2=278.71m2 [確定:記載 Chua&Yau2022経由]"
+  ],
+  "inferred": [
+   "地盤K1 10.875/X・K2 9.5m (v16斜面モデル) [推定]",
+   "階高2.65m・スラブ厚0.15m・1階床=地盤 [仮定]",
+   "候補4F床 K1 18.825 / X・K2 17.45m [推定値。実標高は不明]",
+   "棟輪郭=v26主屋根輪郭の全階複製 [推定・暫定レイヤー]",
+   "屋上床=v26主屋根面z、v27屋上スラブ上端=パラペット上端相当 [推定]",
+   "接続開口探索域=棟間接触帯(0.5m以内) [推定の探索域。実位置ではない]"
+  ],
+  "unknown": [
+   "no24.json実測ジオメトリ(間仕切り座標・寸法・向き・回転)はローカル未入手。原図面の尺度棒0-5は単位表記なし",
+   "偶数階(2/4/6/8/10/12階)の平面・廊下構造、1/3階平面",
+   "53住戸の階別配分(7戸×5奇数階=35戸と総数53の差18戸の所在)",
+   "階段蹴上げ・踏面、廊下幅・経路、接続開口の位置・幅・標高",
+   "実床標高・実階高、入口段差、階別輪郭(張出し/食い込み)"
+  ]
+ },
+ "source_availability": {
+  "local_geometry": "なし。dev/内にno24.jsonは存在せず、city.json/a33.jsonにもK1平面ジオメトリなし(2026-12-12確認)。入手可能なのはchappy-RESEARCH-latest.md F1節とchappy-REPLY-latest.mdの文字採録のみ",
+  "original_drawing": "Lau, Lai & Ho 2018 Fig.1中央(D01/香港公文書図面)。原図は成果物に含めない",
+  "consequence": "間仕切り・開口・階段形状は生成していない。平面は台帳+輪郭+該当階マーカーまで"
+ },
+ "k1_plan_ledger": {
+  "building_id": "K1",
+  "name": "聯興樓一期",
+  "address": "東頭村道24号",
+  "recorded_storeys": 13,
+  "recorded_units_total": 53,
+  "corridor_floors_recorded": [
+   5,
+   7,
+   9,
+   11,
+   13
+  ],
+  "corridor_floors_unknown": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   10,
+   12
+  ],
+  "units_one_documented_layer": {
+   "A": {
+    "area_ft2_recorded": 450,
+    "area_m2_converted": 41.81,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   },
+   "B": {
+    "area_ft2_recorded": 280,
+    "area_m2_converted": 26.01,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   },
+   "C": {
+    "area_ft2_recorded": 340,
+    "area_m2_converted": 31.59,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   },
+   "D": {
+    "area_ft2_recorded": 330,
+    "area_m2_converted": 30.66,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   },
+   "E": {
+    "area_ft2_recorded": 330,
+    "area_m2_converted": 30.66,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   },
+   "F": {
+    "area_ft2_recorded": 310,
+    "area_m2_converted": 28.8,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   },
+   "G": {
+    "area_ft2_recorded": 310,
+    "area_m2_converted": 28.8,
+    "evidence": "確定[記載] D01図面表示値の換算。販売面積の定義[不明]、内法面積と同一視しない"
+   }
+  },
+  "units_total_ft2": 2350,
+  "units_total_m2": 218.32,
+  "units_mean_m2": 31.19,
+  "documented_elements": [
+   "住戸A-G玄関",
+   "中央階段(図示線のみ・蹴上げ未計測)",
+   "採光井戸2箇所",
+   "各住戸便所・台所",
+   "Aバルコニー",
+   "廊下二重壁"
+  ],
+  "area_cross_checks": {
+   "documented_units_total_m2": 218.32,
+   "model_footprint_m2_v27": 152.9,
+   "ratio_units_to_footprint": 1.428,
+   "d04_outline_intersection_m2_research": 157.3,
+   "site_1975_m2": 278.71,
+   "ratio_units_to_site": 0.783,
+   "interpretation": "住戸合計218.32m2はモデル輪郭152.9m2の1.43倍で、1層の床面積には収まらない。販売面積定義・対象範囲・階・時点のいずれかが異なる[不明]。218.32を152.9へ強制縮小しない。敷地278.71m2比0.78は廊下・階段・壁を含む総床として桁は整合するが、同一範囲の証明ではない[推定]"
+  },
+  "floor_elevations_candidate_m": {
+   "F01": 10.875,
+   "F02": 13.525,
+   "F03": 16.175,
+   "F04": 18.825,
+   "F05": 21.475,
+   "F06": 24.125,
+   "F07": 26.775,
+   "F08": 29.425,
+   "F09": 32.075,
+   "F10": 34.725,
+   "F11": 37.375,
+   "F12": 40.025,
+   "F13": 42.675
+  },
+  "floor_elevation_evidence": "推定 地盤[推定]+階高仮定2.65。実標高[不明]"
+ },
+ "connection_floor_prototype": {
+  "floor": "4階相当(道路同レベル廊下)",
+  "edges": [
+   {
+    "edge": "K1-X",
+    "existence": "確定[記載]",
+    "candidate_floor_top_m": {
+     "K1": 18.825,
+     "X": 17.45
+    },
+    "candidate_diff_m": 1.375,
+    "footprint_min_gap_m": 0.033,
+    "contact_band_length_within_0.5m_m": 10.03,
+    "opening": "不明(接触帯マスクのみ、未切断)",
+    "residual": "差1.375m=地盤差そのもの。段差/斜路/階数え方/地盤推定の誤りの切り分け[不明]。強制一致させていない"
+   },
+   {
+    "edge": "X-K2",
+    "existence": "確定[記載]",
+    "candidate_floor_top_m": {
+     "X": 17.45,
+     "K2": 17.45
+    },
+    "candidate_diff_m": 0.0,
+    "footprint_overlap_m2_v27": 0.107,
+    "contact_band_length_within_0.5m_m": 3.62,
+    "opening": "不明(接触帯マスクのみ、未切断)",
+    "residual": "候補標高は一致するが、これは両棟に同一地盤推定9.5mを与えた構成上の一致であり実測の裏付けではない[推定]"
+   }
+  ],
+  "geometry_in_blend": "4Fスラブ強調(橙)+接触帯マスク(マゼンタ)+段差残差ライン。開口・階段は未生成"
+ },
+ "roof_deck_correction": {
+  "finding": "v27屋上スラブ上端は主屋根面より0.53-0.60m高く、パラペット上端相当だった[モデル内実測]",
+  "per_piece": [
+   {
+    "building": "K1",
+    "piece": "KWC_BLD_S023_1_F10",
+    "v27_roof_top_m": 45.325,
+    "deck_main_roof_m": 44.725,
+    "diff_m": 0.6
+   },
+   {
+    "building": "K1",
+    "piece": "KWC_BLD_S023_0_F10",
+    "v27_roof_top_m": 45.325,
+    "deck_main_roof_m": 44.795,
+    "diff_m": 0.53
+   },
+   {
+    "building": "X",
+    "piece": "KWC_BLD_224_F12",
+    "v27_roof_top_m": 46.6,
+    "deck_main_roof_m": 46.036,
+    "diff_m": 0.564
+   },
+   {
+    "building": "K2",
+    "piece": "KWC_BLD_214_F13",
+    "v27_roof_top_m": 49.25,
+    "deck_main_roof_m": 48.687,
+    "diff_m": 0.563
+   }
+  ],
+  "action_v28": "屋上床スラブを主屋根面zへ下げて新規生成(SLAB_*-ROOFDECK_v28、厚0.15m仮定)。旧屋上スラブは削除せずwireframe/hide_render隔離+パラペット上端ライン表示",
+  "residual": "最上階床(仮定)からデッキ下面までのクリアランスはK1 1.90/1.97m、X 1.94m、K2 1.94mで、階高仮定2.65mと両立しない。地盤・階高・パラペット高のどれが実態とずれるか[不明]。デッキ÷階数から逆算した約2.61m/階の3棟一致はv19生成来歴の反映で独立証拠ではない",
+  "not_done": "全階標高の再配分はしていない(4F接続候補と地盤拘束が未確定のため)"
+ },
+ "deliverables": {
+  "blend": "kowloon-k1xk2-v28.blend (v27スラブ継承。元v27 blend/jsonはSHA-256不変)",
+  "renders": [
+   "k1-plan-v28.png",
+   "k1xk2-v28-connection-plan.png",
+   "k1xk2-v28-section.png"
+  ],
+  "script": "v28_k1.py / v28_ledger.py"
+ },
+ "next_steps": [
+  "no24原図面(D01)の採録座標入手が最優先。入手までK1間仕切りは生成しない",
+  "地盤・階高・パラペットの三者拘束を東頭村道spot height 22.9m(PD)と廊下同レベル条件で解く",
+  "53戸の階別配分は原資料なしに均等配分しない"
+ ]
+}

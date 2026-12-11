@@ -1,0 +1,44 @@
+[
+ {
+  "name": "v28-k1-plan",
+  "file": "v28-k1-plan.jpg.b64.txt",
+  "source": "k1-plan-v28.png",
+  "sha256": "7df020a430efaa4863164e558695d6297b929661d311e38b1e07092610d5f250",
+  "bytes": 55963
+ },
+ {
+  "name": "v28-connection-plan",
+  "file": "v28-connection-plan.jpg.b64.txt",
+  "source": "k1xk2-v28-connection-plan.png",
+  "sha256": "f9bc43ac3cdbe80235d1790fa49db3d75f513abb31b59e1eed3de80f60d67201",
+  "bytes": 26252
+ },
+ {
+  "name": "v28-section",
+  "file": "v28-section.jpg.b64.txt",
+  "source": "k1xk2-v28-section.png",
+  "sha256": "127c0e2225b0db6cf969bf386562a698be0491dbc1b953517c68f6c6cd6df4da",
+  "bytes": 25853
+ },
+ {
+  "name": "v28-rooftop-plan",
+  "file": "v28-rooftop-plan.jpg.b64.txt",
+  "source": "rooftop-audit-v28-plan.png",
+  "sha256": "02e975209edb646d641f1bca14c1a2a4cd19a8684db28d84f652fa196409a5ed",
+  "bytes": 55972
+ },
+ {
+  "name": "v28-rooftop-aerial",
+  "file": "v28-rooftop-aerial.jpg.b64.txt",
+  "source": "rooftop-audit-v28-aerial.png",
+  "sha256": "84c47364d9e7db0d723f3604e9f9898f50a544807c0c853195889cb43e4971a1",
+  "bytes": 51591
+ },
+ {
+  "name": "v28-east-overlay",
+  "file": "v28-east-overlay.jpg.b64.txt",
+  "source": "plan-overlay-east-v28.png",
+  "sha256": "cf79ec575c6ada9e457385d831423efe25c3005c864c171ceed6460e4eba831c",
+  "bytes": 91490
+ }
+]
