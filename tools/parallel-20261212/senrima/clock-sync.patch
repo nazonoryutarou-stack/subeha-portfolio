@@ -1,0 +1,1657 @@
+diff --git a/asr/engine.py b/asr/engine.py
+index 6e58212..a5ff51c 100644
+--- a/asr/engine.py
++++ b/asr/engine.py
+@@ -301,6 +301,18 @@ def live(source,args,cfg,backend):
+                     if len(data)%2: raise ValueError("Odd PCM byte count")
+                     yield data
+             stream=raw_frames() if args.pcm_stdin else chunks(source,cfg,0.02 if args.pause_split else args.chunk,True,on_process=queue.register)
++            def first_audio(stream):
++                for data in stream:
++                    if data:
++                        print(json.dumps({"type":"bench","event":{
++                            "type":"ffmpeg_first_audio","clock_id":"os-monotonic",
++                            "wall_ms":round(time.time()*1000),
++                            "mono_ms":round(time.monotonic()*1000,3),
++                            "pcm_stdin":bool(args.pcm_stdin)}},ensure_ascii=False),flush=True)
++                        yield data
++                        break
++                yield from stream
++            stream=first_audio(stream)
+             try:
+                 if args.pause_split:
+                     yield from utterances(stream,args.chunk)
+@@ -316,6 +328,8 @@ def live(source,args,cfg,backend):
+         for start,end,pcm,reason,stats in queue:
+             duration=len(pcm)/(RATE*2)
+             begin=time.monotonic()
++            asr_start={"clock_id":"os-monotonic","wall_ms":round(time.time()*1000),
++                       "mono_ms":round(begin*1000,3)}
+             if not pcm:
+                 rows=[]
+             elif worker:
+@@ -323,8 +337,12 @@ def live(source,args,cfg,backend):
+                 rows=[segment(0,duration,text)] if clean(text) else []
+             else:
+                 rows=recognize(cfg,backend,args.lang,args.threads,pcm,Path(t))
++            asr_end_mono=time.monotonic()
+             print(json.dumps({"audio_start":round(start,3),"audio_end":round(end,3),"backend":backend,
+-                "boundary":reason,"processing_seconds":round(time.monotonic()-begin,3),**stats,
++                "boundary":reason,"processing_seconds":round(asr_end_mono-begin,3),**stats,
++                "asr_start":asr_start,
++                "asr_end":{"clock_id":"os-monotonic","wall_ms":round(time.time()*1000),
++                           "mono_ms":round(asr_end_mono*1000,3)},
+                 "segments":[segment(start+r["start"],start+r["end"],r["text"]) for r in rows]},ensure_ascii=False),flush=True)
+ 
+ def main():
+diff --git a/asr/live_buffer.py b/asr/live_buffer.py
+index a26cef6..656b63c 100644
+--- a/asr/live_buffer.py
++++ b/asr/live_buffer.py
+@@ -3,6 +3,8 @@ from collections import deque
+ from threading import Condition, Thread
+ import time
+ 
++CLOCK_ID = "os-monotonic"  # time.monotonic(): same OS clock across processes
++
+ 
+ class LiveBuffer:
+     def __init__(self, max_audio=24, max_items=32, clock=time.monotonic):
+@@ -19,6 +21,8 @@ class LiveBuffer:
+         self.thread = None
+         self.latest = 0.0
+         self.dropped = 0.0
++        self.next_segment_id = 0
++        self.gap_ids = []
+ 
+     def register(self, process):
+         with self.cv:
+@@ -27,20 +31,29 @@ class LiveBuffer:
+                 process.terminate()
+ 
+     def put(self, row):
++        # Stamp segment-close time here (producer thread): this is when the
++        # utterance boundary was decided, before ASR queueing.
+         start, end, pcm, reason = row
+         with self.cv:
+             if self.closed:
+                 return False
+             self.latest = max(self.latest, end)
++            self.next_segment_id += 1
++            segment_id = self.next_segment_id
+             if reason == "idle" and self.items and self.items[-1][0][3] == "idle":
+-                old, _ = self.items.pop()
++                old, queued, old_id, old_wall = self.items.pop()
+                 row = (old[0], end, b"", "idle")
+-            self.items.append((row, self.clock()))
++                segment_id, closed_wall = old_id, old_wall
++                self.items.append((row, queued, segment_id, closed_wall))
++            else:
++                self.items.append((row, self.clock(), segment_id,
++                                   round(time.time() * 1000)))
+             while len(self.items) > 1 and (len(self.items) > self.max_items or self.latest - self.items[0][0][1] > self.max_audio):
+-                (a, b, data, _), _ = self.items.popleft()
++                (a, b, data, _), _, dropped_id, _ = self.items.popleft()
+                 if data:
+                     self.dropped += b - a
+                     self.gap = (self.gap[0] if self.gap else a, b)
++                    self.gap_ids.append(dropped_id)
+             self.cv.notify()
+             return True
+ 
+@@ -75,19 +88,30 @@ class LiveBuffer:
+                 self.cv.wait_for(lambda: self.closed or self.done or self.items or self.gap)
+                 if self.closed:
+                     return
++                gap_ids = []
+                 if self.gap:
+                     a, b = self.gap
+                     self.gap = None
++                    gap_ids, self.gap_ids = self.gap_ids, []
++                    self.next_segment_id += 1
+                     row, queued = (a, b, b"", "overload"), self.clock()
++                    segment_id = self.next_segment_id
++                    closed_wall = round(time.time() * 1000)
+                 elif self.items:
+-                    row, queued = self.items.popleft()
++                    row, queued, segment_id, closed_wall = self.items.popleft()
+                 elif self.error:
+                     raise self.error
+                 else:
+                     return
+                 stats = {"queue_seconds": round(max(0, self.clock()-queued), 3),
+                          "buffered_audio_seconds": round(max(0, self.latest-row[1]), 3),
+-                         "dropped_audio_seconds": round(self.dropped, 3)}
++                         "dropped_audio_seconds": round(self.dropped, 3),
++                         "segment_id": segment_id,
++                         "segment_closed_wall_ms": closed_wall,
++                         "segment_closed_mono_ms": round(queued * 1000, 3),
++                         "clock_id": CLOCK_ID}
++                if gap_ids:
++                    stats["dropped_segment_ids"] = gap_ids
+             yield (*row, stats)
+ 
+     def close(self):
+diff --git a/bench.py b/bench.py
+new file mode 100644
+index 0000000..0f0fe29
+--- /dev/null
++++ b/bench.py
+@@ -0,0 +1,381 @@
++"""Benchmark instrumentation: one event_id per utterance, clocks never mixed.
++
++Clock domains (mono_ms values are ONLY comparable inside the same clock_id):
++- "os-monotonic": Python time.monotonic() on the device. Same OS clock for
++  the server process and the ASR subprocess, so cross-process diffs are valid.
++- "browser-performance": performance.now() in the page. Different origin;
++  never subtract it from os-monotonic. Cross-domain stages use wall_ms
++  (Date.now()/time.time(), same device wall clock) and are flagged as such.
++- Media time (audio_start/audio_end, video currentTime) is a third domain:
++  seconds on a media timeline, never subtracted from mono/wall. Audio lag
++  (latest_audio_end - audio_end) stays inside the decoder media timeline.
++  Video<->subtitle sync is reported separately and only quantified when a
++  sync_anchor (a known video_time <-> audio_time correspondence, e.g. from
++  a known-audio test) is supplied; otherwise both values are listed raw.
++
++Event chain per utterance (same event_id):
++  segment_closed -> asr_start -> asr_end -> server_received ->
++  poll_received -> translate_queued -> translate_start -> translate_end ->
++  displayed   (translate_skipped replaces start/end/displayed when dropped)
++A translation job may bundle several segments: its events carry event_ids[]
++plus job_id; analysis expands them back onto each event_id.
++"""
++import json
++import time
++from pathlib import Path
++
++import clock_sync
++
++CLOCK_OS = "os-monotonic"
++CLOCK_BROWSER = "browser-performance"
++EVENT_TYPES = {
++    "session_start", "session_end", "ffmpeg_first_audio", "clock_anchor",
++    "segment_closed", "asr_start", "asr_end", "server_received",
++    "poll_received", "translate_queued", "translate_start", "translate_end",
++    "translate_skipped", "displayed", "resource", "error",
++}
++# Stages in chain order: (stage_name, from_type, to_type)
++STAGES = [
++    ("asr_queue", "segment_closed", "asr_start"),
++    ("asr", "asr_start", "asr_end"),
++    ("asr_to_server", "asr_end", "server_received"),
++    ("poll", "server_received", "poll_received"),
++    ("translate_queue_wait", "translate_queued", "translate_start"),
++    ("translate", "translate_start", "translate_end"),
++    ("display", "translate_end", "displayed"),
++    ("segment_closed_to_displayed", "segment_closed", "displayed"),
++]
++
++
++def stamp(clock_id=CLOCK_OS):
++    """wall_ms + mono_ms pair for the Python (os-monotonic) domain."""
++    return {"clock_id": clock_id,
++            "wall_ms": round(time.time() * 1000),
++            "mono_ms": round(time.monotonic() * 1000, 3)}
++
++
++def make_event(type_, session_id, event_id=None, **fields):
++    if type_ not in EVENT_TYPES:
++        raise ValueError(f"unknown bench event type: {type_}")
++    ev = {"type": type_, "session_id": session_id, **stamp()}
++    if event_id is not None:
++        ev["event_id"] = event_id
++    ev.update(fields)
++    return ev
++
++
++def event_id_for(session_id, segment_id):
++    return f"{session_id}:seg-{segment_id}"
++
++
++class BenchLog:
++    """Append-only JSONL writer; one file per session (<record>.bench.jsonl)."""
++
++    def __init__(self, path):
++        self.path = Path(path)
++        self._fh = self.path.open("a", encoding="utf-8")
++
++    def write(self, event):
++        self._fh.write(json.dumps(event, ensure_ascii=False) + "\n")
++        self._fh.flush()
++
++    def close(self):
++        self._fh.close()
++
++
++def validate_browser_event(ev):
++    """Accept only known types with numeric stamps; drop free text by default
++    (broadcast-derived text must not leak into shareable logs)."""
++    if not isinstance(ev, dict) or ev.get("type") not in EVENT_TYPES:
++        raise ValueError("unknown bench event")
++    out = {"type": ev["type"], "clock_id": CLOCK_BROWSER}
++    for k in ("event_id", "job_id", "segment_id", "kind", "route", "reason",
++              "boundary"):
++        if isinstance(ev.get(k), (str, int)):
++            out[k] = ev[k]
++    if isinstance(ev.get("event_ids"), list):
++        out["event_ids"] = [x for x in ev["event_ids"] if isinstance(x, str)][:8]
++    if isinstance(ev.get("segment_ids"), list):
++        out["segment_ids"] = [x for x in ev["segment_ids"]
++                              if isinstance(x, int)][:8]
++    for k in ("wall_ms", "mono_ms", "audio_start", "audio_end",
++              "latest_audio_end", "video_current_time_s", "queue_len",
++              "text_len", "cached",
++              # Round-trip clock anchor (t0 browser send, t1 server recv,
++              # t2 server reply, t3 browser recv); stamps only, no text.
++              "t0_wall_ms", "t0_mono_ms", "t1_wall_ms", "t1_mono_ms",
++              "t2_wall_ms", "t2_mono_ms", "t3_wall_ms", "t3_mono_ms"):
++        v = ev.get(k)
++        if isinstance(v, (int, float, bool)):
++            out[k] = v
++    if not isinstance(out.get("wall_ms"), (int, float)) or \
++            not isinstance(out.get("mono_ms"), (int, float)):
++        raise ValueError("bench event needs wall_ms and mono_ms")
++    return out
++
++
++def _diff_ms(a, b):
++    """b - a in ms, or (None, reason). Mono only inside one clock domain;
++    cross-domain falls back to wall clock and says so. Kept for callers
++    without anchor context; analyze() uses _stage_value()."""
++    if a is None or b is None:
++        return None, "missing"
++    if a.get("clock_id") and a.get("clock_id") == b.get("clock_id") \
++            and isinstance(a.get("mono_ms"), (int, float)) \
++            and isinstance(b.get("mono_ms"), (int, float)):
++        return round(b["mono_ms"] - a["mono_ms"], 3), "mono:" + a["clock_id"]
++    if isinstance(a.get("wall_ms"), (int, float)) \
++            and isinstance(b.get("wall_ms"), (int, float)):
++        return round(b["wall_ms"] - a["wall_ms"], 3), "wall-cross-clock"
++    return None, "no-comparable-clock"
++
++
++ANCHOR_FIELDS = ("t0_wall_ms", "t0_mono_ms", "t1_wall_ms", "t1_mono_ms",
++                 "t2_wall_ms", "t2_mono_ms", "t3_wall_ms", "t3_mono_ms")
++# Anchor bursts are ~30 s apart with 5 exchanges back to back; a gap over
++# this in browser t0 mono starts a new burst (its own offset estimate, so
++# slow drift is absorbed burst-to-burst instead of by one session offset).
++BURST_GAP_MS = 5000.0
++# Expected kind per stage, used only to bucket missing values (present
++# stages are classified by their actual clock_ids).
++EXPECTED_KIND = {
++    "asr_queue": clock_sync.SAME_CLOCK, "asr": clock_sync.SAME_CLOCK,
++    "asr_to_server": clock_sync.SAME_CLOCK, "poll": clock_sync.CROSS_CLOCK,
++    "translate_queue_wait": clock_sync.SAME_CLOCK,
++    "translate": clock_sync.SAME_CLOCK, "display": clock_sync.SAME_CLOCK,
++    "segment_closed_to_displayed": clock_sync.CROSS_CLOCK,
++}
++
++
++def _anchor_samples(events):
++    """Round-trip samples from clock_anchor events; legacy one-way anchors
++    (no t0..t3 fields) are counted, not used: one-way delay is unknown, so
++    they cannot quantify sync error."""
++    samples, legacy = [], 0
++    for ev in events:
++        if ev.get("type") != "clock_anchor":
++            continue
++        if all(isinstance(ev.get(k), (int, float)) for k in ANCHOR_FIELDS):
++            samples.append(clock_sync.AnchorSample(
++                t0_browser_wall=ev["t0_wall_ms"],
++                t0_browser_mono=ev["t0_mono_ms"],
++                t1_server_wall=ev["t1_wall_ms"],
++                t1_server_mono=ev["t1_mono_ms"],
++                t2_server_wall=ev["t2_wall_ms"],
++                t2_server_mono=ev["t2_mono_ms"],
++                t3_browser_wall=ev["t3_wall_ms"],
++                t3_browser_mono=ev["t3_mono_ms"]))
++        else:
++            legacy += 1
++    return samples, legacy
++
++
++def _anchor_bursts(samples):
++    """[(browser_mid_mono_ms, mono OffsetEstimate)] per burst, time order.
++    Bursts whose samples are all inconsistent (rtt<0) are dropped."""
++    bursts = []
++    for s in sorted(samples, key=lambda x: x.t0_browser_mono):
++        if bursts and s.t0_browser_mono - bursts[-1][-1].t0_browser_mono \
++                <= BURST_GAP_MS:
++            bursts[-1].append(s)
++        else:
++            bursts.append([s])
++    out = []
++    for group in bursts:
++        est = clock_sync.estimate_offset(group, pair="mono")
++        if est is not None:
++            mid = (group[0].t0_browser_mono + group[-1].t3_browser_mono) / 2.0
++            out.append((mid, est))
++    return out
++
++
++def _nearest_burst(bursts, browser_mono_ms):
++    if not bursts or not isinstance(browser_mono_ms, (int, float)):
++        return None
++    return min(bursts, key=lambda be: abs(be[0] - browser_mono_ms))
++
++
++def _to_server_mono(ev, bursts):
++    """(server-domain mono_ms, uncertainty_ms, anchor_age_ms) or None.
++    OS stamps pass through (uncertainty 0); browser stamps convert via the
++    nearest anchor burst. No burst -> None (caller falls back to wall)."""
++    if not isinstance(ev.get("mono_ms"), (int, float)):
++        return None
++    if ev.get("clock_id") == CLOCK_OS:
++        return ev["mono_ms"], 0.0, None
++    if ev.get("clock_id") == CLOCK_BROWSER:
++        got = _nearest_burst(bursts, ev["mono_ms"])
++        if got is None:
++            return None
++        mid, est = got
++        converted, u = clock_sync.browser_mono_to_server_mono(
++            ev["mono_ms"], est)
++        return converted, u, round(abs(ev["mono_ms"] - mid), 3)
++    return None
++
++
++def _stage_value(name, a, b, bursts, wall_est, event_id):
++    """One stage as (StageValue, method, wall_ms_or_None, extra dict).
++
++    same-clock: mono diff, exact. cross-clock with anchors: both ends in
++    the server mono domain (browser end converted), uncertainty attached,
++    wall diff kept as cross-check. cross-clock without anchors: wall diff,
++    uncertainty None -> aggregate() counts it unquantified, never judged.
++    """
++    extra = {}
++    if a is None or b is None:
++        return (clock_sync.StageValue(
++                    name, None,
++                    EXPECTED_KIND.get(name, clock_sync.SAME_CLOCK),
++                    event_id=event_id),
++                "missing", None, extra)
++    wall_ms = None
++    if isinstance(a.get("wall_ms"), (int, float)) \
++            and isinstance(b.get("wall_ms"), (int, float)):
++        wall_ms = round(b["wall_ms"] - a["wall_ms"], 3)
++    if a.get("clock_id") and a.get("clock_id") == b.get("clock_id") \
++            and isinstance(a.get("mono_ms"), (int, float)) \
++            and isinstance(b.get("mono_ms"), (int, float)):
++        ms = round(b["mono_ms"] - a["mono_ms"], 3)
++        # Wall-vs-mono disagreement inside one domain = wall step suspect.
++        step = None
++        if wall_ms is not None:
++            step = clock_sync.detect_wall_step(
++                a["wall_ms"], a["mono_ms"], b["wall_ms"], b["mono_ms"])
++        if step is not None:
++            extra["wall_step_suspect_ms"] = step
++        return (clock_sync.StageValue(name, ms, clock_sync.SAME_CLOCK,
++                                      event_id=event_id),
++                "mono:" + a["clock_id"], wall_ms, extra)
++    conv_a = _to_server_mono(a, bursts)
++    conv_b = _to_server_mono(b, bursts)
++    if conv_a is not None and conv_b is not None:
++        ms = round(conv_b[0] - conv_a[0], 3)
++        uncertainty = round(conv_a[1] + conv_b[1], 3)
++        ages = [x[2] for x in (conv_a, conv_b) if x[2] is not None]
++        if ages:
++            extra["anchor_age_ms"] = max(ages)
++        # Cross-check: converted mono diff vs raw wall diff. Disagreement
++        # beyond both uncertainties suggests a wall step (or bad anchor).
++        if wall_ms is not None and wall_est is not None:
++            discrepancy = round(ms - wall_ms, 3)
++            extra["wall_discrepancy_ms"] = discrepancy
++            if abs(discrepancy) > uncertainty + wall_est.uncertainty_ms:
++                extra["wall_discrepancy_suspect"] = True
++        return (clock_sync.StageValue(name, ms, clock_sync.CROSS_CLOCK,
++                                      uncertainty, event_id),
++                "mono-cross-clock:anchor", wall_ms, extra)
++    if wall_ms is not None:
++        return (clock_sync.StageValue(name, wall_ms, clock_sync.CROSS_CLOCK,
++                                      None, event_id),
++                "wall-cross-clock", wall_ms, extra)
++    return (clock_sync.StageValue(name, None, clock_sync.CROSS_CLOCK,
++                                  None, event_id),
++            "no-comparable-clock", None, extra)
++
++
++def _estimate_dict(est):
++    if est is None:
++        return None
++    return {"offset_ms": est.offset_ms,
++            "uncertainty_ms": est.uncertainty_ms,
++            "rtt_ms": est.rtt_ms, "n_samples": est.n_samples,
++            "drift_ms_per_s": est.drift_ms_per_s}
++
++
++def analyze(events, sync_anchor=None):
++    """Group events by event_id and decompose latency per utterance.
++
++    sync_anchor: optional {"video_time_s": x, "audio_time_s": y} known
++    correspondence; without it video sync is reported raw, not subtracted.
++
++    Clock sync (CLOCK_SYNC.md): round-trip clock_anchor events give a
++    browser->server mono offset per burst; cross-clock stages then use
++    converted mono with uncertainty, wall diff as cross-check, and are
++    aggregated separately from same-clock stages ("aggregate" key).
++    Sessions without round-trip anchors keep the old wall-cross-clock
++    values, explicitly unquantified. Drift is reported, not applied
++    (burst-to-burst re-estimation absorbs slow drift; anchor_age_ms shows
++    how far each stage sat from its burst).
++    """
++    samples, legacy_anchors = _anchor_samples(events)
++    bursts = _anchor_bursts(samples)
++    wall_est = clock_sync.estimate_offset(samples, pair="wall") \
++        if samples else None
++    session_est = clock_sync.estimate_offset(samples, pair="mono") \
++        if samples else None
++    chains = {}
++    session = {}
++    for ev in events:
++        if ev.get("type") in ("session_start", "session_end",
++                              "ffmpeg_first_audio", "clock_anchor"):
++            session.setdefault(ev["type"], []).append(ev)
++            continue
++        ids = []
++        if ev.get("event_id"):
++            ids.append(ev["event_id"])
++        ids += [i for i in ev.get("event_ids", []) if i not in ids]
++        for eid in ids:
++            chains.setdefault(eid, {})[ev["type"]] = ev
++    rows = []
++    stage_values = []
++    for eid in sorted(chains):
++        c = chains[eid]
++        row = {"event_id": eid, "stages_ms": {}, "stage_methods": {},
++               "stage_kinds": {}, "stage_uncertainty_ms": {},
++               "stage_verdicts": {}, "stage_wall_ms": {},
++               "stage_extra": {}}
++        seg = c.get("segment_closed", {})
++        row["audio_start"] = seg.get("audio_start")
++        row["audio_end"] = seg.get("audio_end")  # media time, incl. pause tail
++        row["boundary"] = seg.get("boundary")
++        for name, frm, to in STAGES:
++            value, method, wall_ms, extra = _stage_value(
++                name, c.get(frm), c.get(to), bursts, wall_est, eid)
++            row["stages_ms"][name] = value.ms
++            row["stage_methods"][name] = method
++            row["stage_kinds"][name] = value.kind
++            row["stage_uncertainty_ms"][name] = value.uncertainty_ms
++            row["stage_verdicts"][name] = clock_sync.classify_stage(value)
++            row["stage_wall_ms"][name] = wall_ms
++            if extra:
++                row["stage_extra"][name] = extra
++            stage_values.append(value)
++        disp = c.get("displayed", {})
++        if isinstance(disp.get("latest_audio_end"), (int, float)) \
++                and isinstance(row["audio_end"], (int, float)):
++            # Both on the decoder media timeline: comparable.
++            row["audio_lag_s"] = round(disp["latest_audio_end"]
++                                       - row["audio_end"], 3)
++        else:
++            row["audio_lag_s"] = None
++        # Video sync: separate measurement, raw unless anchored.
++        row["video_current_time_s"] = disp.get("video_current_time_s")
++        if sync_anchor and isinstance(row["video_current_time_s"], (int, float)) \
++                and isinstance(row["audio_end"], (int, float)):
++            expected_video = sync_anchor["video_time_s"] + \
++                (row["audio_end"] - sync_anchor["audio_time_s"])
++            row["video_sync_offset_s"] = round(
++                row["video_current_time_s"] - expected_video, 3)
++        else:
++            row["video_sync_offset_s"] = None
++            row["video_sync_note"] = "no sync_anchor: raw values only"
++        row["skipped"] = "translate_skipped" in c
++        row["display_kind"] = disp.get("kind")
++        rows.append(row)
++    clock_sync_info = {
++        "n_anchor_samples": len(samples),
++        "n_legacy_one_way_anchors": legacy_anchors,
++        "mono_session": _estimate_dict(session_est),
++        "wall_session": _estimate_dict(wall_est),
++        "bursts": [{"browser_mid_mono_ms": round(mid, 3),
++                    **_estimate_dict(est)} for mid, est in bursts],
++        "note": ("cross-clock stages use nearest-burst mono conversion "
++                 "with uncertainty; wall diff is cross-check only"
++                 if bursts else
++                 "no round-trip anchors: cross-clock stages are "
++                 "wall-cross-clock and unquantified"),
++    }
++    return {"session": session, "utterances": rows,
++            "clock_sync": clock_sync_info,
++            "aggregate": clock_sync.aggregate(stage_values)}
+diff --git a/bench_synthetic.py b/bench_synthetic.py
+new file mode 100644
+index 0000000..884bfbd
+--- /dev/null
++++ b/bench_synthetic.py
+@@ -0,0 +1,128 @@
++#!/usr/bin/env python3
++"""Non-destructive synthetic-audio test for the bench instrumentation.
++
++Feeds known synthetic PCM (silence + noise bursts, NOT broadcast audio and
++not speech) through the real segmentation (live_segments.utterances) and
++LiveBuffer, then a fake ASR / fake translation / fake display, and checks
++that one event_id links segment_closed -> asr -> translate -> displayed
++with decomposable stage timings. Browser-domain events are simulated with
++an unrelated mono origin to prove cross-clock mono is never subtracted.
++
++Usage: python3 bench_synthetic.py [--fast] [--out DIR]
++Default feeds frames in real time (20ms/frame) like a live stream.
++"""
++import argparse
++import json
++import random
++import struct
++import sys
++import time
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++sys.path.insert(0, str(ROOT))
++sys.path.insert(0, str(ROOT / "asr"))
++import bench
++from live_buffer import LiveBuffer
++from live_segments import utterances, RATE, FRAME
++
++# (seconds, voiced?) — known speech-end media times: 3.0s and 5.5s.
++PLAN = [(1.0, False), (2.0, True), (1.0, False), (1.5, True), (1.0, False)]
++KNOWN_SPEECH_ENDS = [3.0, 5.5]
++
++
++def frames(realtime):
++    rng = random.Random(42)
++    for seconds, voiced in PLAN:
++        for _ in range(int(seconds * RATE / FRAME)):
++            if voiced:
++                amp = rng.randint(3000, 9000)
++                pcm = b"".join(struct.pack("<h", rng.randint(-amp, amp))
++                               for _ in range(FRAME))
++            else:
++                pcm = b"\x00\x00" * FRAME
++            if realtime:
++                time.sleep(FRAME / RATE)
++            yield pcm
++
++
++def browser_stamp(origin_mono):
++    # Simulated performance.now(): unrelated origin, same wall clock.
++    return {"clock_id": bench.CLOCK_BROWSER,
++            "wall_ms": round(time.time() * 1000),
++            "mono_ms": round((time.monotonic() - origin_mono) * 1000 + 12345, 3)}
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--fast", action="store_true", help="do not pace frames")
++    ap.add_argument("--out", type=Path, default=ROOT / "bench-synthetic-out")
++    args = ap.parse_args()
++    args.out.mkdir(parents=True, exist_ok=True)
++    session = "synthetic-" + time.strftime("%Y%m%d-%H%M%S")
++    events = [bench.make_event("session_start", session, synthetic=True,
++                               note="synthetic noise bursts; not broadcast audio")]
++    browser_origin = time.monotonic()
++    queue = LiveBuffer()
++    queue.start(utterances(frames(not args.fast), max_seconds=6))
++    job_id = 0
++    for start, end, pcm, reason, stats in queue:
++        if not pcm:
++            continue
++        eid = bench.event_id_for(session, stats["segment_id"])
++        events.append({"type": "segment_closed", "session_id": session,
++                       "event_id": eid, "segment_id": stats["segment_id"],
++                       "audio_start": round(start, 3), "audio_end": round(end, 3),
++                       "boundary": reason, "clock_id": stats["clock_id"],
++                       "wall_ms": stats["segment_closed_wall_ms"],
++                       "mono_ms": stats["segment_closed_mono_ms"]})
++        events.append(bench.make_event("asr_start", session, eid))
++        time.sleep(0.05)  # fake ASR
++        events.append(bench.make_event(
++            "asr_end", session, eid, empty=False,
++            text_len=len("합성 음성 테스트입니다"), synthetic_text=True))
++        events.append(bench.make_event("server_received", session, eid))
++        events.append({"type": "poll_received", "session_id": session,
++                       "event_id": eid, **browser_stamp(browser_origin)})
++        job_id += 1
++        events.append({"type": "translate_queued", "session_id": session,
++                       "job_id": job_id, "event_ids": [eid],
++                       **browser_stamp(browser_origin)})
++        events.append({"type": "translate_start", "session_id": session,
++                       "job_id": job_id, "event_ids": [eid], "route": "fake",
++                       **browser_stamp(browser_origin)})
++        time.sleep(0.08)  # fake translation
++        events.append({"type": "translate_end", "session_id": session,
++                       "job_id": job_id, "event_ids": [eid], "route": "fake",
++                       "cached": False, **browser_stamp(browser_origin)})
++        events.append({"type": "displayed", "session_id": session,
++                       "job_id": job_id, "event_ids": [eid],
++                       "kind": "translation", "latest_audio_end": round(end, 3),
++                       # Simulated player clock: video = audio + 2.0s.
++                       "video_current_time_s": round(end + 2.0, 3),
++                       **browser_stamp(browser_origin)})
++    events.append(bench.make_event("session_end", session, exit=0))
++    path = args.out / (session + ".bench.jsonl")
++    with path.open("w", encoding="utf-8") as fh:
++        for ev in events:
++            fh.write(json.dumps(ev, ensure_ascii=False) + "\n")
++    result = bench.analyze(events, sync_anchor={"video_time_s": 2.0,
++                                                "audio_time_s": 0.0})
++    rows = result["utterances"]
++    assert len(rows) == len(KNOWN_SPEECH_ENDS), rows
++    for row, known_end in zip(rows, KNOWN_SPEECH_ENDS):
++        # audio_end includes the ~360ms pause tail after speech end.
++        assert abs(row["audio_end"] - (known_end + 0.36)) < 0.15, row
++        for stage, ms in row["stages_ms"].items():
++            assert ms is not None and ms >= 0, (stage, row)
++        assert row["stage_methods"]["asr"].startswith("mono:"), row
++        assert row["stage_methods"]["poll"] == "wall-cross-clock", row
++        assert row["video_sync_offset_s"] == 0.0, row
++    print(json.dumps({"log": str(path), "known_speech_ends_s": KNOWN_SPEECH_ENDS,
++                      "utterances": rows}, ensure_ascii=False, indent=2))
++    print("SYNTHETIC BENCH OK", file=sys.stderr)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/clock_sync.py b/clock_sync.py
+new file mode 100644
+index 0000000..9d5d71c
+--- /dev/null
++++ b/clock_sync.py
+@@ -0,0 +1,271 @@
++"""Clock-sync error measurement + same-clock / cross-clock latency aggregation.
++
++Ported from the standalone prototype (~/workspace/senrima/clock_sync.py,
++CLOCK_SYNC.md) into the repo for bench.analyze(). Pure math, no I/O, no
++text handling. All numbers produced from synthetic inputs are synthetic;
++nothing here is a real-device or real-broadcast measurement until anchors
++are exchanged on the real device (Termux + browser, localhost).
++
++Problem being solved
++--------------------
++Stage latencies come in two kinds:
++  * same-clock: both stamps from one monotonic clock (e.g. Python
++    time.monotonic on the server, or performance.now in the browser).
++    The difference is exact up to stamp granularity; a negative value is
++    impossible for a correctly paired chain and indicates a bug.
++  * cross-clock: stamps from different clocks. Currently these fall back to
++    wall-clock difference (wall-cross-clock). That difference carries a
++    synchronization error: wall-clock offset between the two stamp sources,
++    wall steps/slews during the interval, millisecond rounding, and any
++    delay between the event and its stamp. Reporting it as a bare number
++    overstates its precision, and a small negative value may be pure sync
++    error rather than a real anomaly.
++
++Method: round-trip anchors (NTP-style, 4 stamps)
++------------------------------------------------
++Periodically (session start, then e.g. every 30 s, burst of >=5) the
++browser and server exchange an anchor:
++    t0: browser sends      (browser wall + browser mono)
++    t1: server receives    (server wall + server mono)
++    t2: server replies     (server wall + server mono)
++    t3: browser receives   (browser wall + browser mono)
++From these, for either clock pair (wall-wall or mono-mono):
++    rtt         = (t3 - t0) - (t2 - t1)
++    offset      = ((t1 - t0) + (t2 - t3)) / 2     # server clock - browser clock
++    uncertainty = rtt / 2                          # |true offset - offset| <= this
++The mono-mono offset is the preferred mapping: it lets browser mono stamps
++be converted into the server mono domain, immune to wall steps. The
++wall-wall offset quantifies the error of the existing wall-cross-clock
++fallback. A one-way anchor (current clock_anchor) can only bound the offset
++from one side, because the one-way delay is unknown; the round trip is what
++makes the error measurable.
++
++Aggregation rules
++-----------------
++  * Same-clock and cross-clock stages are aggregated in separate buckets;
++    they are never averaged together.
++  * Cross-clock values are reported with an interval [ms - u, ms + u]
++    where u is the anchor uncertainty in force at that time.
++  * Negative detection:
++      - same-clock ms < 0            -> anomaly (pairing/order bug)
++      - cross-clock ms < -u          -> anomaly (beyond sync error)
++      - cross-clock -u <= ms < 0     -> within sync error; keep raw value,
++                                        flag it, exclude from medians
++      - cross-clock with no anchor   -> unquantified; flag, do not judge
++  * Anomalies are counted and listed, never silently dropped or clamped.
++  * Wall-step detection: within one clock domain, if the wall delta and
++    the mono delta between two stamps disagree by more than a threshold,
++    the wall clock stepped/slewed in between and wall-based diffs spanning
++    that interval are suspect.
++"""
++from __future__ import annotations
++
++import statistics
++from dataclasses import dataclass, field
++
++
++# ---------------------------------------------------------------- anchors
++
++@dataclass
++class AnchorSample:
++    """One round-trip anchor exchange. All values in ms."""
++    t0_browser_wall: float
++    t0_browser_mono: float
++    t1_server_wall: float
++    t1_server_mono: float
++    t2_server_wall: float
++    t2_server_mono: float
++    t3_browser_wall: float
++    t3_browser_mono: float
++
++
++@dataclass
++class OffsetEstimate:
++    offset_ms: float        # server clock - browser clock
++    uncertainty_ms: float   # bound: |true offset - offset_ms| <= this
++    rtt_ms: float
++    n_samples: int
++    drift_ms_per_s: float | None = None  # offset change rate, if estimable
++
++
++def _offset_from(t0: float, t1: float, t2: float, t3: float):
++    """(offset, rtt) or None if the stamps are inconsistent."""
++    rtt = (t3 - t0) - (t2 - t1)
++    if rtt < 0:
++        return None  # stamps out of order / clock stepped mid-exchange
++    offset = ((t1 - t0) + (t2 - t3)) / 2.0
++    return offset, rtt
++
++
++def estimate_offset(samples: list[AnchorSample], pair: str = "mono",
++                    granularity_ms: float = 1.0) -> OffsetEstimate | None:
++    """Estimate server-minus-browser offset for pair='mono' or 'wall'.
++
++    Picks the minimum-RTT sample (least queuing delay -> tightest bound).
++    Uncertainty = rtt/2 + granularity_ms; the granularity term covers
++    stamp rounding (two integer-ms wall stamps contribute up to 1 ms).
++    Drift is estimated from first vs last valid sample when the span is
++    long enough; it is reported, not silently applied.
++    """
++    if pair not in ("mono", "wall"):
++        raise ValueError("pair must be 'mono' or 'wall'")
++    points = []  # (browser_mid_time_ms, offset_ms, rtt_ms)
++    for s in samples:
++        if pair == "mono":
++            got = _offset_from(s.t0_browser_mono, s.t1_server_mono,
++                               s.t2_server_mono, s.t3_browser_mono)
++            mid = (s.t0_browser_mono + s.t3_browser_mono) / 2.0
++        else:
++            got = _offset_from(s.t0_browser_wall, s.t1_server_wall,
++                               s.t2_server_wall, s.t3_browser_wall)
++            mid = (s.t0_browser_wall + s.t3_browser_wall) / 2.0
++        if got is not None:
++            offset, rtt = got
++            points.append((mid, offset, rtt))
++    if not points:
++        return None
++    best = min(points, key=lambda p: p[2])
++    drift = None
++    if len(points) >= 2:
++        points.sort()
++        span_s = (points[-1][0] - points[0][0]) / 1000.0
++        if span_s >= 10.0:
++            drift = (points[-1][1] - points[0][1]) / span_s
++    return OffsetEstimate(
++        offset_ms=round(best[1], 3),
++        uncertainty_ms=round(best[2] / 2.0 + granularity_ms, 3),
++        rtt_ms=round(best[2], 3),
++        n_samples=len(points),
++        drift_ms_per_s=None if drift is None else round(drift, 6),
++    )
++
++
++def browser_mono_to_server_mono(browser_mono_ms: float, est: OffsetEstimate) -> tuple[float, float]:
++    """Convert a browser mono stamp into the server mono domain.
++
++    Returns (converted_ms, uncertainty_ms). The uncertainty must travel
++    with the value into any stage difference computed from it.
++    """
++    return browser_mono_ms + est.offset_ms, est.uncertainty_ms
++
++
++# ------------------------------------------------------- stage classification
++
++SAME_CLOCK = "same-clock"
++CROSS_CLOCK = "cross-clock"
++
++
++@dataclass
++class StageValue:
++    name: str
++    ms: float | None
++    kind: str                      # SAME_CLOCK or CROSS_CLOCK
++    uncertainty_ms: float | None = None  # required for cross-clock judging
++    event_id: str = ""
++
++
++def classify_stage(v: StageValue) -> str:
++    """Return one of: ok / missing / anomaly-negative /
++    within-sync-error / unquantified-cross-clock."""
++    if v.ms is None:
++        return "missing"
++    if v.kind == SAME_CLOCK:
++        # Monotonic clocks do not run backwards; any negative is a bug
++        # (mismatched event pairing, duplicated event, wrong clock_id).
++        return "anomaly-negative" if v.ms < 0 else "ok"
++    # cross-clock
++    if v.uncertainty_ms is None:
++        return "unquantified-cross-clock"
++    if v.ms < -v.uncertainty_ms:
++        return "anomaly-negative"
++    if v.ms < 0:
++        return "within-sync-error"
++    return "ok"
++
++
++def detect_wall_step(wall_a: float, mono_a: float,
++                     wall_b: float, mono_b: float,
++                     threshold_ms: float = 50.0) -> float | None:
++    """Within one clock domain, wall delta should equal mono delta.
++
++    Returns the discrepancy (wall_delta - mono_delta) if it exceeds the
++    threshold (wall clock stepped/slewed between the stamps), else None.
++    Default 50 ms: far above ms-rounding noise, far below real NTP steps.
++    """
++    discrepancy = (wall_b - wall_a) - (mono_b - mono_a)
++    return round(discrepancy, 3) if abs(discrepancy) > threshold_ms else None
++
++
++# ------------------------------------------------------------- aggregation
++
++@dataclass
++class Bucket:
++    values: list[float] = field(default_factory=list)      # judged-ok values
++    anomalies: list[StageValue] = field(default_factory=list)
++    within_sync_error: list[StageValue] = field(default_factory=list)
++    unquantified: list[StageValue] = field(default_factory=list)
++    missing: int = 0
++
++    def summary(self) -> dict:
++        out = {
++            "n_ok": len(self.values),
++            "n_anomaly_negative": len(self.anomalies),
++            "n_within_sync_error": len(self.within_sync_error),
++            "n_unquantified": len(self.unquantified),
++            "n_missing": self.missing,
++            "median_ms": None, "p90_ms": None, "max_ms": None,
++        }
++        if self.values:
++            s = sorted(self.values)
++            out["median_ms"] = round(statistics.median(s), 3)
++            # nearest-rank p90
++            idx = max(0, -(-len(s) * 90 // 100) - 1)
++            out["p90_ms"] = round(s[idx], 3)
++            out["max_ms"] = round(s[-1], 3)
++        return out
++
++
++def aggregate(stages: list[StageValue]) -> dict:
++    """Aggregate stage values, keeping same-clock and cross-clock apart.
++
++    Returns {stage_name: {"same-clock": summary, "cross-clock": summary,
++    "anomalies": [...]}}. Cross-clock summaries carry the uncertainty of
++    the values that went into them (max, i.e. the loosest bound in force).
++    """
++    buckets: dict[str, dict[str, Bucket]] = {}
++    uncertainties: dict[str, list[float]] = {}
++    for v in stages:
++        per_kind = buckets.setdefault(v.name, {SAME_CLOCK: Bucket(),
++                                               CROSS_CLOCK: Bucket()})
++        bucket = per_kind[v.kind]
++        verdict = classify_stage(v)
++        if verdict == "ok":
++            bucket.values.append(v.ms)
++            if v.kind == CROSS_CLOCK and v.uncertainty_ms is not None:
++                uncertainties.setdefault(v.name, []).append(v.uncertainty_ms)
++        elif verdict == "missing":
++            bucket.missing += 1
++        elif verdict == "anomaly-negative":
++            bucket.anomalies.append(v)
++        elif verdict == "within-sync-error":
++            bucket.within_sync_error.append(v)
++        else:
++            bucket.unquantified.append(v)
++
++    result = {}
++    for name, per_kind in buckets.items():
++        cross = per_kind[CROSS_CLOCK].summary()
++        u = uncertainties.get(name)
++        cross["uncertainty_ms_max"] = round(max(u), 3) if u else None
++        anomalies = [
++            {"event_id": a.event_id, "ms": a.ms, "kind": a.kind,
++             "uncertainty_ms": a.uncertainty_ms}
++            for kind in (SAME_CLOCK, CROSS_CLOCK)
++            for a in per_kind[kind].anomalies
++        ]
++        result[name] = {
++            SAME_CLOCK: per_kind[SAME_CLOCK].summary(),
++            CROSS_CLOCK: cross,
++            "anomalies": anomalies,
++        }
++    return result
+diff --git a/live-asr.js b/live-asr.js
+index c86ef37..2ad0bdd 100644
+--- a/live-asr.js
++++ b/live-asr.js
+@@ -29,6 +29,53 @@ mode.after(profile);
+ try{const saved=localStorage.getItem("chollima.mt.profile");if([...profile.options].some(x=>x.value===saved))profile.value=saved;}catch{}
+ profile.onchange=()=>{try{localStorage.setItem("chollima.mt.profile",profile.value)}catch{}if(worker&&!job){worker.terminate();worker=null;}};
+ const MAX_WAIT_AUDIO=8;
++// Bench instrumentation: browser mono clock (performance.now) is a different
++// domain from the server's; events carry wall_ms+mono_ms and the server-side
++// analyzer never subtracts mono across domains. No text is sent.
++let benchQueue=[];
++function benchEvent(type,fields={}){benchQueue.push({type,wall_ms:Date.now(),mono_ms:performance.now(),...fields});if(benchQueue.length>=100)flushBench();}
++function jobFields(j){return {job_id:j.id,event_ids:j.event_ids||[],segment_ids:j.segment_ids||[],audio_start:j.start,audio_end:j.end,latest_audio_end:audioEnd};}
++async function flushBench(id=session){
++ if(!id||!benchQueue.length)return;
++ const events=benchQueue.splice(0,benchQueue.length);
++ try{await fetch("/api/asr/bench",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,events}),keepalive:true});}
++ catch{benchQueue.unshift(...events.slice(-200));}
++}
++setInterval(()=>flushBench(),2000);
++// Round-trip clock anchors (CLOCK_SYNC.md): 5 sequential exchanges at
++// session start, every 30 s, and at stop. Sequential, not parallel, so
++// exchanges do not queue behind each other and inflate RTT. Stamps only.
++let anchorTimer=null,anchorBusy=false;
++async function anchorBurst(id=session){
++ if(!id||anchorBusy)return;
++ anchorBusy=true;
++ try{
++  for(let i=0;i<5;i++){
++   if(session!==id)break;
++   const t0Wall=Date.now(),t0Mono=performance.now();
++   let d;
++   try{
++    const r=await fetch("/api/asr/clock-anchor",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(2000),cache:"no-store"});
++    if(!r.ok)break;
++    d=await r.json();
++   }catch{break;}
++   const t3Wall=Date.now(),t3Mono=performance.now();
++   if(!d||!d.t1||!d.t2)break;
++   benchEvent("clock_anchor",{t0_wall_ms:t0Wall,t0_mono_ms:t0Mono,t1_wall_ms:d.t1.wall_ms,t1_mono_ms:d.t1.mono_ms,t2_wall_ms:d.t2.wall_ms,t2_mono_ms:d.t2.mono_ms,t3_wall_ms:t3Wall,t3_mono_ms:t3Mono});
++  }
++ }finally{anchorBusy=false;}
++}
++function startAnchors(id){
++ stopAnchors();
++ anchorBurst(id);
++ anchorTimer=setInterval(()=>{if(session===id)anchorBurst(id);else stopAnchors();},30000);
++}
++function stopAnchors(){if(anchorTimer){clearInterval(anchorTimer);anchorTimer=null;}}
++function benchDisplayed(j,kind){
++ const fields={...jobFields(j),kind,latest_audio_end:audioEnd};
++ if(Number.isFinite(video.currentTime))fields.video_current_time_s=video.currentTime;
++ requestAnimationFrame(()=>benchEvent("displayed",fields));
++}
+ function trimQueue(queue,end){return queue.filter(x=>end-x.end<=MAX_WAIT_AUDIO).slice(-2);}
+ function isCurrent(end,latest){return latest-end<=5;}
+ function selectOverlay(raw,japanese,end,translateOn){
+@@ -89,16 +136,17 @@ function dispatch(){
+      if(!job||d.id!==job.id)return;
+      const done=job;job=null;
+      if(done.epoch===epoch){
++       benchEvent("translate_end",{...jobFields(done),route:d.profile||profile.value,cached:!!d.cached,text_len:(d.text||"").length});
+        if(d.type==="result"&&d.text){
+          if(isCurrent(done.end,audioEnd)){jp.textContent=d.text;caption.textContent=done.text;}
+          else{jp.textContent="";caption.textContent=rawWindow.at(-1)?.text||"";}
+          const first=done.parts[0].el, note=document.createElement("div");
+          note.className="asrTranslatedLine";note.textContent="日本語 ["+fmt(done.start)+"–"+fmt(done.end)+"] "+d.text;
+          if(first.isConnected)done.parts[done.parts.length-1].el.after(note);
+-         translated.push({start:done.start,end:done.end,text:d.text});updateDigest();renderOverlay();
++         translated.push({start:done.start,end:done.end,text:d.text});updateDigest();renderOverlay();benchDisplayed(done,"translation");
+          ts.textContent="日本語訳 / "+fmt(done.start)+" / 翻訳 "+(d.ms/1000).toFixed(2)+"秒 / "+(d.profile==="native"?(d.cached?"ネイティブ・キャッシュ":"ネイティブ"):d.threads+"スレッド")+" / 待ち "+((done.started-done.queued)/1000).toFixed(1)+"秒 / 原文との差 "+Math.max(0,audioEnd-done.end).toFixed(1)+"秒"+(skipped?" / 未翻訳 "+skipped+"件":"");
+        }else if(d.type==="rejected"||d.type==="result"){
+-         jp.textContent="";caption.textContent=rawWindow.at(-1)?.text||done.text;mark(done.parts,"翻訳保留");
++         jp.textContent="";caption.textContent=rawWindow.at(-1)?.text||done.text;mark(done.parts,"翻訳保留");benchDisplayed(done,"original-fallback");
+          ts.textContent="翻訳保留 / "+(d.reason||"空の結果")+" / "+fmt(done.start);
+        }else{
+          mark(done.parts,"翻訳失敗");fail(d.error||"不明");
+@@ -108,9 +156,10 @@ function dispatch(){
+    };
+    worker.onerror=e=>{if(job)mark(job.parts,"翻訳失敗");fail(e.message||"起動失敗");};
+  }
+- const keep=trimQueue(pending,audioEnd);for(const old of pending){if(!keep.includes(old)){skipped+=old.parts.length;mark(old.parts,"未翻訳・遅延抑制");}}pending=keep;
++ const keep=trimQueue(pending,audioEnd);for(const old of pending){if(!keep.includes(old)){skipped+=old.parts.length;mark(old.parts,"未翻訳・遅延抑制");benchEvent("translate_skipped",{...jobFields(old),reason:"audio-lag"});}}pending=keep;
+  if(!pending.length)return;
+  job=pending.shift();job.started=performance.now();
++ benchEvent("translate_start",{...jobFields(job),route:profile.value,queue_len:pending.length});
+  if(!jp.textContent)ts.textContent="日本語に翻訳中…";
+  worker.postMessage({type:"translate",id:job.id,lang:job.lang,text:job.text,profile:profile.value,context:profile.value==="native"?job.context:""});
+ }
+@@ -127,7 +176,7 @@ function previousContext(rows,start){
+  return prev&&prev.boundary==="limit"&&start-prev.end<=0.8?Array.from(prev.text).slice(-120).join(""):"";
+ }
+ function combine(parts){
+- return {id:++nextId,epoch,lang:language.value,parts,start:parts[0].start,end:parts.at(-1).end,queued:parts[0].queued,text:parts.map(x=>x.text).join(" "),context:previousContext(rawWindow,parts[0].start)};
++ return {id:++nextId,epoch,lang:language.value,parts,start:parts[0].start,end:parts.at(-1).end,queued:parts[0].queued,text:parts.map(x=>x.text).join(" "),context:previousContext(rawWindow,parts[0].start),event_ids:parts.map(x=>x.event_id).filter(Boolean),segment_ids:parts.map(x=>x.segment_id).filter(x=>x!=null)};
+ }
+ function flush(){
+  clearTimeout(flushTimer);flushTimer=null;
+@@ -138,7 +187,8 @@ function flush(){
+  if(prev&&group.start-prev.end<=1.5&&group.end-prev.start<=8&&prev.text.length+group.text.length<=90){
+    pending[pending.length-1]=combine([...prev.parts,...group.parts]);
+  }else pending.push(group);
+- const keep=trimQueue(pending,audioEnd);for(const old of pending){if(!keep.includes(old)){skipped+=old.parts.length;mark(old.parts,"未翻訳・遅延抑制");}}pending=keep;
++ benchEvent("translate_queued",{...jobFields(pending.at(-1)),queue_len:pending.length,text_len:group.text.length});
++ const keep=trimQueue(pending,audioEnd);for(const old of pending){if(!keep.includes(old)){skipped+=old.parts.length;mark(old.parts,"未翻訳・遅延抑制");benchEvent("translate_skipped",{...jobFields(old),reason:"audio-lag"});}}pending=keep;
+  dispatch();
+ }
+ function translate(s,el,boundary){
+@@ -155,13 +205,14 @@ async function request(path,body){const opts=body===undefined?{}:{method:"POST",
+ function refresh(){button.disabled=busy||(!session&&!window.chollimaASRSource);button.textContent=session?"字幕停止":"字幕開始";language.disabled=engine.disabled=mode.disabled=profile.disabled=busy||!!session}
+ async function stop(){
+  if(!session||busy)return;busy=true;refresh();
+- try{const d=await request("/api/asr/stop",{id:session});status.textContent="停止 / 保存: "+d.record;session=null;source=null;resetTranslation();caption.textContent="字幕停止中";}
++ const id=session;stopAnchors();await anchorBurst(id);await flushBench(id);
++ try{const d=await request("/api/asr/stop",{id});status.textContent="停止 / 保存: "+d.record;session=null;source=null;resetTranslation();caption.textContent="字幕停止中";}
+  catch(e){status.textContent="停止失敗: "+e.message;}finally{busy=false;refresh();}
+ }
+ button.onclick=async()=>{
+  if(session){await stop();return;}const s=window.chollimaASRSource;if(!s||busy)return;
+  busy=true;refresh();history.replaceChildren();resetTranslation();caption.textContent="音声認識を準備中…";after=0;
+- try{const d=await request("/api/asr/start",{...s,lang:language.value,engine:engine.value});session=d.id;source=s;status.textContent="開始 / "+d.record;}
++ try{const d=await request("/api/asr/start",{...s,lang:language.value,engine:engine.value});session=d.id;source=s;status.textContent="開始 / "+d.record;startAnchors(session);}
+  catch(e){status.textContent=e.message;caption.textContent="字幕を開始できません";}finally{busy=false;refresh();}
+ };
+ async function poll(){
+@@ -184,7 +235,9 @@ async function poll(){
+        jp.textContent="";caption.textContent="音声認識の遅延を回復中";
+        continue;
+      }
+-     for(const s of r.segments||[]){
++     if(r.event_id)benchEvent("poll_received",{event_id:r.event_id,segment_id:r.segment_id,audio_start:r.audio_start,audio_end:r.audio_end,latest_audio_end:audioEnd,boundary:r.boundary});
++     for(const s0 of r.segments||[]){
++       const s={...s0,event_id:r.event_id,segment_id:r.segment_id};
+        if(!s.text)continue;lastSeen=s.end;rawWindow.push({...s,boundary:r.boundary});
+        if(mode.value!=="ja"||failed||!["ko","en","zh","ja"].includes(language.value)||!jp.textContent||!isCurrent(translated.at(-1)?.end??-Infinity,audioEnd)){caption.textContent=s.text;jp.textContent="";}
+        const item=addHistory("["+fmt(s.start)+"] "+s.text);
+@@ -196,8 +249,8 @@ async function poll(){
+    updateDigest();renderOverlay();
+    if(d.rows.length&&audioEnd-lastSeen>=8&&!job&&!pending.length&&!buffer.length){jp.textContent="";caption.textContent="音声待機中";}
+    status.textContent=({starting:"準備中",running:"認識中",stopped:"停止",error:"エラー"}[d.state]||d.state)+" / "+(d.error||d.record)+asrMetrics;
+-   if(d.state==="stopped"||d.state==="error"){session=null;source=null;resetTranslation();caption.textContent="字幕停止中";}
+- }catch(e){status.textContent="通信エラー: "+e.message;if(/Unknown session/.test(e.message)){session=null;source=null;resetTranslation();}}
++   if(d.state==="stopped"||d.state==="error"){stopAnchors();session=null;source=null;resetTranslation();caption.textContent="字幕停止中";}
++ }catch(e){status.textContent="通信エラー: "+e.message;if(/Unknown session/.test(e.message)){stopAnchors();session=null;source=null;resetTranslation();}}
+  finally{polling=false;refresh();}
+ }
+ setInterval(poll,350);refresh();
+diff --git a/live_asr.py b/live_asr.py
+index 4970a26..fd86b5f 100644
+--- a/live_asr.py
++++ b/live_asr.py
+@@ -10,6 +10,7 @@ import threading
+ import time
+ from collections import deque
+ from pathlib import Path
++import bench
+ 
+ ROOT=Path(__file__).resolve().parent
+ LOCK=threading.RLock()
+@@ -31,17 +32,46 @@ def terminate(p):
+ 
+ def run_session(s):
+     p=s["process"]
++    blog=s.get("bench") or bench.BenchLog(s["bench_path"])
++    s["bench"]=blog
+     try:
++        blog.write(bench.make_event("session_start",s["name"],station=s["station"],
++            language=s["lang"],engine=s["engine"]))
+         with s["path"].open("a",encoding="utf-8") as out:
+             out.write(json.dumps({"type":"session","station":s["station"],"started_utc":s["started"],"language":s["lang"],"engine":s["engine"],"clock":"audio offset since decoder start; independent of player"},ensure_ascii=False)+"\n")
+             out.flush()
+             for line in p.stdout:
+                 try: row=json.loads(line)
+                 except ValueError: continue
+-                if not isinstance(row,dict) or "segments" not in row: continue
++                if not isinstance(row,dict): continue
++                if row.get("type")=="bench" and isinstance(row.get("event"),dict):
++                    ev=dict(row["event"]); ev["session_id"]=s["name"]
++                    blog.write(ev); continue
++                if "segments" not in row: continue
+                 row["received_utc"]=utc()
++                seg_id=row.get("segment_id")
++                event_id=bench.event_id_for(s["name"],seg_id) if seg_id else None
++                row["event_id"]=event_id
++                row["session_id"]=s["name"]
+                 out.write(json.dumps(row,ensure_ascii=False)+"\n")
+                 out.flush()
++                if event_id:
++                    blog.write({"type":"segment_closed","session_id":s["name"],
++                        "event_id":event_id,"segment_id":seg_id,
++                        "audio_start":row.get("audio_start"),"audio_end":row.get("audio_end"),
++                        "boundary":row.get("boundary"),
++                        "clock_id":row.get("clock_id",bench.CLOCK_OS),
++                        "wall_ms":row.get("segment_closed_wall_ms"),
++                        "mono_ms":row.get("segment_closed_mono_ms"),
++                        "buffered_audio_seconds":row.get("buffered_audio_seconds"),
++                        "dropped_audio_seconds":row.get("dropped_audio_seconds")})
++                    for kind in ("asr_start","asr_end"):
++                        st=row.get(kind) or {}
++                        blog.write({"type":kind,"session_id":s["name"],
++                            "event_id":event_id,"segment_id":seg_id,**st,
++                            **({"empty":not row.get("segments")} if kind=="asr_end" else {})})
++                    blog.write(bench.make_event("server_received",s["name"],event_id,
++                        segment_id=seg_id))
+                 with LOCK:
+                     s["seq"]+=1
+                     s["rows"].append({"seq":s["seq"],**row})
+@@ -52,6 +82,7 @@ def run_session(s):
+                 if s["state"]=="error":
+                     s["error"]=f"ASR exit {code}; "+s["log"].read_text(encoding="utf-8",errors="replace")[-400:]
+             out.write(json.dumps({"type":"end","ended_utc":utc(),"exit":code},ensure_ascii=False)+"\n")
++            blog.write(bench.make_event("session_end",s["name"],exit=code))
+     except Exception as e:
+         with LOCK:
+             s["state"]="error"
+@@ -59,6 +90,7 @@ def run_session(s):
+     finally:
+         terminate(p)
+         p.stdout.close()
++        blog.close()
+ 
+ def watchdog(s):
+     while s["process"].poll() is None:
+@@ -84,19 +116,21 @@ def start(station,url,lang,engine='cpu'):
+         token=secrets.token_urlsafe(24)
+         name=time.strftime("%Y%m%d-%H%M%S")+"-"+station+"-"+secrets.token_hex(4)
+         path=folder/(name+".jsonl")
++        bench_path=folder/(name+".bench.jsonl")
+         log=folder/(name+".log")
+         with log.open("wb") as err:
+             p=subprocess.Popen([sys.executable,str(ROOT/"asr/engine.py"),"live",url,
+                 *(["--backend","qnn"] if engine=="qnn" else ["--preset","light"]),"--lang",lang,"--chunk","5" if engine=="qnn" else "6","--pause-split"],
+                 stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=err,
+                 text=True,encoding="utf-8",errors="replace",start_new_session=True)
+-        s={"id":token,"station":station,"lang":lang,"started":utc(),"engine":engine,"path":path,"log":log,
++        s={"id":token,"name":name,"station":station,"lang":lang,"started":utc(),"engine":engine,"path":path,"bench_path":bench_path,"log":log,
+            "process":p,"state":"starting","error":"","rows":deque(maxlen=120),"seq":0,
+            "seen":time.monotonic(),"stop":False}
++        s["bench"]=bench.BenchLog(bench_path)
+         SESSION=s
+         threading.Thread(target=run_session,args=(s,),daemon=True).start()
+         threading.Thread(target=watchdog,args=(s,),daemon=True).start()
+-        return {"id":token,"state":"starting","record":path.name}
++        return {"id":token,"state":"starting","record":path.name,"bench_record":bench_path.name,"session_id":name}
+ 
+ def get(token,after=0):
+     with LOCK:
+@@ -113,3 +147,25 @@ def stop(token):
+         s["stop"]=True
+     terminate(s["process"])
+     return {"state":"stopped","record":s["path"].name}
++
++
++def record_bench(token,events):
++    """Append browser-side bench events (translate/display) to the same
++    .bench.jsonl, keyed by the event_id issued with each ASR row."""
++    if not isinstance(events,list) or len(events)>200:
++        raise ValueError("events must be a list of at most 200")
++    with LOCK:
++        s=SESSION
++        if not s or not secrets.compare_digest(s["id"],token):
++            raise ValueError("Unknown session")
++        blog=s.get("bench")
++        cleaned=[bench.validate_browser_event(e) for e in events]
++        for ev in cleaned:
++            ev["session_id"]=s["name"]
++            if ev["type"]=="clock_anchor" and "t1_mono_ms" not in ev:
++                # Legacy one-way anchor only; round-trip anchors already
++                # carry server t1/t2 stamps from /api/asr/clock-anchor.
++                ev["server_stamp"]=bench.stamp()
++            if blog is not None:
++                blog.write(ev)
++        return {"recorded":len(cleaned)}
+diff --git a/server.py b/server.py
+index b1beecf..576734f 100644
+--- a/server.py
++++ b/server.py
+@@ -1,6 +1,7 @@
+ import base64, concurrent.futures, hashlib, hmac, ipaddress, json, os, re, secrets, socket, urllib.request, urllib.parse, urllib.error, wave, math, struct, io
+ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+ from pathlib import Path
++import bench
+ import guide
+ import live_asr
+ import native_mt
+@@ -83,19 +84,29 @@ class Handler(SimpleHTTPRequestHandler):
+         if not isinstance(data,bytes): data=json.dumps(data,ensure_ascii=False).encode()
+         self.send_response(status); self.send_header('Content-Type',ctype); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
+     def do_POST(self):
++        # t1 for the clock-anchor round trip: stamp before any other work
++        # so the measured RTT excludes handler dispatch as far as possible.
++        t1=bench.stamp()
+         path=urllib.parse.urlsplit(self.path).path
+-        if path not in ("/api/asr/start","/api/asr/stop","/api/mt/translate"):
++        if path not in ("/api/asr/start","/api/asr/stop","/api/asr/bench","/api/asr/clock-anchor","/api/mt/translate"):
+             return self.reply({"error":"not found"},status=404)
+         if self.headers.get("Origin")!="http://127.0.0.1:18765" or self.headers.get("Host")!="127.0.0.1:18765":
+             return self.reply({"error":"local origin required"},status=403)
+         try:
+             size=int(self.headers.get("Content-Length","0"))
+-            if not 0<size<=4096 or self.headers.get_content_type()!="application/json":
++            limit=65536 if path=="/api/asr/bench" else 4096
++            if not 0<size<=limit or self.headers.get_content_type()!="application/json":
+                 raise ValueError("Invalid request body")
+             body=json.loads(self.rfile.read(size))
+             if not isinstance(body,dict): raise ValueError("Invalid JSON")
+             if path=="/api/mt/translate":
+                 return self.reply(native_mt.translate(body.get("text"),body.get("lang"),body.get("context","")))
++            if path=="/api/asr/bench":
++                return self.reply(live_asr.record_bench(str(body.get("id","")),body.get("events")))
++            if path=="/api/asr/clock-anchor":
++                # Round-trip anchor (CLOCK_SYNC.md): stamps only, no text,
++                # no session state. t2 stamped as late as possible.
++                return self.reply({"t1":t1,"t2":bench.stamp()})
+             if path.endswith("/stop"):
+                 return self.reply(live_asr.stop(str(body.get("id",""))))
+             station=body.get("station")
+diff --git a/test_bench.py b/test_bench.py
+new file mode 100644
+index 0000000..fe92cc6
+--- /dev/null
++++ b/test_bench.py
+@@ -0,0 +1,401 @@
++import unittest
++
++import bench
++
++
++def ev(type_, clock, wall, mono, **kw):
++    return {"type": type_, "session_id": "s", "event_id": "s:seg-1",
++            "clock_id": clock, "wall_ms": wall, "mono_ms": mono, **kw}
++
++
++class TestBench(unittest.TestCase):
++    def test_same_clock_uses_mono(self):
++        rows = bench.analyze([
++            ev("segment_closed", bench.CLOCK_OS, 1000, 500,
++               audio_start=0.0, audio_end=2.0, boundary="pause"),
++            ev("asr_start", bench.CLOCK_OS, 1100, 600),
++            ev("asr_end", bench.CLOCK_OS, 1600, 1100),
++        ])["utterances"]
++        self.assertEqual(rows[0]["stages_ms"]["asr"], 500)
++        self.assertTrue(rows[0]["stage_methods"]["asr"].startswith("mono:"))
++
++    def test_cross_clock_never_subtracts_mono(self):
++        # Browser mono origin is unrelated: mono diff would be nonsense.
++        rows = bench.analyze([
++            ev("segment_closed", bench.CLOCK_OS, 1000, 999999,
++               audio_start=0.0, audio_end=2.0, boundary="pause"),
++            ev("displayed", bench.CLOCK_BROWSER, 3000, 10, kind="translation",
++               latest_audio_end=2.5, video_current_time_s=9.0),
++        ])["utterances"]
++        row = rows[0]
++        self.assertEqual(row["stages_ms"]["segment_closed_to_displayed"], 2000)
++        self.assertEqual(
++            row["stage_methods"]["segment_closed_to_displayed"],
++            "wall-cross-clock")
++        self.assertEqual(row["audio_lag_s"], 0.5)
++        # No sync anchor: video offset must not be fabricated.
++        self.assertIsNone(row["video_sync_offset_s"])
++
++    def test_sync_anchor(self):
++        rows = bench.analyze([
++            ev("segment_closed", bench.CLOCK_OS, 1000, 500,
++               audio_start=0.0, audio_end=2.0, boundary="pause"),
++            ev("displayed", bench.CLOCK_BROWSER, 3000, 10, kind="translation",
++               latest_audio_end=2.0, video_current_time_s=4.3),
++        ], sync_anchor={"video_time_s": 2.0, "audio_time_s": 0.0})["utterances"]
++        self.assertEqual(rows[0]["video_sync_offset_s"], 0.3)
++
++    def test_job_event_ids_expand_and_skipped(self):
++        rows = bench.analyze([
++            ev("segment_closed", bench.CLOCK_OS, 1000, 500,
++               audio_start=0.0, audio_end=2.0, boundary="limit"),
++            {"type": "translate_skipped", "session_id": "s", "job_id": 3,
++             "event_ids": ["s:seg-1"], "clock_id": bench.CLOCK_BROWSER,
++             "wall_ms": 2000, "mono_ms": 5, "reason": "audio-lag"},
++        ])["utterances"]
++        self.assertTrue(rows[0]["skipped"])
++
++    def test_validate_browser_event_drops_text(self):
++        out = bench.validate_browser_event(
++            {"type": "displayed", "event_id": "s:seg-1", "wall_ms": 1,
++             "mono_ms": 2, "text": "放送由来テキスト", "kind": "translation"})
++        self.assertNotIn("text", out)
++        self.assertEqual(out["clock_id"], bench.CLOCK_BROWSER)
++        with self.assertRaises(ValueError):
++            bench.validate_browser_event({"type": "nope", "wall_ms": 1,
++                                          "mono_ms": 2})
++
++
++# ---------------------------------------------------------------------------
++# Ported synthetic tests for clock_sync.py (from ~/workspace/senrima/
++# test_clock_sync.py, CLOCK_SYNC.md section 4). All inputs are hand-made
++# synthetic stamps; they verify math/classification only, never real
++# device/model/broadcast latency.
++# ---------------------------------------------------------------------------
++from clock_sync import (
++    CROSS_CLOCK, SAME_CLOCK, AnchorSample, StageValue, aggregate,
++    browser_mono_to_server_mono, classify_stage, detect_wall_step,
++    estimate_offset,
++)
++
++
++def sample(browser_offset_wall=0.0, server_minus_browser_mono=5000.0,
++           one_way_ms=10.0, server_hold_ms=2.0, t0_mono=1000.0,
++           wall_base=1_700_000_000_000.0):
++    """Consistent anchor: server mono = browser mono + offset, symmetric
++    one-way delay, server holds the request for server_hold_ms."""
++    t0m = t0_mono
++    t1m = t0m + one_way_ms + server_minus_browser_mono
++    t2m = t1m + server_hold_ms
++    t3m = t0m + 2 * one_way_ms + server_hold_ms
++    t0w = wall_base
++    t1w = t0w + one_way_ms + browser_offset_wall
++    t2w = t1w + server_hold_ms
++    t3w = t0w + 2 * one_way_ms + server_hold_ms
++    return AnchorSample(t0w, t0m, t1w, t1m, t2w, t2m, t3w, t3m)
++
++
++class TestEstimateOffset(unittest.TestCase):
++    def test_mono_offset_exact_symmetric(self):
++        est = estimate_offset([sample(server_minus_browser_mono=5000.0,
++                                      one_way_ms=10.0)], pair="mono")
++        self.assertEqual(est.offset_ms, 5000.0)
++        self.assertEqual(est.rtt_ms, 20.0)
++        self.assertEqual(est.uncertainty_ms, 11.0)  # rtt/2 + 1ms granularity
++
++    def test_wall_offset(self):
++        est = estimate_offset([sample(browser_offset_wall=35.0)], pair="wall")
++        self.assertEqual(est.offset_ms, 35.0)
++        self.assertEqual(est.uncertainty_ms, 11.0)
++
++    def test_min_rtt_sample_wins(self):
++        noisy = sample(one_way_ms=80.0)     # rtt 160
++        clean = sample(one_way_ms=5.0)      # rtt 10
++        est = estimate_offset([noisy, clean], pair="mono")
++        self.assertEqual(est.rtt_ms, 10.0)
++        self.assertEqual(est.uncertainty_ms, 6.0)
++        self.assertEqual(est.n_samples, 2)
++
++    def test_asymmetric_delay_within_uncertainty(self):
++        s = AnchorSample(
++            t0_browser_wall=0, t0_browser_mono=1000,
++            t1_server_wall=0, t1_server_mono=1000 + 30 + 5000,
++            t2_server_wall=0, t2_server_mono=1000 + 30 + 5000 + 2,
++            t3_browser_wall=0, t3_browser_mono=1000 + 30 + 2 + 10)
++        est = estimate_offset([s], pair="mono")
++        self.assertLessEqual(abs(est.offset_ms - 5000.0), est.uncertainty_ms)
++        self.assertEqual(est.uncertainty_ms, 21.0)
++
++    def test_inconsistent_sample_rejected(self):
++        bad = AnchorSample(0, 1000, 0, 900, 0, 2000, 0, 1010)  # rtt < 0
++        self.assertIsNone(estimate_offset([bad], pair="mono"))
++        self.assertIsNone(estimate_offset([], pair="mono"))
++
++    def test_drift_reported(self):
++        early = sample(server_minus_browser_mono=5000.0, t0_mono=0.0)
++        late = sample(server_minus_browser_mono=5020.0, t0_mono=100_000.0)
++        est = estimate_offset([early, late], pair="mono")
++        self.assertAlmostEqual(est.drift_ms_per_s, 0.2, places=3)
++
++    def test_conversion_carries_uncertainty(self):
++        est = estimate_offset([sample(one_way_ms=10.0)], pair="mono")
++        converted, u = browser_mono_to_server_mono(2000.0, est)
++        self.assertEqual(converted, 7000.0)
++        self.assertEqual(u, 11.0)
++
++
++class TestClassify(unittest.TestCase):
++    def test_same_clock_negative_is_anomaly(self):
++        v = StageValue("asr", -1.0, SAME_CLOCK)
++        self.assertEqual(classify_stage(v), "anomaly-negative")
++
++    def test_same_clock_zero_and_positive_ok(self):
++        self.assertEqual(classify_stage(StageValue("asr", 0.0, SAME_CLOCK)), "ok")
++        self.assertEqual(classify_stage(StageValue("asr", 500.0, SAME_CLOCK)), "ok")
++
++    def test_cross_clock_negative_within_uncertainty(self):
++        v = StageValue("poll", -8.0, CROSS_CLOCK, uncertainty_ms=10.0)
++        self.assertEqual(classify_stage(v), "within-sync-error")
++
++    def test_cross_clock_negative_beyond_uncertainty(self):
++        v = StageValue("poll", -250.0, CROSS_CLOCK, uncertainty_ms=10.0)
++        self.assertEqual(classify_stage(v), "anomaly-negative")
++
++    def test_cross_clock_without_anchor_unquantified(self):
++        v = StageValue("poll", -8.0, CROSS_CLOCK, uncertainty_ms=None)
++        self.assertEqual(classify_stage(v), "unquantified-cross-clock")
++        v2 = StageValue("poll", 300.0, CROSS_CLOCK, uncertainty_ms=None)
++        self.assertEqual(classify_stage(v2), "unquantified-cross-clock")
++
++    def test_missing(self):
++        self.assertEqual(classify_stage(StageValue("poll", None, SAME_CLOCK)),
++                         "missing")
++
++
++class TestWallStep(unittest.TestCase):
++    def test_no_step(self):
++        self.assertIsNone(detect_wall_step(1000, 500, 3000, 2500))
++
++    def test_step_detected(self):
++        self.assertEqual(detect_wall_step(1000, 500, 8000, 2500), 5000.0)
++
++    def test_rounding_noise_ignored(self):
++        self.assertIsNone(detect_wall_step(1000, 500.4, 3001, 2500.6))
++
++
++class TestAggregate(unittest.TestCase):
++    def test_buckets_kept_separate_and_anomalies_counted(self):
++        stages = [
++            StageValue("total", 2000.0, CROSS_CLOCK, 10.0, "s:seg-1"),
++            StageValue("total", 2200.0, CROSS_CLOCK, 12.0, "s:seg-2"),
++            StageValue("total", -5.0, CROSS_CLOCK, 10.0, "s:seg-3"),
++            StageValue("total", -900.0, CROSS_CLOCK, 10.0, "s:seg-4"),
++            StageValue("asr", 500.0, SAME_CLOCK, None, "s:seg-1"),
++            StageValue("asr", -3.0, SAME_CLOCK, None, "s:seg-2"),
++            StageValue("asr", None, SAME_CLOCK, None, "s:seg-3"),
++        ]
++        out = aggregate(stages)
++        total_cross = out["total"][CROSS_CLOCK]
++        self.assertEqual(total_cross["n_ok"], 2)
++        self.assertEqual(total_cross["median_ms"], 2100.0)
++        self.assertEqual(total_cross["n_within_sync_error"], 1)
++        self.assertEqual(total_cross["n_anomaly_negative"], 1)
++        self.assertEqual(total_cross["uncertainty_ms_max"], 12.0)
++        self.assertEqual(out["total"][SAME_CLOCK]["n_ok"], 0)
++        asr_same = out["asr"][SAME_CLOCK]
++        self.assertEqual(asr_same["n_ok"], 1)
++        self.assertEqual(asr_same["n_anomaly_negative"], 1)
++        self.assertEqual(asr_same["n_missing"], 1)
++        self.assertEqual(len(out["asr"]["anomalies"]), 1)
++        self.assertEqual(out["asr"]["anomalies"][0]["event_id"], "s:seg-2")
++
++    def test_p90_nearest_rank(self):
++        stages = [StageValue("x", float(i * 100), SAME_CLOCK)
++                  for i in range(1, 11)]  # 100..1000
++        out = aggregate(stages)["x"][SAME_CLOCK]
++        self.assertEqual(out["p90_ms"], 900.0)
++        self.assertEqual(out["max_ms"], 1000.0)
++
++
++# ---------------------------------------------------------------------------
++# analyze() integration with round-trip anchors. Synthetic stamps only:
++# server mono = browser mono + 5000, wall clocks identical, anchor RTT
++# 20 ms -> uncertainty 11 ms. Not a real-device measurement.
++# ---------------------------------------------------------------------------
++def anchor_ev(t0_mono=1000.0, offset=5000.0, wall_base=5000.0):
++    """clock_anchor event as live-asr.js sends it (wall = mono + wall_base
++    on the browser; server wall equals browser wall at the same instant)."""
++    return {"type": "clock_anchor", "session_id": "s",
++            "clock_id": bench.CLOCK_BROWSER,
++            "wall_ms": t0_mono + wall_base, "mono_ms": t0_mono,
++            "t0_wall_ms": t0_mono + wall_base, "t0_mono_ms": t0_mono,
++            "t1_wall_ms": t0_mono + wall_base + 10,
++            "t1_mono_ms": t0_mono + 10 + offset,
++            "t2_wall_ms": t0_mono + wall_base + 12,
++            "t2_mono_ms": t0_mono + 12 + offset,
++            "t3_wall_ms": t0_mono + wall_base + 22,
++            "t3_mono_ms": t0_mono + 22}
++
++
++def chain(seg, seg_mono, disp_mono, disp_wall=None):
++    """segment_closed (OS) -> displayed (browser); wall = mono + 5000 on
++    the browser, wall = mono on the server, unless disp_wall overrides."""
++    return [
++        {"type": "segment_closed", "session_id": "s",
++         "event_id": f"s:seg-{seg}", "clock_id": bench.CLOCK_OS,
++         "wall_ms": seg_mono, "mono_ms": seg_mono,
++         "audio_start": 0.0, "audio_end": 2.0, "boundary": "pause"},
++        {"type": "displayed", "session_id": "s",
++         "event_id": f"s:seg-{seg}", "clock_id": bench.CLOCK_BROWSER,
++         "wall_ms": disp_mono + 5000 if disp_wall is None else disp_wall,
++         "mono_ms": disp_mono, "kind": "translation",
++         "latest_audio_end": 2.5, "video_current_time_s": 9.0},
++    ]
++
++
++class TestAnalyzeAnchors(unittest.TestCase):
++    def test_cross_clock_uses_converted_mono_with_uncertainty(self):
++        result = bench.analyze([anchor_ev()] + chain(1, 10000, 7000))
++        row = result["utterances"][0]
++        name = "segment_closed_to_displayed"
++        self.assertEqual(row["stages_ms"][name], 2000)  # 7000+5000-10000
++        self.assertEqual(row["stage_methods"][name], "mono-cross-clock:anchor")
++        self.assertEqual(row["stage_kinds"][name], CROSS_CLOCK)
++        self.assertEqual(row["stage_uncertainty_ms"][name], 11.0)
++        self.assertEqual(row["stage_verdicts"][name], "ok")
++        self.assertEqual(row["stage_wall_ms"][name], 2000)  # cross-check
++        self.assertNotIn("wall_discrepancy_suspect",
++                         row["stage_extra"].get(name, {}))
++        info = result["clock_sync"]
++        self.assertEqual(info["n_anchor_samples"], 1)
++        self.assertEqual(info["mono_session"]["offset_ms"], 5000.0)
++        self.assertEqual(len(info["bursts"]), 1)
++        cross = result["aggregate"][name][CROSS_CLOCK]
++        self.assertEqual(cross["n_ok"], 1)
++        self.assertEqual(cross["uncertainty_ms_max"], 11.0)
++        self.assertEqual(result["aggregate"][name][SAME_CLOCK]["n_ok"], 0)
++
++    def test_negative_within_sync_error_and_anomaly(self):
++        events = [anchor_ev()]
++        events += chain(1, 20000, 14995)   # converted 19995 -> -5, u=11
++        events += chain(2, 30000, 24000)   # converted 29000 -> -1000
++        result = bench.analyze(events)
++        name = "segment_closed_to_displayed"
++        verdicts = [r["stage_verdicts"][name] for r in result["utterances"]]
++        self.assertEqual(verdicts, ["within-sync-error", "anomaly-negative"])
++        cross = result["aggregate"][name][CROSS_CLOCK]
++        self.assertEqual(cross["n_ok"], 0)
++        self.assertEqual(cross["n_within_sync_error"], 1)
++        self.assertEqual(cross["n_anomaly_negative"], 1)
++        self.assertIsNone(cross["median_ms"])  # never averaged in
++        anomalies = result["aggregate"][name]["anomalies"]
++        self.assertEqual(anomalies[0]["event_id"], "s:seg-2")
++        self.assertEqual(anomalies[0]["ms"], -1000)
++
++    def test_no_anchor_and_legacy_anchor_are_unquantified(self):
++        legacy = {"type": "clock_anchor", "session_id": "s",
++                  "clock_id": bench.CLOCK_BROWSER,
++                  "wall_ms": 6000, "mono_ms": 1000,
++                  "server_stamp": {"clock_id": bench.CLOCK_OS,
++                                   "wall_ms": 6010, "mono_ms": 6010}}
++        for events, n_legacy in ((chain(1, 10000, 7000), 0),
++                                 ([legacy] + chain(1, 10000, 7000), 1)):
++            result = bench.analyze(events)
++            row = result["utterances"][0]
++            name = "segment_closed_to_displayed"
++            self.assertEqual(row["stage_methods"][name], "wall-cross-clock")
++            self.assertEqual(row["stage_verdicts"][name],
++                             "unquantified-cross-clock")
++            self.assertIsNone(row["stage_uncertainty_ms"][name])
++            self.assertEqual(
++                result["clock_sync"]["n_legacy_one_way_anchors"], n_legacy)
++            cross = result["aggregate"][name][CROSS_CLOCK]
++            self.assertEqual(cross["n_unquantified"], 1)
++            self.assertEqual(cross["n_ok"], 0)
++
++    def test_nearest_burst_absorbs_drift(self):
++        # Second burst 60 s later, offset drifted 5000 -> 5100. A stage
++        # near it must use 5100 (stage 100), not the first burst (0).
++        events = [anchor_ev(1000.0, 5000.0),
++                  anchor_ev(61000.0, 5100.0)] + chain(1, 67000, 62000)
++        result = bench.analyze(events)
++        row = result["utterances"][0]
++        name = "segment_closed_to_displayed"
++        self.assertEqual(row["stages_ms"][name], 100)
++        self.assertEqual(len(result["clock_sync"]["bursts"]), 2)
++        self.assertLess(row["stage_extra"][name]["anchor_age_ms"], 5000)
++
++    def test_wall_discrepancy_suspect_flagged(self):
++        # Browser wall 5000 ms ahead of where mono conversion puts it:
++        # wall diff 7000 vs converted 2000, far beyond uncertainties.
++        events = [anchor_ev()] + chain(1, 10000, 7000, disp_wall=17000)
++        row = bench.analyze(events)["utterances"][0]
++        name = "segment_closed_to_displayed"
++        self.assertEqual(row["stages_ms"][name], 2000)  # mono still used
++        self.assertTrue(row["stage_extra"][name]["wall_discrepancy_suspect"])
++        self.assertEqual(row["stage_extra"][name]["wall_discrepancy_ms"],
++                         -5000)
++
++    def test_validate_browser_event_keeps_anchor_stamps_drops_text(self):
++        ev_in = {**anchor_ev(), "text": "放送由来テキスト"}
++        out = bench.validate_browser_event(ev_in)
++        self.assertNotIn("text", out)
++        for k in bench.ANCHOR_FIELDS:
++            self.assertIn(k, out)
++
++
++class TestClockAnchorEndpoint(unittest.TestCase):
++    """POST /api/asr/clock-anchor on an ephemeral port (headers carry the
++    required local Origin/Host strings). Localhost synthetic check only;
++    says nothing about real-device RTT."""
++
++    def setUp(self):
++        import http.client
++        import json as _json
++        import threading
++        from http.server import ThreadingHTTPServer
++        import server as server_mod
++        self.http_client = http.client
++        self.json = _json
++
++        class Quiet(server_mod.Handler):
++            def log_message(self, *a):
++                pass
++
++        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
++        self.port = self.httpd.server_address[1]
++        self.thread = threading.Thread(target=self.httpd.serve_forever,
++                                       daemon=True)
++        self.thread.start()
++
++    def tearDown(self):
++        self.httpd.shutdown()
++        self.httpd.server_close()
++
++    def post(self, origin="http://127.0.0.1:18765"):
++        conn = self.http_client.HTTPConnection("127.0.0.1", self.port,
++                                               timeout=5)
++        conn.request("POST", "/api/asr/clock-anchor", body="{}",
++                     headers={"Content-Type": "application/json",
++                              "Origin": origin, "Host": "127.0.0.1:18765"})
++        resp = conn.getresponse()
++        body = resp.read()
++        conn.close()
++        return resp.status, self.json.loads(body)
++
++    def test_returns_t1_t2_stamps(self):
++        status, d = self.post()
++        self.assertEqual(status, 200)
++        for k in ("t1", "t2"):
++            self.assertEqual(d[k]["clock_id"], bench.CLOCK_OS)
++            self.assertIsInstance(d[k]["wall_ms"], (int, float))
++            self.assertIsInstance(d[k]["mono_ms"], (int, float))
++        self.assertGreaterEqual(d["t2"]["mono_ms"], d["t1"]["mono_ms"])
++
++    def test_foreign_origin_rejected(self):
++        status, _ = self.post(origin="http://example.invalid")
++        self.assertEqual(status, 403)
++
++
++if __name__ == "__main__":
++    unittest.main()

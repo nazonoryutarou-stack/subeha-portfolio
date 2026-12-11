@@ -1,0 +1,217 @@
+{
+  "method": "14プロジェクト（ina/honkokuv1/ishimoto/zisin/oshu/galica/karuta/dafukui/ryukyu/hirose/hyakugo/kuorcas/gakugei/epidemic）から各1件。pageCount 2-4（無ければ1-4）の候補を sha256('komonjo-sample2-20261212:'+projectId+'/'+entryId) 順で決定論的に選定し全頁取得。加えて前回sampleの5件をHTTPで各3頁まで取得し統合（前回missing2頁も取得）。",
+  "revision": "61d67b505e316230319512a9281cb2e36625a129",
+  "license": "CC BY-SA 4.0",
+  "fetch": "--http --sleep 1.5、計41リクエスト（3+29+9）。全件取り込みではない",
+  "documents": [
+    {
+      "projectId": "ina",
+      "entryId": "4E4AA16BBFFBB6CE590496935782EC03",
+      "title": "口宣案・宣旨・位記",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 41,
+      "complete": true
+    },
+    {
+      "projectId": "honkokuv1",
+      "entryId": "0f36e620a81142fb4ab12e382a15b4a6",
+      "title": "弘化丁未信濃國大地震山川崩激之圖　共二",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 3759,
+      "complete": true
+    },
+    {
+      "projectId": "ishimoto",
+      "entryId": "224F225FCDB9975CF4279E552C3D81E3",
+      "title": "磐梯山噴火略図",
+      "catalogPageCount": 2,
+      "pagesFetched": 2,
+      "ok": 2,
+      "empty": 0,
+      "chars": 999,
+      "complete": true
+    },
+    {
+      "projectId": "zisin",
+      "entryId": "220C7ECE5847CA2640616C6E70C95905",
+      "title": "書簡案",
+      "catalogPageCount": 2,
+      "pagesFetched": 2,
+      "ok": 2,
+      "empty": 0,
+      "chars": 561,
+      "complete": true
+    },
+    {
+      "projectId": "oshu",
+      "entryId": "eb363d049db9a5942e2ddf80294e7a9e",
+      "title": "（伊達家系図）",
+      "catalogPageCount": 2,
+      "pagesFetched": 2,
+      "ok": 2,
+      "empty": 0,
+      "chars": 307,
+      "complete": true
+    },
+    {
+      "projectId": "galica",
+      "entryId": "522501C31724A8B63B21465440097A6C",
+      "title": "BnF. Département des Manuscrits. Smith-Lesouëf K 43 Japonais",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 339,
+      "complete": true
+    },
+    {
+      "projectId": "karuta",
+      "entryId": "7D96F4434CB9083DEA7000A22852BC85",
+      "title": "六十番　小式部内侍",
+      "catalogPageCount": 1,
+      "pagesFetched": 1,
+      "ok": 1,
+      "empty": 0,
+      "chars": 219,
+      "complete": true
+    },
+    {
+      "projectId": "dafukui",
+      "entryId": "16DFCCCADB21F5293E57F6B862AE7D70",
+      "title": "一札之事（豆腐直段ニ付）",
+      "catalogPageCount": 2,
+      "pagesFetched": 2,
+      "ok": 2,
+      "empty": 0,
+      "chars": 164,
+      "complete": true
+    },
+    {
+      "projectId": "ryukyu",
+      "entryId": "6658ED62042CC993B4726E54395E9FF2",
+      "title": "琉球王府花押印状 中山王（尚育） 四月六日",
+      "catalogPageCount": 1,
+      "pagesFetched": 1,
+      "ok": 1,
+      "empty": 0,
+      "chars": 124,
+      "complete": true
+    },
+    {
+      "projectId": "hirose",
+      "entryId": "94251866BE82ED9F83EA94D940BD53FE",
+      "title": "はしか毒いみ心得艸",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 1976,
+      "complete": true
+    },
+    {
+      "projectId": "hyakugo",
+      "entryId": "6F3B314EC084EB74AF34E18766D1953F",
+      "title": "次郎四郎右衛門山城国上野庄田地年貢等請文",
+      "catalogPageCount": 2,
+      "pagesFetched": 2,
+      "ok": 1,
+      "empty": 1,
+      "chars": 308,
+      "complete": true
+    },
+    {
+      "projectId": "kuorcas",
+      "entryId": "0819E0E0DE89B639052778525FF42301",
+      "title": "Rex Cinema",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 4446,
+      "complete": true
+    },
+    {
+      "projectId": "gakugei",
+      "entryId": "B525AA5D817DB713EE80EF07D60FDEAA",
+      "title": "新版御府内流行名物案内雙六",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 3420,
+      "complete": true
+    },
+    {
+      "projectId": "epidemic",
+      "entryId": "EA332FDCC10677BE3E43B2C34D554B1B",
+      "title": "〔種痘功能書〕",
+      "catalogPageCount": 2,
+      "pagesFetched": 2,
+      "ok": 2,
+      "empty": 0,
+      "chars": 1550,
+      "complete": true
+    },
+    {
+      "projectId": "21dzk",
+      "entryId": "006BC09DAAB50D4C91ED5D7339C7DF2A",
+      "title": "中道事一巻",
+      "catalogPageCount": 1,
+      "pagesFetched": 1,
+      "ok": 1,
+      "empty": 0,
+      "chars": 2193,
+      "complete": true
+    },
+    {
+      "projectId": "chinjuh",
+      "entryId": "a9bad7ba2aee0881ddea5fc7e1d70f0a",
+      "title": "諸職吾沢銭",
+      "catalogPageCount": 1,
+      "pagesFetched": 1,
+      "ok": 1,
+      "empty": 0,
+      "chars": 1696,
+      "complete": true
+    },
+    {
+      "projectId": "code4libjp",
+      "entryId": "3C1CCE60D696D93E3AC748AD95A1E045",
+      "title": "書画五拾三駅　三河豊橋往昔戦争",
+      "catalogPageCount": 1,
+      "pagesFetched": 1,
+      "ok": 1,
+      "empty": 0,
+      "chars": 283,
+      "complete": true
+    },
+    {
+      "projectId": "21dzk",
+      "entryId": "1371FE0BD6E55E0EBCC13ABB600D2D77",
+      "title": "一　南都叡山戒壇勝劣事一巻",
+      "catalogPageCount": 3,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 6608,
+      "complete": true
+    },
+    {
+      "projectId": "21dzk",
+      "entryId": "9B85F7CE766218FB577C43AB80F25627",
+      "title": "一　唯識章私記十二巻",
+      "catalogPageCount": 125,
+      "pagesFetched": 3,
+      "ok": 3,
+      "empty": 0,
+      "chars": 6723,
+      "complete": false
+    }
+  ]
+}

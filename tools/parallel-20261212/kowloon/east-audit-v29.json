@@ -1,0 +1,1404 @@
+{
+ "version": "v29 east transcription consistency audit (data only; model unchanged, no warp)",
+ "source": "registration-east-v28.json (31 components)",
+ "evidence": "転写座標[推定]の内部整合のみ。棟=区画同一性[不明]は不変。原図は不使用・不掲載",
+ "parcels": {
+  "A2": {
+   "address": "2",
+   "confidence": "高",
+   "n_vertices": 6,
+   "area_recomputed_m2": 25.64,
+   "area_recorded_m2": 24.4,
+   "area_diff_m2": 1.24,
+   "centroid_recomputed": [
+    837764.24,
+    821453.57
+   ],
+   "centroid_recorded": [
+    837763.8,
+    821453.1
+   ],
+   "centroid_diff_m": 0.644,
+   "bbox_recomputed": [
+    837760.6,
+    837766.2,
+    821450.0,
+    821455.8
+   ],
+   "bbox_recorded": [
+    837760.5,
+    837766.2,
+    821450.0,
+    821455.8
+   ],
+   "bbox_max_diff_m": 0.1,
+   "hull_area_m2": 26.46,
+   "outline_over_hull": 0.969,
+   "min_edge_m": 1.0,
+   "max_edge_m": 5.8,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A4A": {
+   "address": "4A",
+   "confidence": "高",
+   "n_vertices": 11,
+   "area_recomputed_m2": 8.03,
+   "area_recorded_m2": 8.4,
+   "area_diff_m2": -0.37,
+   "centroid_recomputed": [
+    837761.6,
+    821456.23
+   ],
+   "centroid_recorded": [
+    837762.5,
+    821457.0
+   ],
+   "centroid_diff_m": 1.188,
+   "bbox_recomputed": [
+    837759.9,
+    837765.9,
+    821455.7,
+    821458.7
+   ],
+   "bbox_recorded": [
+    837759.9,
+    837765.9,
+    821455.7,
+    821458.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 13.71,
+   "outline_over_hull": 0.585,
+   "min_edge_m": 0.51,
+   "max_edge_m": 5.54,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A4": {
+   "address": "4",
+   "confidence": "高",
+   "n_vertices": 4,
+   "area_recomputed_m2": 11.51,
+   "area_recorded_m2": 10.8,
+   "area_diff_m2": 0.71,
+   "centroid_recomputed": [
+    837758.91,
+    821456.76
+   ],
+   "centroid_recorded": [
+    837761.9,
+    821459.9
+   ],
+   "centroid_diff_m": 4.335,
+   "bbox_recomputed": [
+    837759.2,
+    837765.1,
+    821458.4,
+    821461.5
+   ],
+   "bbox_recorded": [
+    837759.2,
+    837765.1,
+    821458.4,
+    821461.5
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 12.84,
+   "outline_over_hull": 0.897,
+   "min_edge_m": 2.088,
+   "max_edge_m": 5.38,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A6A-6": {
+   "address": "6A-6",
+   "confidence": "中",
+   "n_vertices": 5,
+   "area_recomputed_m2": 30.93,
+   "area_recorded_m2": 25.5,
+   "area_diff_m2": 5.43,
+   "centroid_recomputed": [
+    837759.3,
+    821464.31
+   ],
+   "centroid_recorded": [
+    837759.8,
+    821464.6
+   ],
+   "centroid_diff_m": 0.58,
+   "bbox_recomputed": [
+    837756.3,
+    837763.9,
+    821461.2,
+    821468.8
+   ],
+   "bbox_recorded": [
+    837756.3,
+    837764.0,
+    821461.0,
+    821468.8
+   ],
+   "bbox_max_diff_m": 0.2,
+   "hull_area_m2": 32.99,
+   "outline_over_hull": 0.938,
+   "min_edge_m": 0.51,
+   "max_edge_m": 7.96,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A_unlabelled_413": {
+   "address": "不明",
+   "confidence": "不明",
+   "n_vertices": 4,
+   "area_recomputed_m2": 23.52,
+   "area_recorded_m2": 22.4,
+   "area_diff_m2": 1.12,
+   "centroid_recomputed": [
+    837752.23,
+    821470.19
+   ],
+   "centroid_recorded": [
+    837751.5,
+    821469.6
+   ],
+   "centroid_diff_m": 0.936,
+   "bbox_recomputed": [
+    837747.7,
+    837755.9,
+    821466.7,
+    821472.7
+   ],
+   "bbox_recorded": [
+    837747.7,
+    837755.9,
+    821466.7,
+    821472.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 24.98,
+   "outline_over_hull": 0.942,
+   "min_edge_m": 3.046,
+   "max_edge_m": 7.7,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A8": {
+   "address": "8",
+   "confidence": "高",
+   "n_vertices": 9,
+   "area_recomputed_m2": 17.98,
+   "area_recorded_m2": 18.6,
+   "area_diff_m2": -0.62,
+   "centroid_recomputed": [
+    837749.17,
+    821472.99
+   ],
+   "centroid_recorded": [
+    837748.9,
+    821472.7
+   ],
+   "centroid_diff_m": 0.396,
+   "bbox_recomputed": [
+    837745.8,
+    837752.7,
+    821470.1,
+    821475.2
+   ],
+   "bbox_recorded": [
+    837745.8,
+    837752.7,
+    821470.1,
+    821475.2
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 21.03,
+   "outline_over_hull": 0.855,
+   "min_edge_m": 0.539,
+   "max_edge_m": 5.86,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A10": {
+   "address": "10",
+   "confidence": "高",
+   "n_vertices": 9,
+   "area_recomputed_m2": 20.1,
+   "area_recorded_m2": 18.3,
+   "area_diff_m2": 1.8,
+   "centroid_recomputed": [
+    837749.05,
+    821476.44
+   ],
+   "centroid_recorded": [
+    837749.2,
+    821476.8
+   ],
+   "centroid_diff_m": 0.391,
+   "bbox_recomputed": [
+    837744.6,
+    837753.7,
+    821474.6,
+    821479.8
+   ],
+   "bbox_recorded": [
+    837744.6,
+    837753.7,
+    821474.5,
+    821479.8
+   ],
+   "bbox_max_diff_m": 0.1,
+   "hull_area_m2": 28.88,
+   "outline_over_hull": 0.696,
+   "min_edge_m": 0.721,
+   "max_edge_m": 6.41,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A12": {
+   "address": "12",
+   "confidence": "高",
+   "n_vertices": 4,
+   "area_recomputed_m2": 18.36,
+   "area_recorded_m2": 16.5,
+   "area_diff_m2": 1.86,
+   "centroid_recomputed": [
+    837749.44,
+    821481.01
+   ],
+   "centroid_recorded": [
+    837748.0,
+    821479.8
+   ],
+   "centroid_diff_m": 1.88,
+   "bbox_recomputed": [
+    837744.9,
+    837751.7,
+    821476.9,
+    821482.9
+   ],
+   "bbox_recorded": [
+    837744.9,
+    837751.7,
+    821476.9,
+    821482.9
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 19.77,
+   "outline_over_hull": 0.929,
+   "min_edge_m": 2.802,
+   "max_edge_m": 6.27,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A14_B3A_B3B_merged": {
+   "address": "14 / 3A / 3B",
+   "confidence": "低",
+   "n_vertices": 9,
+   "area_recomputed_m2": 44.81,
+   "area_recorded_m2": 38.0,
+   "area_diff_m2": 6.81,
+   "centroid_recomputed": [
+    837743.04,
+    821481.84
+   ],
+   "centroid_recorded": [
+    837742.9,
+    821481.8
+   ],
+   "centroid_diff_m": 0.147,
+   "bbox_recomputed": [
+    837736.1,
+    837749.6,
+    821477.0,
+    821486.4
+   ],
+   "bbox_recorded": [
+    837736.0,
+    837749.6,
+    821477.0,
+    821486.4
+   ],
+   "bbox_max_diff_m": 0.1,
+   "hull_area_m2": 55.35,
+   "outline_over_hull": 0.81,
+   "min_edge_m": 0.566,
+   "max_edge_m": 7.18,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A16": {
+   "address": "16",
+   "confidence": "高",
+   "n_vertices": 5,
+   "area_recomputed_m2": 18.63,
+   "area_recorded_m2": 16.4,
+   "area_diff_m2": 2.23,
+   "centroid_recomputed": [
+    837744.48,
+    821487.17
+   ],
+   "centroid_recorded": [
+    837743.2,
+    821486.1
+   ],
+   "centroid_diff_m": 1.668,
+   "bbox_recomputed": [
+    837739.9,
+    837747.2,
+    821483.3,
+    821489.4
+   ],
+   "bbox_recorded": [
+    837739.9,
+    837747.2,
+    821483.3,
+    821489.4
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 20.33,
+   "outline_over_hull": 0.917,
+   "min_edge_m": 0.632,
+   "max_edge_m": 7.1,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A18_22-20_merged": {
+   "address": "18 / 22-20",
+   "confidence": "低",
+   "n_vertices": 20,
+   "area_recomputed_m2": 51.79,
+   "area_recorded_m2": 54.2,
+   "area_diff_m2": -2.41,
+   "centroid_recomputed": [
+    837737.41,
+    821488.15
+   ],
+   "centroid_recorded": [
+    837738.3,
+    821489.0
+   ],
+   "centroid_diff_m": 1.235,
+   "bbox_recomputed": [
+    837731.2,
+    837745.4,
+    821484.3,
+    821494.7
+   ],
+   "bbox_recorded": [
+    837731.2,
+    837745.4,
+    821484.3,
+    821494.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 70.38,
+   "outline_over_hull": 0.736,
+   "min_edge_m": 0.447,
+   "max_edge_m": 12.26,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "A24": {
+   "address": "24",
+   "confidence": "中",
+   "n_vertices": 5,
+   "area_recomputed_m2": 42.37,
+   "area_recorded_m2": 41.4,
+   "area_diff_m2": 0.97,
+   "centroid_recomputed": [
+    837735.76,
+    821496.28
+   ],
+   "centroid_recorded": [
+    837735.1,
+    821495.8
+   ],
+   "centroid_diff_m": 0.813,
+   "bbox_recomputed": [
+    837730.4,
+    837740.4,
+    821491.3,
+    821500.0
+   ],
+   "bbox_recorded": [
+    837730.4,
+    837740.4,
+    821491.3,
+    821500.0
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 45.38,
+   "outline_over_hull": 0.934,
+   "min_edge_m": 0.922,
+   "max_edge_m": 8.92,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "B2C": {
+   "address": "2C",
+   "confidence": "高",
+   "n_vertices": 7,
+   "area_recomputed_m2": 52.54,
+   "area_recorded_m2": 48.7,
+   "area_diff_m2": 3.84,
+   "centroid_recomputed": [
+    837754.97,
+    821458.07
+   ],
+   "centroid_recorded": [
+    837755.1,
+    821458.4
+   ],
+   "centroid_diff_m": 0.353,
+   "bbox_recomputed": [
+    837750.6,
+    837758.7,
+    821454.1,
+    821462.9
+   ],
+   "bbox_recorded": [
+    837750.6,
+    837758.7,
+    821454.1,
+    821462.9
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 54.73,
+   "outline_over_hull": 0.96,
+   "min_edge_m": 0.5,
+   "max_edge_m": 7.06,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "B2D": {
+   "address": "2D",
+   "confidence": "高",
+   "n_vertices": 4,
+   "area_recomputed_m2": 31.37,
+   "area_recorded_m2": 27.1,
+   "area_diff_m2": 4.27,
+   "centroid_recomputed": [
+    837753.86,
+    821464.84
+   ],
+   "centroid_recorded": [
+    837753.7,
+    821464.4
+   ],
+   "centroid_diff_m": 0.467,
+   "bbox_recomputed": [
+    837749.2,
+    837757.4,
+    821461.0,
+    821467.7
+   ],
+   "bbox_recorded": [
+    837749.2,
+    837757.4,
+    821461.0,
+    821467.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 32.58,
+   "outline_over_hull": 0.963,
+   "min_edge_m": 4.111,
+   "max_edge_m": 7.31,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "B_unlabelled_358": {
+   "address": "不明",
+   "confidence": "不明",
+   "n_vertices": 5,
+   "area_recomputed_m2": 20.47,
+   "area_recorded_m2": 16.2,
+   "area_diff_m2": 4.27,
+   "centroid_recomputed": [
+    837741.29,
+    821477.52
+   ],
+   "centroid_recorded": [
+    837741.0,
+    821477.2
+   ],
+   "centroid_diff_m": 0.432,
+   "bbox_recomputed": [
+    837737.4,
+    837744.9,
+    821473.9,
+    821480.4
+   ],
+   "bbox_recorded": [
+    837737.4,
+    837744.9,
+    821473.9,
+    821480.4
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 21.64,
+   "outline_over_hull": 0.946,
+   "min_edge_m": 1.02,
+   "max_edge_m": 7.79,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "B_large_8-6_12_12A": {
+   "address": "8-6 / 12 / 12A",
+   "confidence": "低",
+   "n_vertices": 8,
+   "area_recomputed_m2": 120.05,
+   "area_recorded_m2": 115.7,
+   "area_diff_m2": 4.35,
+   "centroid_recomputed": [
+    837739.23,
+    821469.97
+   ],
+   "centroid_recorded": [
+    837739.4,
+    821470.0
+   ],
+   "centroid_diff_m": 0.169,
+   "bbox_recomputed": [
+    837731.2,
+    837746.1,
+    821463.1,
+    821476.9
+   ],
+   "bbox_recorded": [
+    837731.2,
+    837746.1,
+    821463.1,
+    821476.9
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 139.64,
+   "outline_over_hull": 0.86,
+   "min_edge_m": 2.617,
+   "max_edge_m": 10.91,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "B_large_north_296": {
+   "address": "不明(12A北/18-16南の白地)",
+   "confidence": "不明",
+   "n_vertices": 22,
+   "area_recomputed_m2": 73.05,
+   "area_recorded_m2": 74.0,
+   "area_diff_m2": -0.95,
+   "centroid_recomputed": [
+    837733.12,
+    821482.48
+   ],
+   "centroid_recorded": [
+    837732.9,
+    821482.2
+   ],
+   "centroid_diff_m": 0.36,
+   "bbox_recomputed": [
+    837725.5,
+    837740.6,
+    821476.3,
+    821487.0
+   ],
+   "bbox_recorded": [
+    837725.5,
+    837740.6,
+    821476.3,
+    821487.0
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 91.89,
+   "outline_over_hull": 0.795,
+   "min_edge_m": 0.51,
+   "max_edge_m": 7.74,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "C_narrow_4": {
+   "address": "4?",
+   "confidence": "中",
+   "n_vertices": 4,
+   "area_recomputed_m2": 26.78,
+   "area_recorded_m2": 27.0,
+   "area_diff_m2": -0.22,
+   "centroid_recomputed": [
+    837746.37,
+    821460.41
+   ],
+   "centroid_recorded": [
+    837746.6,
+    821460.9
+   ],
+   "centroid_diff_m": 0.542,
+   "bbox_recomputed": [
+    837743.7,
+    837749.6,
+    821455.3,
+    821466.0
+   ],
+   "bbox_recorded": [
+    837743.7,
+    837749.6,
+    821455.3,
+    821466.0
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 29.26,
+   "outline_over_hull": 0.915,
+   "min_edge_m": 2.508,
+   "max_edge_m": 10.35,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "C_2_2B_merged": {
+   "address": "2 / 2B",
+   "confidence": "低",
+   "n_vertices": 13,
+   "area_recomputed_m2": 24.09,
+   "area_recorded_m2": 22.7,
+   "area_diff_m2": 1.39,
+   "centroid_recomputed": [
+    837740.73,
+    821455.63
+   ],
+   "centroid_recorded": [
+    837741.8,
+    821456.7
+   ],
+   "centroid_diff_m": 1.512,
+   "bbox_recomputed": [
+    837738.8,
+    837745.4,
+    821452.8,
+    821460.1
+   ],
+   "bbox_recorded": [
+    837738.8,
+    837745.4,
+    821452.8,
+    821460.1
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 30.4,
+   "outline_over_hull": 0.792,
+   "min_edge_m": 0.447,
+   "max_edge_m": 5.72,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "C4_north": {
+   "address": "4",
+   "confidence": "中",
+   "n_vertices": 4,
+   "area_recomputed_m2": 18.9,
+   "area_recorded_m2": 18.4,
+   "area_diff_m2": 0.5,
+   "centroid_recomputed": [
+    837740.79,
+    821462.13
+   ],
+   "centroid_recorded": [
+    837740.4,
+    821461.6
+   ],
+   "centroid_diff_m": 0.659,
+   "bbox_recomputed": [
+    837737.3,
+    837743.2,
+    821458.9,
+    821464.3
+   ],
+   "bbox_recorded": [
+    837737.3,
+    837743.2,
+    821458.9,
+    821464.3
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 20.46,
+   "outline_over_hull": 0.924,
+   "min_edge_m": 3.828,
+   "max_edge_m": 4.94,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "C3A": {
+   "address": "3A",
+   "confidence": "中",
+   "n_vertices": 5,
+   "area_recomputed_m2": 19.95,
+   "area_recorded_m2": 17.1,
+   "area_diff_m2": 2.85,
+   "centroid_recomputed": [
+    837733.31,
+    821457.38
+   ],
+   "centroid_recorded": [
+    837733.2,
+    821457.9
+   ],
+   "centroid_diff_m": 0.533,
+   "bbox_recomputed": [
+    837730.7,
+    837736.1,
+    821453.9,
+    821461.3
+   ],
+   "bbox_recorded": [
+    837730.7,
+    837736.1,
+    821453.9,
+    821461.3
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 21.83,
+   "outline_over_hull": 0.913,
+   "min_edge_m": 0.608,
+   "max_edge_m": 6.76,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "C4A": {
+   "address": "4A",
+   "confidence": "中",
+   "n_vertices": 4,
+   "area_recomputed_m2": 10.3,
+   "area_recorded_m2": 9.0,
+   "area_diff_m2": 1.3,
+   "centroid_recomputed": [
+    837724.69,
+    821452.48
+   ],
+   "centroid_recorded": [
+    837725.9,
+    821454.1
+   ],
+   "centroid_diff_m": 2.025,
+   "bbox_recomputed": [
+    837724.1,
+    837728.0,
+    821451.2,
+    821456.4
+   ],
+   "bbox_recorded": [
+    837724.1,
+    837728.0,
+    821451.2,
+    821456.4
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 11.39,
+   "outline_over_hull": 0.904,
+   "min_edge_m": 2.147,
+   "max_edge_m": 4.65,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "C3-7_large": {
+   "address": "3-7",
+   "confidence": "中",
+   "n_vertices": 4,
+   "area_recomputed_m2": 85.68,
+   "area_recorded_m2": 84.1,
+   "area_diff_m2": 1.58,
+   "centroid_recomputed": [
+    837726.76,
+    821466.76
+   ],
+   "centroid_recorded": [
+    837726.6,
+    821466.7
+   ],
+   "centroid_diff_m": 0.171,
+   "bbox_recomputed": [
+    837720.7,
+    837732.8,
+    821459.9,
+    821473.7
+   ],
+   "bbox_recorded": [
+    837720.7,
+    837732.8,
+    821459.9,
+    821473.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 89.09,
+   "outline_over_hull": 0.962,
+   "min_edge_m": 7.111,
+   "max_edge_m": 12.17,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E13": {
+   "address": "13",
+   "confidence": "高",
+   "n_vertices": 12,
+   "area_recomputed_m2": 7.97,
+   "area_recorded_m2": 9.0,
+   "area_diff_m2": -1.03,
+   "centroid_recomputed": [
+    837757.15,
+    821474.94
+   ],
+   "centroid_recorded": [
+    837758.1,
+    821475.8
+   ],
+   "centroid_diff_m": 1.28,
+   "bbox_recomputed": [
+    837755.7,
+    837760.7,
+    821473.0,
+    821478.6
+   ],
+   "bbox_recorded": [
+    837755.7,
+    837760.7,
+    821473.0,
+    821478.6
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 12.38,
+   "outline_over_hull": 0.644,
+   "min_edge_m": 0.583,
+   "max_edge_m": 5.58,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E13A": {
+   "address": "13A",
+   "confidence": "高",
+   "n_vertices": 17,
+   "area_recomputed_m2": 11.03,
+   "area_recorded_m2": 12.1,
+   "area_diff_m2": -1.07,
+   "centroid_recomputed": [
+    837764.09,
+    821485.53
+   ],
+   "centroid_recorded": [
+    837761.7,
+    821483.0
+   ],
+   "centroid_diff_m": 3.48,
+   "bbox_recomputed": [
+    837757.3,
+    837764.7,
+    821479.7,
+    821485.7
+   ],
+   "bbox_recorded": [
+    837757.3,
+    837764.7,
+    821479.7,
+    821485.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 19.19,
+   "outline_over_hull": 0.575,
+   "min_edge_m": 0.5,
+   "max_edge_m": 7.58,
+   "duplicate_vertices": 0,
+   "self_intersections": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   "winding": "CW"
+  },
+  "E15": {
+   "address": "15",
+   "confidence": "高",
+   "n_vertices": 6,
+   "area_recomputed_m2": 13.02,
+   "area_recorded_m2": 11.0,
+   "area_diff_m2": 2.02,
+   "centroid_recomputed": [
+    837757.64,
+    821484.02
+   ],
+   "centroid_recorded": [
+    837757.0,
+    821483.2
+   ],
+   "centroid_diff_m": 1.043,
+   "bbox_recomputed": [
+    837754.0,
+    837760.4,
+    821480.9,
+    821485.4
+   ],
+   "bbox_recorded": [
+    837754.0,
+    837760.4,
+    821480.9,
+    821485.4
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 16.46,
+   "outline_over_hull": 0.791,
+   "min_edge_m": 0.781,
+   "max_edge_m": 5.37,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E17_10east_merged": {
+   "address": "17 / 10(東小)",
+   "confidence": "低",
+   "n_vertices": 4,
+   "area_recomputed_m2": 17.67,
+   "area_recorded_m2": 15.3,
+   "area_diff_m2": 2.37,
+   "centroid_recomputed": [
+    837755.24,
+    821487.06
+   ],
+   "centroid_recorded": [
+    837755.2,
+    821486.9
+   ],
+   "centroid_diff_m": 0.17,
+   "bbox_recomputed": [
+    837751.9,
+    837758.1,
+    821484.0,
+    821489.7
+   ],
+   "bbox_recorded": [
+    837751.9,
+    837758.1,
+    821484.0,
+    821489.7
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 18.63,
+   "outline_over_hull": 0.948,
+   "min_edge_m": 3.191,
+   "max_edge_m": 5.25,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E19_12east_merged": {
+   "address": "19 / 12(東小)",
+   "confidence": "低",
+   "n_vertices": 4,
+   "area_recomputed_m2": 9.89,
+   "area_recorded_m2": 6.6,
+   "area_diff_m2": 3.29,
+   "centroid_recomputed": [
+    837749.21,
+    821488.6
+   ],
+   "centroid_recorded": [
+    837751.5,
+    821490.8
+   ],
+   "centroid_diff_m": 3.17,
+   "bbox_recomputed": [
+    837749.1,
+    837753.6,
+    821488.6,
+    821492.8
+   ],
+   "bbox_recorded": [
+    837749.1,
+    837753.6,
+    821488.6,
+    821492.8
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 10.41,
+   "outline_over_hull": 0.95,
+   "min_edge_m": 3.023,
+   "max_edge_m": 3.28,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E21": {
+   "address": "21",
+   "confidence": "中",
+   "n_vertices": 4,
+   "area_recomputed_m2": 12.43,
+   "area_recorded_m2": 10.0,
+   "area_diff_m2": 2.43,
+   "centroid_recomputed": [
+    837747.9,
+    821493.87
+   ],
+   "centroid_recorded": [
+    837749.2,
+    821495.1
+   ],
+   "centroid_diff_m": 1.784,
+   "bbox_recomputed": [
+    837746.5,
+    837751.6,
+    821492.5,
+    821497.4
+   ],
+   "bbox_recorded": [
+    837746.5,
+    837751.6,
+    821492.5,
+    821497.4
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 13.42,
+   "outline_over_hull": 0.926,
+   "min_edge_m": 2.941,
+   "max_edge_m": 4.22,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E23": {
+   "address": "23",
+   "confidence": "中",
+   "n_vertices": 5,
+   "area_recomputed_m2": 13.0,
+   "area_recorded_m2": 9.7,
+   "area_diff_m2": 3.3,
+   "centroid_recomputed": [
+    837746.66,
+    821497.93
+   ],
+   "centroid_recorded": [
+    837746.8,
+    821498.1
+   ],
+   "centroid_diff_m": 0.222,
+   "bbox_recomputed": [
+    837744.1,
+    837749.2,
+    821495.4,
+    821500.0
+   ],
+   "bbox_recorded": [
+    837744.1,
+    837749.2,
+    821495.4,
+    821500.0
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 13.76,
+   "outline_over_hull": 0.945,
+   "min_edge_m": 1.1,
+   "max_edge_m": 3.84,
+   "duplicate_vertices": 0,
+   "self_intersections": [],
+   "winding": "CW"
+  },
+  "E25": {
+   "address": "25",
+   "confidence": "中",
+   "n_vertices": 14,
+   "area_recomputed_m2": 5.68,
+   "area_recorded_m2": 6.4,
+   "area_diff_m2": -0.72,
+   "centroid_recomputed": [
+    837750.78,
+    821507.84
+   ],
+   "centroid_recorded": [
+    837744.7,
+    821501.8
+   ],
+   "centroid_diff_m": 8.574,
+   "bbox_recomputed": [
+    837742.1,
+    837746.7,
+    821500.3,
+    821503.6
+   ],
+   "bbox_recorded": [
+    837742.1,
+    837746.7,
+    821500.3,
+    821503.6
+   ],
+   "bbox_max_diff_m": 0.0,
+   "hull_area_m2": 9.52,
+   "outline_over_hull": 0.597,
+   "min_edge_m": 0.608,
+   "max_edge_m": 3.2,
+   "duplicate_vertices": 0,
+   "self_intersections": [
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "winding": "CW"
+  }
+ },
+ "flags": [
+  "A2: area diff 1.24 m2",
+  "A2: centroid diff 0.644 m",
+  "A4A: centroid diff 1.188 m",
+  "A4: area diff 0.71 m2",
+  "A4: centroid diff 4.335 m",
+  "A6A-6: area diff 5.43 m2",
+  "A6A-6: centroid diff 0.58 m",
+  "A6A-6: bbox diff 0.2 m",
+  "A_unlabelled_413: area diff 1.12 m2",
+  "A_unlabelled_413: centroid diff 0.936 m",
+  "A8: area diff -0.62 m2",
+  "A8: centroid diff 0.396 m",
+  "A10: area diff 1.8 m2",
+  "A10: centroid diff 0.391 m",
+  "A12: area diff 1.86 m2",
+  "A12: centroid diff 1.88 m",
+  "A14_B3A_B3B_merged: area diff 6.81 m2",
+  "A16: area diff 2.23 m2",
+  "A16: centroid diff 1.668 m",
+  "A18_22-20_merged: area diff -2.41 m2",
+  "A18_22-20_merged: centroid diff 1.235 m",
+  "A24: area diff 0.97 m2",
+  "A24: centroid diff 0.813 m",
+  "B2C: area diff 3.84 m2",
+  "B2C: centroid diff 0.353 m",
+  "B2D: area diff 4.27 m2",
+  "B2D: centroid diff 0.467 m",
+  "B_unlabelled_358: area diff 4.27 m2",
+  "B_unlabelled_358: centroid diff 0.432 m",
+  "B_large_8-6_12_12A: area diff 4.35 m2",
+  "B_large_north_296: area diff -0.95 m2",
+  "B_large_north_296: centroid diff 0.36 m",
+  "C_narrow_4: centroid diff 0.542 m",
+  "C_2_2B_merged: area diff 1.39 m2",
+  "C_2_2B_merged: centroid diff 1.512 m",
+  "C4_north: centroid diff 0.659 m",
+  "C3A: area diff 2.85 m2",
+  "C3A: centroid diff 0.533 m",
+  "C4A: area diff 1.3 m2",
+  "C4A: centroid diff 2.025 m",
+  "C3-7_large: area diff 1.58 m2",
+  "E13: area diff -1.03 m2",
+  "E13: centroid diff 1.28 m",
+  "E13A: area diff -1.07 m2",
+  "E13A: centroid diff 3.48 m",
+  "E13A: self-intersections [[1, 4], [1, 5], [1, 7], [1, 8]]",
+  "E15: area diff 2.02 m2",
+  "E15: centroid diff 1.043 m",
+  "E17_10east_merged: area diff 2.37 m2",
+  "E19_12east_merged: area diff 3.29 m2",
+  "E19_12east_merged: centroid diff 3.17 m",
+  "E21: area diff 2.43 m2",
+  "E21: centroid diff 1.784 m",
+  "E23: area diff 3.3 m2",
+  "E25: area diff -0.72 m2",
+  "E25: centroid diff 8.574 m",
+  "E25: self-intersections [[7, 10], [8, 10]]"
+ ],
+ "pairwise_overlaps": [],
+ "candidate_arithmetic": {
+  "M0_G3_baseline": {
+   "train_rmse_recomputed": null,
+   "train_rmse_recorded": null,
+   "holdout_rmse_recomputed": 14.948,
+   "holdout_rmse_recorded": 14.95,
+   "max_residual_arithmetic_err_m": 0.007,
+   "verdict_recorded": "不成立（基準未達）・未検証"
+  },
+  "M1_middle_rigid": {
+   "train_rmse_recomputed": 6.062,
+   "train_rmse_recorded": 6.06,
+   "holdout_rmse_recomputed": 14.636,
+   "holdout_rmse_recorded": 5.19,
+   "max_residual_arithmetic_err_m": 0.008,
+   "verdict_recorded": "不成立（基準未達）・未検証"
+  },
+  "M2_middle_plus_east_rigid": {
+   "train_rmse_recomputed": 4.149,
+   "train_rmse_recorded": 4.15,
+   "holdout_rmse_recomputed": 11.477,
+   "holdout_rmse_recorded": 11.47,
+   "max_residual_arithmetic_err_m": 0.005,
+   "verdict_recorded": "不成立（基準未達）・未検証"
+  },
+  "M3_middle_translation": {
+   "train_rmse_recomputed": 6.07,
+   "train_rmse_recorded": 6.07,
+   "holdout_rmse_recomputed": 14.654,
+   "holdout_rmse_recorded": 5.34,
+   "max_residual_arithmetic_err_m": 0.007,
+   "verdict_recorded": "不成立（基準未達）・未検証"
+  }
+ },
+ "correspondence_arithmetic": {
+  "P166_S": {
+   "dx_dy_recomputed": [
+    -11.2,
+    -7.7
+   ],
+   "dx_dy_recorded": [
+    -11.15,
+    -7.73
+   ],
+   "residual_recomputed": 13.59,
+   "residual_recorded": 13.57,
+   "status": "対応[推定:弱]"
+  },
+  "P166_NE": {
+   "dx_dy_recomputed": [
+    -16.4,
+    1.1
+   ],
+   "dx_dy_recorded": [
+    -16.44,
+    1.1
+   ],
+   "residual_recomputed": 16.44,
+   "residual_recorded": 16.47,
+   "status": "対応[推定:弱]（北端か東端か曖昧）"
+  },
+  "P151_E": {
+   "dx_dy_recomputed": [
+    -6.4,
+    -9.0
+   ],
+   "dx_dy_recorded": [
+    -6.42,
+    -8.98
+   ],
+   "residual_recomputed": 11.04,
+   "residual_recorded": 11.04,
+   "status": "対応[推定:弱]（系列順の仮説）"
+  },
+  "P129_E": {
+   "dx_dy_recomputed": [
+    -7.9,
+    -9.3
+   ],
+   "dx_dy_recorded": [
+    -7.86,
+    -9.26
+   ],
+   "residual_recomputed": 12.2,
+   "residual_recorded": 12.15,
+   "status": "対応[推定:弱]（合体成分の端）"
+  },
+  "P164_E": {
+   "dx_dy_recomputed": [
+    -15.1,
+    1.1
+   ],
+   "dx_dy_recorded": [
+    -15.07,
+    1.07
+   ],
+   "residual_recomputed": 15.14,
+   "residual_recorded": 15.11,
+   "status": "対応[推定]（v27）"
+  },
+  "P123_NE": {
+   "dx_dy_recomputed": [
+    -18.8,
+    5.8
+   ],
+   "dx_dy_recorded": [
+    -18.8,
+    5.83
+   ],
+   "residual_recomputed": 19.67,
+   "residual_recorded": 19.69,
+   "status": "対応[推定:弱]（v27）"
+  }
+ },
+ "summary": {
+  "n_parcels": 31,
+  "area_diff_max_m2": 6.81,
+  "centroid_diff_max_m": 8.574,
+  "bbox_diff_max_m": 0.2,
+  "self_intersecting": [
+   "E13A",
+   "E25"
+  ],
+  "duplicate_vertex_parcels": [],
+  "winding_counts": {
+   "CW": 31,
+   "CCW": 0
+  },
+  "overlap_pairs": 0,
+  "overlap_total_m2": 0,
+  "most_concave": [
+   [
+    0.575,
+    "E13A"
+   ],
+   [
+    0.585,
+    "A4A"
+   ],
+   [
+    0.597,
+    "E25"
+   ],
+   [
+    0.644,
+    "E13"
+   ],
+   [
+    0.696,
+    "A10"
+   ]
+  ]
+ },
+ "interpretation": {
+  "area_centroid_diff": "outline_gridはeast_v28.py simplify(eps=0.35m)後の簡略輪郭、area_m2/centroid_gridはラスタ成分値。差は転写誤りではなく簡略化誤差[確定:コード確認]。最大面積差6.81m2(A14合体,記録38.0の18%)、重心差最大8.57m(E25,自己交差が主因)。群診断はラスタ値を用いるため影響なし。coverageラスタは簡略輪郭使用のため同程度の誤差を含む[推定]",
+  "self_intersection": "E13A・E25の簡略輪郭は自己交差し単純多角形でない[確定:計算]。原図なしに真輪郭は復元できないため修正せず、下流利用禁止として隔離記録。hull_gridは代替に使えるが面積を過大評価する[推定]",
+  "overlap": "31成分の簡略輪郭同士の重なりは0.05mラスタで0件[確定:計算]。タイリング整合は保たれている",
+  "candidate_holdout": "記録holdout_rmseは群内留保点のみ(M1:5.19,M3:5.34)。固定東列点含む全留保点ではM1:14.64,M3:14.65m。算術誤差ではなく集計範囲の明示不足として記録。結論(全候補不成立)は不変",
+  "correspondence": "対応点残差の再計算は記録と0.05m以内で一致[確定:計算]"
+ },
+ "invalid_outlines_downstream_use": [
+  "E13A",
+  "E25"
+ ]
+}

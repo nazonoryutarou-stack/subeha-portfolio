@@ -1,0 +1,80 @@
+{
+  "note": "件数と頁IDのみ。本文抜粋は含めない（CC BY-SA表記は本人判断待ち）",
+  "corpus": {
+    "documents": 19,
+    "pages": 41,
+    "chars": 35716
+  },
+  "queries": [
+    {
+      "query": "地震",
+      "hits": 5,
+      "ms": 1.77,
+      "pages": [
+        "chinjuh/a9bad7ba2aee0881ddea5fc7e1d70f0a#1",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#1",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#2",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#3",
+        "zisin/220C7ECE5847CA2640616C6E70C95905#1"
+      ]
+    },
+    {
+      "query": "年貢",
+      "hits": 2,
+      "ms": 0.82,
+      "pages": [
+        "hyakugo/6F3B314EC084EB74AF34E18766D1953F#1",
+        "hyakugo/6F3B314EC084EB74AF34E18766D1953F#2"
+      ]
+    },
+    {
+      "query": "大地震",
+      "hits": 3,
+      "ms": 0.95,
+      "pages": [
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#1",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#3",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#2"
+      ]
+    },
+    {
+      "query": "中道事",
+      "hits": 1,
+      "ms": 78.51,
+      "pages": [
+        "21dzk/006BC09DAAB50D4C91ED5D7339C7DF2A#1"
+      ]
+    },
+    {
+      "query": "大地震 山川",
+      "hits": 3,
+      "ms": 2.33,
+      "pages": [
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#1",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#3",
+        "honkokuv1/0f36e620a81142fb4ab12e382a15b4a6#2"
+      ]
+    },
+    {
+      "query": "地震 年貢",
+      "hits": 0,
+      "ms": 1.97,
+      "pages": []
+    },
+    {
+      "query": "（伊達",
+      "hits": 2,
+      "ms": 23.86,
+      "pages": [
+        "oshu/eb363d049db9a5942e2ddf80294e7a9e#1",
+        "oshu/eb363d049db9a5942e2ddf80294e7a9e#2"
+      ]
+    },
+    {
+      "query": "存在しない語句xyz",
+      "hits": 0,
+      "ms": 0.55,
+      "pages": []
+    }
+  ]
+}

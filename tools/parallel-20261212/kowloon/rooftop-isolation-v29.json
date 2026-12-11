@@ -1,0 +1,104 @@
+{
+ "version": "v29 rooftop severe-floating merged isolation",
+ "input": "kowloon-base-v28.blend",
+ "output": "kowloon-base-v29.blend",
+ "isolated": [
+  {
+   "source_component": "V17_AddConcreteA#138",
+   "object": "ISO_V29_V17_AddConcreteA_138",
+   "gap_median_m": 2.25,
+   "center": [
+    -88.27,
+    19.54,
+    43.31
+   ],
+   "size": [
+    4.09,
+    2.77,
+    2.27
+   ]
+  },
+  {
+   "source_component": "V17_AddConcreteA#88",
+   "object": "ISO_V29_V17_AddConcreteA_88",
+   "gap_median_m": 2.16,
+   "center": [
+    -41.89,
+    0.71,
+    41.9
+   ],
+   "size": [
+    2.61,
+    3.25,
+    2.08
+   ]
+  },
+  {
+   "source_component": "V17_AddConcreteB#103",
+   "object": "ISO_V29_V17_AddConcreteB_103",
+   "gap_median_m": 3.96,
+   "center": [
+    -32.4,
+    -10.07,
+    42.1
+   ],
+   "size": [
+    4.21,
+    3.43,
+    2.35
+   ]
+  },
+  {
+   "source_component": "V17_AddConcreteB#43",
+   "object": "ISO_V29_V17_AddConcreteB_43",
+   "gap_median_m": 3.96,
+   "center": [
+    -99.41,
+    -11.46,
+    45.55
+   ],
+   "size": [
+    2.14,
+    3.36,
+    2.35
+   ]
+  },
+  {
+   "source_component": "V17_AddConcreteB#96",
+   "object": "ISO_V29_V17_AddConcreteB_96",
+   "gap_median_m": 2.16,
+   "center": [
+    -43.52,
+    5.46,
+    42.01
+   ],
+   "size": [
+    2.08,
+    3.02,
+    2.3
+   ]
+  },
+  {
+   "source_component": "V17_AddConcreteC#136",
+   "object": "ISO_V29_V17_AddConcreteC_136",
+   "gap_median_m": 2.36,
+   "center": [
+    68.74,
+    -4.69,
+    45.75
+   ],
+   "size": [
+    3.0,
+    3.99,
+    2.77
+   ]
+  }
+ ],
+ "faces_before": 15162,
+ "faces_after": 15162,
+ "face_geometry_sha256": "5d461cb47acc4b151d0ebeafe1e0e50417e620bb04e1e259d953e42f2f6dff3b",
+ "geometry_preserved": true,
+ "verts_before": 20216,
+ "verts_after": 20216,
+ "note": "頂点数は面に属さない孤立頂点の除去で減り得る。面ジオメトリは完全保存[確定:ハッシュ]。6件とも統計散布[推定]で実在増築ではない。hide_render隔離のみ、削除なし"
+}
