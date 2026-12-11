@@ -1,0 +1,167 @@
+{
+  "schema": "kwc-archive-source-index-v1",
+  "created": "2026-12-11",
+  "note": "Source metadata and URLs only. Image_viewed means displayed by web viewer; no original binary files included. Do not count edited crops as independent sources.",
+  "sources": [
+    {
+      "id": "I01",
+      "title": "Kowloon Walled City (Patrick Fong)",
+      "date": "1988",
+      "type": "colour slide collection",
+      "url": "https://dc.lib.polyu.edu.hk/pwork/mg74qq83k",
+      "catalog": "DS796.H76 K68",
+      "status": "catalog_checked_images_not_retrieved",
+      "rights": "In Copyright",
+      "priority": "P0",
+      "use": "Independent facade/roof views; catalogue states 27 slides and missing original slides 2 and 15; actual count available to inspect not established"
+    },
+    {
+      "id": "I02",
+      "title": "最期の九龍城砦 COMPLETE EDITION",
+      "creator": "中村晋太郎",
+      "date": "2025-10-16",
+      "type": "book and video",
+      "url": "https://ci.nii.ac.jp/ncid/BD13537125",
+      "catalog": "ISBN 9784768330791",
+      "status": "bibliography_and_contents_checked_not_book",
+      "rights": "copyrighted",
+      "priority": "P0",
+      "use": "Original photographs, whole-city plan, sections, floor plans, photo index, footage; connect to 1992 survey and distinguish dates"
+    },
+    {
+      "id": "I03",
+      "title": "Kowloon Walled City (Construction from Debris)",
+      "creator": "Aaron Tan and Louise Low research",
+      "date": "2010-05-13 republication of earlier work",
+      "type": "architectural study",
+      "url": "https://icebloghk.blogspot.com/2010/05/kowloon-walled-city.html",
+      "status": "text_checked_figures_not_retrieved",
+      "rights": "copyrighted; verify reuse",
+      "priority": "P0",
+      "use": "Demolition slices, stair topology, utilities, blind units, street connectivity"
+    },
+    {
+      "id": "I04",
+      "title": "Kowloon Walled City #125",
+      "creator": "Ryuji Miyamoto",
+      "date": "1993",
+      "type": "demolition photograph",
+      "url": "https://www.mplus.org.hk/en/collection/objects/kowloon-walled-city-125-2018221/",
+      "catalog": "2018.221",
+      "status": "catalog_checked",
+      "rights": "copyrighted",
+      "priority": "P1",
+      "use": "Exposed interior structure; demolition state distinct from intact city"
+    },
+    {
+      "id": "I05",
+      "title": "Aerial view of Kowloon Walled City in Hong Kong on 1989-03-27",
+      "creator": "Jidanni",
+      "date": "1989-03-27",
+      "type": "oblique aerial photograph",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kowloon_Walled_City_in_Hong_Kong_on_1989-03-27.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Aerial_view_of_Kowloon_Walled_City_in_Hong_Kong_on_1989-03-27.jpg",
+      "size_px": [
+        711,
+        514
+      ],
+      "status": "image_viewed",
+      "rights": "GFDL listed; check all license choices on file page",
+      "priority": "P0",
+      "use": "Independent southwest-looking oblique comparison; supplied camera coordinate approximate, elevation/focal length unknown"
+    },
+    {
+      "id": "I06",
+      "title": "Kowloon Walled City in 1991 (2350913856)",
+      "creator": "Roger Price",
+      "date": "1991-09",
+      "type": "street photograph",
+      "url": "https://commons.wikimedia.org/wiki/File:九龍城寨_-_Kowloon_Walled_City_in_1991_(2350913856).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/九龍城寨_-_Kowloon_Walled_City_in_1991_(2350913856).jpg",
+      "size_px": [
+        2354,
+        3454
+      ],
+      "status": "image_viewed_web_downscaled",
+      "rights": "CC BY 2.0",
+      "priority": "P0",
+      "use": "Street-level clinic signs, facade openings, canopies, pavement and balcony framework; coordinate on Commons appears inconsistent with site, not a camera control"
+    },
+    {
+      "id": "I07",
+      "title": "Kowloon Walled City in 1991 (2350918226)",
+      "creator": "Roger Price",
+      "date": "1991-09",
+      "type": "facade photograph from park",
+      "url": "https://commons.wikimedia.org/wiki/File:九龍城寨_-_Kowloon_Walled_City_in_1991_(2350918226).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/九龍城寨_-_Kowloon_Walled_City_in_1991_(2350918226).jpg",
+      "size_px": [
+        3436,
+        2372
+      ],
+      "status": "image_viewed_web_downscaled",
+      "rights": "CC BY 2.0",
+      "priority": "P0",
+      "use": "Facade bands, roof additions, park landscaping; lower levels obscured"
+    },
+    {
+      "id": "I08",
+      "title": "Internet九龍城砦",
+      "date": "1997-07-01 announced launch",
+      "type": "historic website",
+      "url": "https://internet.watch.impress.co.jp/www/article/970630/kowloon.htm",
+      "original_url": "http://www.flex.co.jp/kowloon/",
+      "status": "contemporary_launch_report_checked_original_not_recovered",
+      "rights": "copyrighted",
+      "priority": "P1",
+      "use": "1993-02 survey drawings/photos by 九龍城探検隊; seek archival copies"
+    },
+    {
+      "id": "I09",
+      "title": "Kowloon walled city and adjoining areas",
+      "date": "1970",
+      "type": "government file transcription",
+      "catalog": "FCO 40/157; 55 indexed pages",
+      "url": "https://hkintexts.histsyn.com/series/histsyn-fco40-engine/items/TNAG-0121-FCO40-157-Kowloon-walled-city-and-adjoining-areas-1970?p=11",
+      "status": "indexed_excerpt_checked_page_open_failed",
+      "rights": "verify archival rights",
+      "priority": "P1",
+      "use": "Earlier service provision, wells and external standpipes; not direct 1993 layout"
+    },
+    {
+      "id": "I10",
+      "title": "GRS Annual Report 2017",
+      "date": "2017",
+      "type": "government archive accession description",
+      "url": "https://www.grs.gov.hk/pdf/GRS_Annual_Report_2017_%28Eng%29.pdf#page=43",
+      "status": "text_checked_page_image_failed",
+      "rights": "government publication",
+      "priority": "P1",
+      "use": "Records from 1960s–1980s include maps, photographs, living-condition surveys and clearance papers"
+    },
+    {
+      "id": "I11",
+      "title": "Photos of Kowloon Walled City (Post-WW2)",
+      "date": "1969–1989 in visible index",
+      "type": "photo index",
+      "url": "https://gwulo.com/node/2415/photos",
+      "status": "index_checked_individual_photos_not_checked",
+      "rights": "per photograph",
+      "priority": "P2",
+      "use": "Additional photo leads, check duplicates of Girard/Lambot"
+    },
+    {
+      "id": "I12",
+      "title": "Video footage, Kowloon Walled City research project",
+      "creator": "Suenn Ho / Po-Chih Leong and others",
+      "date": "1988–1992",
+      "type": "VHS collection",
+      "catalog": "CA17/1",
+      "url": "https://www.mplus.org.hk/en/collection/archives/video-footage-kowloon-walled-city-research-project-ca17-1/",
+      "status": "series_catalog_checked_videos_not_viewed",
+      "rights": "copyrighted",
+      "priority": "P0",
+      "use": "Prior B/E archive expanded to CA17/1/6, /11, /12 and interview /9"
+    }
+  ]
+}
