@@ -1,0 +1,114 @@
+[
+  {
+    "name": "v24-night-sw",
+    "description": "夜景・西南角P0寄り",
+    "source": "base-v24-night-sw.png",
+    "original_px": [
+      1400,
+      900
+    ],
+    "shared_px": [
+      800,
+      514
+    ],
+    "jpeg_bytes": 36237,
+    "b64_chars": 48316,
+    "sha256": "589f7c9abff0d95d8abb319639b886b03d78247afaa6a05443b49f3e0646ac66"
+  },
+  {
+    "name": "v24-night-south",
+    "description": "夜景・南面正面",
+    "source": "base-v24-night-south.png",
+    "original_px": [
+      1400,
+      900
+    ],
+    "shared_px": [
+      800,
+      514
+    ],
+    "jpeg_bytes": 29767,
+    "b64_chars": 39692,
+    "sha256": "3f4424caa6588a0b9fe389da0afc2b9fdb0a7581525f05913236d6aa1f6dd1bd"
+  },
+  {
+    "name": "v24-detail-south-close",
+    "description": "近景詳細区間（南面3棟21窓）斜め",
+    "source": "base-v24-detail-south-close.png",
+    "original_px": [
+      1400,
+      900
+    ],
+    "shared_px": [
+      800,
+      514
+    ],
+    "jpeg_bytes": 52256,
+    "b64_chars": 69676,
+    "sha256": "5a6e2866ebf4f44aff3dc08c228eec3d0a59669f4fd1724f65b40fba601f1f62"
+  },
+  {
+    "name": "v24-plan-ortho",
+    "description": "平面正射・無彩色（+Y上）",
+    "source": "base-v24-plan-ortho.png",
+    "original_px": [
+      1500,
+      950
+    ],
+    "shared_px": [
+      800,
+      507
+    ],
+    "jpeg_bytes": 56013,
+    "b64_chars": 74684,
+    "sha256": "d85bd8a79ddb886eb4979e13fdf2f3dcb60f5a264572357bee9bdede53d924cf"
+  },
+  {
+    "name": "v24-south-clay",
+    "description": "南面立面・無彩色",
+    "source": "base-v24-south-clay.png",
+    "original_px": [
+      1600,
+      560
+    ],
+    "shared_px": [
+      800,
+      280
+    ],
+    "jpeg_bytes": 25808,
+    "b64_chars": 34412,
+    "sha256": "830fc05cb0c808875692462224f38a8f0084299598075e0c3e9413eeba4c5c71"
+  },
+  {
+    "name": "v24-facade-ad-oblique",
+    "description": "独立立面A-D斜め近景",
+    "source": "base-v24-facade-ad-oblique.png",
+    "original_px": [
+      1400,
+      900
+    ],
+    "shared_px": [
+      800,
+      514
+    ],
+    "jpeg_bytes": 22888,
+    "b64_chars": 30520,
+    "sha256": "3d38cd45f8cf65c060fa02f1ef1f50c554d6e34d8d843775d25e446dabaeb305"
+  },
+  {
+    "name": "v24-k1xk2-south-ortho-NOT-section",
+    "description": "K1/X/K2南面正射（断面未達の代替）",
+    "source": "base-v24-section-k1xk2.png",
+    "original_px": [
+      1400,
+      1000
+    ],
+    "shared_px": [
+      800,
+      571
+    ],
+    "jpeg_bytes": 16694,
+    "b64_chars": 22260,
+    "sha256": "b9f6b4b8de782441384126ff03beb9e7cf274d17a7d152eee94edfa868cb6b99"
+  }
+]
