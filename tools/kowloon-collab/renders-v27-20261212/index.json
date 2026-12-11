@@ -1,0 +1,98 @@
+[
+  {
+    "name": "v27-east-overlay",
+    "description": "東端局所登録overlay（自前輪郭のみ、黒=測量区画採録/青=G3/赤=C1候補）",
+    "source": "plan-overlay-east-v27.png",
+    "original_px": [
+      840,
+      980
+    ],
+    "shared_px": [
+      686,
+      800
+    ],
+    "jpeg_bytes": 66362,
+    "b64_chars": 88484,
+    "sha256": "7d4747b403e2798720ac8a16ca95c6fde271079f082df379cf9fae0df538376d"
+  },
+  {
+    "name": "v27-slabs-section",
+    "description": "K1/X/K2水平スラブ縦断面B-B'（注釈付き）",
+    "source": "slabs-v27-section-annotated.png",
+    "original_px": [
+      1000,
+      1518
+    ],
+    "shared_px": [
+      527,
+      800
+    ],
+    "jpeg_bytes": 24617,
+    "b64_chars": 32824,
+    "sha256": "741576be14b2ae19e5ff59f6a09a30b6bcbb59f5fda16aae202ae5fa0b217d87"
+  },
+  {
+    "name": "v27-slabs-plans",
+    "description": "代表階水平断面1/4/8/13階（注釈付き）",
+    "source": "slabs-v27-plans-annotated.png",
+    "original_px": [
+      1550,
+      1670
+    ],
+    "shared_px": [
+      743,
+      800
+    ],
+    "jpeg_bytes": 35875,
+    "b64_chars": 47836,
+    "sha256": "095fe320a28fd45af5162af1e0861db4ad59af818cc7d6e63e12dc8a254cd8cd"
+  },
+  {
+    "name": "v27-slabs-overview",
+    "description": "水平スラブ試作全体（注釈付き）",
+    "source": "slabs-v27-overview-annotated.png",
+    "original_px": [
+      1100,
+      984
+    ],
+    "shared_px": [
+      800,
+      716
+    ],
+    "jpeg_bytes": 38289,
+    "b64_chars": 51052,
+    "sha256": "d3194aca4fa9b5d82346f3bb472d549a26f212eb02ca897e4eefbcfc4d66d471"
+  },
+  {
+    "name": "v27-slabs-interior",
+    "description": "室内視点X-8F（間仕切り未生成、水平床のみ）",
+    "source": "slabs-v27-interior-annotated.png",
+    "original_px": [
+      1100,
+      884
+    ],
+    "shared_px": [
+      800,
+      643
+    ],
+    "jpeg_bytes": 25588,
+    "b64_chars": 34120,
+    "sha256": "e04506cf404804da5b2a4b7ba5aa4a94635d499e34a757e738ba2bb3ea42d78d"
+  },
+  {
+    "name": "v27-white-plate",
+    "description": "白板診断 再現|ID赤強調|隔離後",
+    "source": "white-plate-v27.png",
+    "original_px": [
+      2416,
+      634
+    ],
+    "shared_px": [
+      800,
+      210
+    ],
+    "jpeg_bytes": 19268,
+    "b64_chars": 25692,
+    "sha256": "1d7078311c657d3313ad1468434ad08e7b29490a2542b3d28569f1243c3ae275"
+  }
+]

@@ -1,0 +1,1234 @@
+{
+ "version": "v27工程B K1/X/K2水平スラブ試作",
+ "assumptions": {
+  "floor_pitch_m": 2.65,
+  "floor_pitch_evidence": "仮定[推定] v19以来。実測床高さ未確認",
+  "slab_thickness_m": 0.15,
+  "slab_thickness_evidence": "仮定[推定] 史料値ではない",
+  "work_tolerance_z_m": 0.01,
+  "tolerance_note": "モデル作業許容差。歴史的実測精度ではない",
+  "floor1_top_equals_ground": "仮定[推定] 入口段差[不明]",
+  "footprint_all_floors": "暫定レイヤー[推定] 地上/主屋根輪郭を全階複製。上階張出し・食い込み[不明]のため強制クリップ確定とはしない"
+ },
+ "buildings": {
+  "K1": {
+   "d04_id": "K1",
+   "name": "聯興樓一期",
+   "recorded_storeys": 13,
+   "recorded_storeys_evidence": "確定[記載] D04対応表",
+   "pieces": [
+    {
+     "piece_object_v26": "KWC_BLD_S023_1_F10",
+     "ground_m_v16": 10.84,
+     "roof_z_v26": 45.29,
+     "mesh_zmin": 9.34,
+     "mesh_zmax": 45.29,
+     "main_roof_z": 44.725,
+     "slab_footprint_area_m2": 87.35,
+     "boundary_polygon_area_m2": 87.35,
+     "boundary_edges": 5,
+     "boundary_loop_points": 5,
+     "polygon_xy": [
+      [
+       -8.268,
+       35.498
+      ],
+      [
+       -6.896,
+       33.144
+      ],
+      [
+       -5.089,
+       32.849
+      ],
+      [
+       -7.563,
+       22.327
+      ],
+      [
+       -18.141,
+       23.422
+      ]
+     ],
+     "polygon_evidence": "推定 v26主屋根面輪郭(パラペット内側)。階別輪郭[不明]"
+    },
+    {
+     "piece_object_v26": "KWC_BLD_S023_0_F10",
+     "ground_m_v16": 10.91,
+     "roof_z_v26": 45.36,
+     "mesh_zmin": 9.41,
+     "mesh_zmax": 45.36,
+     "main_roof_z": 44.795,
+     "slab_footprint_area_m2": 65.55,
+     "boundary_polygon_area_m2": 63.45,
+     "boundary_edges": 7,
+     "boundary_loop_points": 4,
+     "polygon_xy": [
+      [
+       -8.268,
+       35.498
+      ],
+      [
+       -6.977,
+       39.734
+      ],
+      [
+       -13.202,
+       39.657
+      ],
+      [
+       -18.141,
+       23.422
+      ]
+     ],
+     "polygon_evidence": "推定 v26主屋根面輪郭(パラペット内側)。階別輪郭[不明]"
+    }
+   ],
+   "ground_m": 10.875,
+   "ground_evidence": "推定 v16斜面モデル値(2ピース平均)",
+   "floor1_top_m": 10.875,
+   "floor1_evidence": "仮定[推定] =地盤。入口段差[不明]",
+   "roof_slab_top_m": 45.325,
+   "roof_evidence": "推定 地盤+記録階数×階高仮定2.65",
+   "road_level_4f_candidate_m": 18.825,
+   "road_level_evidence": "不明 4階相当廊下の実標高未確認。候補値のみ",
+   "footprint_area_total_m2": 152.9,
+   "centroid_xy": [
+    -11.215,
+    30.375
+   ]
+  },
+  "X": {
+   "d04_id": "X",
+   "name": "X樓",
+   "recorded_storeys": 14,
+   "recorded_storeys_evidence": "確定[記載] D04対応表",
+   "pieces": [
+    {
+     "piece_object_v26": "KWC_BLD_224_F12",
+     "ground_m_v16": 9.5,
+     "roof_z_v26": 46.6,
+     "mesh_zmin": 8.004,
+     "mesh_zmax": 46.6,
+     "main_roof_z": 46.036,
+     "slab_footprint_area_m2": 63.15,
+     "boundary_polygon_area_m2": 63.15,
+     "boundary_edges": 4,
+     "boundary_loop_points": 4,
+     "polygon_xy": [
+      [
+       -7.499,
+       16.314
+      ],
+      [
+       -6.22,
+       22.031
+      ],
+      [
+       -16.715,
+       23.242
+      ],
+      [
+       -18.308,
+       17.415
+      ]
+     ],
+     "polygon_evidence": "推定 v26主屋根面輪郭(パラペット内側)。階別輪郭[不明]"
+    }
+   ],
+   "ground_m": 9.5,
+   "ground_evidence": "推定 v16斜面モデル値",
+   "floor1_top_m": 9.5,
+   "floor1_evidence": "仮定[推定] =地盤。入口段差[不明]",
+   "roof_slab_top_m": 46.6,
+   "roof_evidence": "推定 地盤+記録階数×階高仮定2.65",
+   "road_level_4f_candidate_m": 17.45,
+   "road_level_evidence": "不明 4階相当廊下の実標高未確認。候補値のみ",
+   "footprint_area_total_m2": 63.15,
+   "centroid_xy": [
+    -12.21,
+    19.74
+   ]
+  },
+  "K2": {
+   "d04_id": "K2",
+   "name": "聯興樓二期",
+   "recorded_storeys": 15,
+   "recorded_storeys_evidence": "確定[記載] D04対応表",
+   "pieces": [
+    {
+     "piece_object_v26": "KWC_BLD_214_F13",
+     "ground_m_v16": 9.5,
+     "roof_z_v26": 49.25,
+     "mesh_zmin": 8.002,
+     "mesh_zmax": 49.25,
+     "main_roof_z": 48.687,
+     "slab_footprint_area_m2": 92.74,
+     "boundary_polygon_area_m2": 92.74,
+     "boundary_edges": 14,
+     "boundary_loop_points": 14,
+     "polygon_xy": [
+      [
+       -21.889,
+       20.528
+      ],
+      [
+       -21.146,
+       24.361
+      ],
+      [
+       -22.959,
+       24.651
+      ],
+      [
+       -23.7,
+       20.252
+      ],
+      [
+       -26.153,
+       20.605
+      ],
+      [
+       -25.634,
+       23.752
+      ],
+      [
+       -32.112,
+       24.879
+      ],
+      [
+       -33.54,
+       18.93
+      ],
+      [
+       -29.901,
+       18.397
+      ],
+      [
+       -30.902,
+       15.541
+      ],
+      [
+       -24.42,
+       14.642
+      ],
+      [
+       -23.505,
+       17.153
+      ],
+      [
+       -18.151,
+       17.121
+      ],
+      [
+       -17.861,
+       19.873
+      ]
+     ],
+     "polygon_evidence": "推定 v26主屋根面輪郭(パラペット内側)。階別輪郭[不明]"
+    }
+   ],
+   "ground_m": 9.5,
+   "ground_evidence": "推定 v16斜面モデル値",
+   "floor1_top_m": 9.5,
+   "floor1_evidence": "仮定[推定] =地盤。入口段差[不明]",
+   "roof_slab_top_m": 49.25,
+   "roof_evidence": "推定 地盤+記録階数×階高仮定2.65",
+   "road_level_4f_candidate_m": 17.45,
+   "road_level_evidence": "不明 4階相当廊下の実標高未確認。候補値のみ",
+   "footprint_area_total_m2": 92.74,
+   "centroid_xy": [
+    -26.444,
+    19.74
+   ]
+  }
+ },
+ "floors": [
+  {
+   "floor_id": "K1-F01",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 1,
+   "is_roof_slab": false,
+   "elevation_top_m": 10.875,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F01",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 1,
+   "is_roof_slab": false,
+   "elevation_top_m": 10.875,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F02",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 2,
+   "is_roof_slab": false,
+   "elevation_top_m": 13.525,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F02",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 2,
+   "is_roof_slab": false,
+   "elevation_top_m": 13.525,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F03",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 3,
+   "is_roof_slab": false,
+   "elevation_top_m": 16.175,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F03",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 3,
+   "is_roof_slab": false,
+   "elevation_top_m": 16.175,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F04",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 4,
+   "is_roof_slab": false,
+   "elevation_top_m": 18.825,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F04",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 4,
+   "is_roof_slab": false,
+   "elevation_top_m": 18.825,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F05",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 5,
+   "is_roof_slab": false,
+   "elevation_top_m": 21.475,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F05",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 5,
+   "is_roof_slab": false,
+   "elevation_top_m": 21.475,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F06",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 6,
+   "is_roof_slab": false,
+   "elevation_top_m": 24.125,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F06",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 6,
+   "is_roof_slab": false,
+   "elevation_top_m": 24.125,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F07",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 7,
+   "is_roof_slab": false,
+   "elevation_top_m": 26.775,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F07",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 7,
+   "is_roof_slab": false,
+   "elevation_top_m": 26.775,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F08",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 8,
+   "is_roof_slab": false,
+   "elevation_top_m": 29.425,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F08",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 8,
+   "is_roof_slab": false,
+   "elevation_top_m": 29.425,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F09",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 9,
+   "is_roof_slab": false,
+   "elevation_top_m": 32.075,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F09",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 9,
+   "is_roof_slab": false,
+   "elevation_top_m": 32.075,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F10",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 10,
+   "is_roof_slab": false,
+   "elevation_top_m": 34.725,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F10",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 10,
+   "is_roof_slab": false,
+   "elevation_top_m": 34.725,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F11",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 11,
+   "is_roof_slab": false,
+   "elevation_top_m": 37.375,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150002,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F11",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 11,
+   "is_roof_slab": false,
+   "elevation_top_m": 37.375,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150002,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F12",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 12,
+   "is_roof_slab": false,
+   "elevation_top_m": 40.025,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F12",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 12,
+   "is_roof_slab": false,
+   "elevation_top_m": 40.025,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F13",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": 13,
+   "is_roof_slab": false,
+   "elevation_top_m": 42.675,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149998,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-F13",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": 13,
+   "is_roof_slab": false,
+   "elevation_top_m": 42.675,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149998,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-ROOF",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_1_F10",
+   "floor_index": null,
+   "is_roof_slab": true,
+   "elevation_top_m": 45.325,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 87.35,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K1-ROOF",
+   "building_id": "K1",
+   "piece": "KWC_BLD_S023_0_F10",
+   "floor_index": null,
+   "is_roof_slab": true,
+   "elevation_top_m": 45.325,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 65.55,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F01",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 1,
+   "is_roof_slab": false,
+   "elevation_top_m": 9.5,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F02",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 2,
+   "is_roof_slab": false,
+   "elevation_top_m": 12.15,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F03",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 3,
+   "is_roof_slab": false,
+   "elevation_top_m": 14.8,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F04",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 4,
+   "is_roof_slab": false,
+   "elevation_top_m": 17.45,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F05",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 5,
+   "is_roof_slab": false,
+   "elevation_top_m": 20.1,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F06",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 6,
+   "is_roof_slab": false,
+   "elevation_top_m": 22.75,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F07",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 7,
+   "is_roof_slab": false,
+   "elevation_top_m": 25.4,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F08",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 8,
+   "is_roof_slab": false,
+   "elevation_top_m": 28.05,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F09",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 9,
+   "is_roof_slab": false,
+   "elevation_top_m": 30.7,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F10",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 10,
+   "is_roof_slab": false,
+   "elevation_top_m": 33.35,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F11",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 11,
+   "is_roof_slab": false,
+   "elevation_top_m": 36.0,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150002,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F12",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 12,
+   "is_roof_slab": false,
+   "elevation_top_m": 38.65,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F13",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 13,
+   "is_roof_slab": false,
+   "elevation_top_m": 41.3,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149998,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-F14",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": 14,
+   "is_roof_slab": false,
+   "elevation_top_m": 43.95,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "X-ROOF",
+   "building_id": "X",
+   "piece": "KWC_BLD_224_F12",
+   "floor_index": null,
+   "is_roof_slab": true,
+   "elevation_top_m": 46.6,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 63.15,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F01",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 1,
+   "is_roof_slab": false,
+   "elevation_top_m": 9.5,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F02",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 2,
+   "is_roof_slab": false,
+   "elevation_top_m": 12.15,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F03",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 3,
+   "is_roof_slab": false,
+   "elevation_top_m": 14.8,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F04",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 4,
+   "is_roof_slab": false,
+   "elevation_top_m": 17.45,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F05",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 5,
+   "is_roof_slab": false,
+   "elevation_top_m": 20.1,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F06",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 6,
+   "is_roof_slab": false,
+   "elevation_top_m": 22.75,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F07",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 7,
+   "is_roof_slab": false,
+   "elevation_top_m": 25.4,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F08",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 8,
+   "is_roof_slab": false,
+   "elevation_top_m": 28.05,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F09",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 9,
+   "is_roof_slab": false,
+   "elevation_top_m": 30.7,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F10",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 10,
+   "is_roof_slab": false,
+   "elevation_top_m": 33.35,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F11",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 11,
+   "is_roof_slab": false,
+   "elevation_top_m": 36.0,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150002,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F12",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 12,
+   "is_roof_slab": false,
+   "elevation_top_m": 38.65,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.15,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F13",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 13,
+   "is_roof_slab": false,
+   "elevation_top_m": 41.3,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149998,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F14",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 14,
+   "is_roof_slab": false,
+   "elevation_top_m": 43.95,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150001,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-F15",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": 15,
+   "is_roof_slab": false,
+   "elevation_top_m": 46.6,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.149999,
+   "evidence": "推定",
+   "status": "provisional"
+  },
+  {
+   "floor_id": "K2-ROOF",
+   "building_id": "K2",
+   "piece": "KWC_BLD_214_F13",
+   "floor_index": null,
+   "is_roof_slab": true,
+   "elevation_top_m": 49.25,
+   "thickness_m": 0.15,
+   "polygon_area_m2": 92.74,
+   "horizontal_error_m": 0.0,
+   "thickness_measured_m": 0.150002,
+   "evidence": "推定",
+   "status": "provisional"
+  }
+ ],
+ "checks": {
+  "horizontal_error_max_m": 0.0,
+  "horizontal_within_tolerance_1cm": true,
+  "thickness_measured_min_m": 0.149998,
+  "thickness_measured_max_m": 0.150002,
+  "clearance_floor_to_slab_underside_m": 2.5,
+  "slab_count_total": 59,
+  "slab_count_by_building": {
+   "K1": 28,
+   "X": 15,
+   "K2": 16
+  },
+  "floor_id_count_by_building": {
+   "K1": 14,
+   "X": 15,
+   "K2": 16
+  },
+  "footprint_overlap_K1_X_m2": 0.0,
+  "footprint_overlap_X_K2_m2": 0.107,
+  "footprint_overlap_K1_K2_m2": 0.0,
+  "footprint_overlap_K1_pieces_m2": 0.0,
+  "roof_slab_vs_v26_roof_K1": [
+   {
+    "piece": "KWC_BLD_S023_1_F10",
+    "roof_slab_top_m": 45.325,
+    "v26_roof_z": 45.29,
+    "diff_m": 0.035
+   },
+   {
+    "piece": "KWC_BLD_S023_0_F10",
+    "roof_slab_top_m": 45.325,
+    "v26_roof_z": 45.36,
+    "diff_m": -0.035
+   }
+  ],
+  "slab_below_shell_zmin_K1": [
+   {
+    "piece": "KWC_BLD_S023_1_F10",
+    "floor1_slab_bottom_m": 10.725,
+    "shell_mesh_zmin": 9.34,
+    "note": "外殻下端はv16斜面変形で地盤より下。基礎/入口段差[不明]"
+   },
+   {
+    "piece": "KWC_BLD_S023_0_F10",
+    "floor1_slab_bottom_m": 10.725,
+    "shell_mesh_zmin": 9.41,
+    "note": "外殻下端はv16斜面変形で地盤より下。基礎/入口段差[不明]"
+   }
+  ],
+  "roof_slab_vs_v26_roof_X": [
+   {
+    "piece": "KWC_BLD_224_F12",
+    "roof_slab_top_m": 46.6,
+    "v26_roof_z": 46.6,
+    "diff_m": 0.0
+   }
+  ],
+  "slab_below_shell_zmin_X": [
+   {
+    "piece": "KWC_BLD_224_F12",
+    "floor1_slab_bottom_m": 9.35,
+    "shell_mesh_zmin": 8.004,
+    "note": "外殻下端はv16斜面変形で地盤より下。基礎/入口段差[不明]"
+   }
+  ],
+  "roof_slab_vs_v26_roof_K2": [
+   {
+    "piece": "KWC_BLD_214_F13",
+    "roof_slab_top_m": 49.25,
+    "v26_roof_z": 49.25,
+    "diff_m": 0.0
+   }
+  ],
+  "slab_below_shell_zmin_K2": [
+   {
+    "piece": "KWC_BLD_214_F13",
+    "floor1_slab_bottom_m": 9.35,
+    "shell_mesh_zmin": 8.002,
+    "note": "外殻下端はv16斜面変形で地盤より下。基礎/入口段差[不明]"
+   }
+  ]
+ },
+ "connection_graph": {
+  "nodes": [
+   "K1",
+   "X",
+   "K2"
+  ],
+  "edges": [
+   {
+    "from": "K1",
+    "to": "X",
+    "connection": "確定[記載] D04 4階相当・道路同レベル廊下",
+    "elevation_m": null,
+    "elevation_status": "不明",
+    "candidate_elevations_m": {
+     "K1": 18.825,
+     "X": 17.45
+    },
+    "candidate_elevation_diff_m": 1.375,
+    "width_m": null,
+    "route": null,
+    "stair_position": null,
+    "geometry_status": "不明(グラフのみ登録)"
+   },
+   {
+    "from": "X",
+    "to": "K2",
+    "connection": "確定[記載] D04 4階相当・道路同レベル廊下",
+    "elevation_m": null,
+    "elevation_status": "不明",
+    "candidate_elevations_m": {
+     "X": 17.45,
+     "K2": 17.45
+    },
+    "candidate_elevation_diff_m": 0.0,
+    "width_m": null,
+    "route": null,
+    "stair_position": null,
+    "geometry_status": "不明(グラフのみ登録)"
+   }
+  ],
+  "note": "K1候補4F標高はX/K2より1.375m高い(=地盤差)。段差/斜路/階数え方の差かは[不明]。強制一致させていない"
+ },
+ "unknown_masks": [
+  {
+   "building_id": "K1",
+   "target": "階段・廊下・吹抜け位置",
+   "status": "不明",
+   "mask_domain": "棟輪郭全体(探索域)。実位置ではない",
+   "slab_openings": "未切断。位置確定まで開口を捏造しない",
+   "vertical_circulation_passable": "断定しない"
+  },
+  {
+   "building_id": "X",
+   "target": "階段・廊下・吹抜け位置",
+   "status": "不明",
+   "mask_domain": "棟輪郭全体(探索域)。実位置ではない",
+   "slab_openings": "未切断。位置確定まで開口を捏造しない",
+   "vertical_circulation_passable": "断定しない"
+  },
+  {
+   "building_id": "K2",
+   "target": "階段・廊下・吹抜け位置",
+   "status": "不明",
+   "mask_domain": "棟輪郭全体(探索域)。実位置ではない",
+   "slab_openings": "未切断。位置確定まで開口を捏造しない",
+   "vertical_circulation_passable": "断定しない"
+  }
+ ],
+ "evidence_summary": {
+  "確定": "記録階数 K1=13/X=14/K2=15 [D04記載]、K1が2ピースで一棟、廊下接続の存在[D04記載]、水平誤差・厚さの実測値(モデル内)",
+  "推定": "地盤(v16斜面)、階高2.65m、床厚0.15m、1階床=地盤、輪郭の全階複製、屋上Z",
+  "不明": "実床標高、階段/廊下/吹抜け位置、廊下標高・幅・経路、階別輪郭(張出し/食い込み)、入口段差、基礎形状"
+ },
+ "source_files": {
+  "shell_source": "kowloon-base-v26.blend (unchanged)",
+  "interior_v26": "kowloon-interior-v26.blend 比較用凍結(本試作では未使用・旧剪断箱は再利用していない)",
+  "correspondence": "correspondence_d04_19_buildings.csv"
+ }
+}
