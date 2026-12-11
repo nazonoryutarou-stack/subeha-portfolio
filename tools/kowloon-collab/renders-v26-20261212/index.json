@@ -1,0 +1,114 @@
+[
+  {
+    "name": "v26-plan-overlay",
+    "description": "平面オーバーレイ（自前輪郭のみ、青=G3/橙=G2/赤=F0）",
+    "source": "plan-overlay-v26.png",
+    "original_px": [
+      1260,
+      1080
+    ],
+    "shared_px": [
+      800,
+      686
+    ],
+    "jpeg_bytes": 62289,
+    "b64_chars": 83052,
+    "sha256": "4606cb5b62271efe7f95c485e6eb770c94242bd530ae10fc9912dd2347d580d5"
+  },
+  {
+    "name": "v26-south",
+    "description": "南面正面（v26、Eevee）",
+    "source": "base-v26-south.png",
+    "original_px": [
+      1400,
+      900
+    ],
+    "shared_px": [
+      800,
+      514
+    ],
+    "jpeg_bytes": 40949,
+    "b64_chars": 54600,
+    "sha256": "276b6a6b96026887707b81c83e5360ff2e019a2b8b245d5ab455c3ad9addd451"
+  },
+  {
+    "name": "v26-sw",
+    "description": "西南角（v26、Eevee）",
+    "source": "base-v26-sw.png",
+    "original_px": [
+      1200,
+      760
+    ],
+    "shared_px": [
+      800,
+      507
+    ],
+    "jpeg_bytes": 38253,
+    "b64_chars": 51004,
+    "sha256": "f36a067b09d83aac33e6f8873029c39a5dde982f83e977be7de28df546a7c8e0"
+  },
+  {
+    "name": "v26-plan-ortho",
+    "description": "平面正射（v26、中央の点線状窓列解消確認）",
+    "source": "base-v26-plan-ortho.png",
+    "original_px": [
+      1200,
+      760
+    ],
+    "shared_px": [
+      800,
+      507
+    ],
+    "jpeg_bytes": 62458,
+    "b64_chars": 83280,
+    "sha256": "30c4800e6d82dc21fcc46fa76a444ee9b9106f1fcd9c6d7531c366ac13c8d3f5"
+  },
+  {
+    "name": "v26-central-close",
+    "description": "中央近景（v26、QL三角屋根・中央低層屋根）",
+    "source": "base-v26-central-close.png",
+    "original_px": [
+      1200,
+      760
+    ],
+    "shared_px": [
+      800,
+      507
+    ],
+    "jpeg_bytes": 55249,
+    "b64_chars": 73668,
+    "sha256": "4a11e7a11b72b07643926c34d267695fb702a0d92b58fe334143f42bbd96848e"
+  },
+  {
+    "name": "v26-interior-k1xk2-section",
+    "description": "内装棟別分離 K1/X/K2断面A-A' y=19.8（Workbench、棟別色分け）",
+    "source": "interior-v26-k1xk2-section.png",
+    "original_px": [
+      1200,
+      1500
+    ],
+    "shared_px": [
+      800,
+      1000
+    ],
+    "jpeg_bytes": 53275,
+    "b64_chars": 71036,
+    "sha256": "e94dda05d89fba1799806b04ab632621b954a623f7ce25192df4c53e84d58c90"
+  },
+  {
+    "name": "v26-interior-k1xk2-floorplan",
+    "description": "内装棟別分離 K1/X/K2階別平面 z<=17.6（Workbench）",
+    "source": "interior-v26-k1xk2-floorplan.png",
+    "original_px": [
+      1500,
+      1000
+    ],
+    "shared_px": [
+      800,
+      533
+    ],
+    "jpeg_bytes": 17156,
+    "b64_chars": 22876,
+    "sha256": "f45e9b73881210fb612a52a248c85c89420ebdd3d06f3699a304793bfaf9b9cc"
+  }
+]

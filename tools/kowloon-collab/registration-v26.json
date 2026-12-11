@@ -1,0 +1,1147 @@
+{
+ "version": "v26 工程1 SE基準点同定; data only, v24 model frozen, no warp/relocation",
+ "frame": "original frame B (205.4x148.5m). Matrix maps original-frame (x,y) -> EPSG:2326 grid (X,Y).",
+ "conclusion": {
+  "identification": "モデルSE頂点(KWC_BLD_191_F10南東頂点)↔龍津道72号尖端の対応は［推定］（南列終端同士・番地系列の単調性・隣接関係から強い。棟=区画の同一性までは未確定のため［確定］とはしない）",
+  "v23_coordinate": "v23 SE座標(837774.9,821444.7)は［確定:目視］建物角ではなく道路空間内の誤読座標。訓練から除外",
+  "v25_label_point": "v25「72尖端」(837766,821443)は区画内部の文字位置で頂点ではない［確定:目視］。F2が縮尺1.039まで振れた主因の一つ。真の尖端頂点は目視(837768.5,821444.7)±1.5m［推定:採録］",
+  "primary_fit": "G3_primary_NW_SW_SE72apex（NW40/SW160/SE72尖端修正）。縮尺・回転・残差はfits/control_points参照",
+  "two_point_fit": "G2（SE除外・NW/SWのみ）は訓練残差0が構成上当然（自由度なし・過適合）で、留保はK1/NE63/TIP1とも留保K1 11.11m・E-TIP1 18.51mとG3より悪化（E-NE63のみ6.15mと改善）。回転も28.00°とG3から1.67°振れる。主登録には採用しないが比較として保持",
+  "east_residual": "G3でも留保E-TIP1残差は約14m、E-NE63約10mと大きい。SE同定の誤りではなく東辺形状（モデル東面が直線的で長く、測量図は屈曲・短い）の不一致［推定］。隠さず残差として保持し、全体ワープでは直さない"
+ },
+ "evidence": {
+  "survey_eye_reading": "11-NE-11A 1987原図SE部を2mグリッドで目視（内部照合のみ、原図は成果物に含めない）。南列は…82,80,78,76,74,72と東へ単調減少し72号が尖った終端区画。東列は間隙を挟んで1,3,5…と北へ単調増加。72号尖端(837768.5,821444.7)、1号東角(837779,821453.5)、1号南角約(837765,821446.5)。v23点は72尖端の6.4m東・1号東角の9.7m南西の道路内。NW40真角はv23座標より約2m西の可能性（未修正、残差に含む）",
+  "address_series_manual_anchor_flaw": "address-ocr-v25.csvの手動系列アンカーは2本の線形外挿で、124→122で21.4mの跳びがあり中部では実位置から最大約20mずれる。文字の系列（単調性）は使えるが、アンカー座標の間隔は同定根拠に使えない［確定:計算］",
+  "ocr_label_positions_south": [
+   {
+    "address": 136,
+    "grid": [
+     837648.3,
+     821388.9
+    ],
+    "t_along_160_to_72": 0.361,
+    "dist_to_line_m": 3.4,
+    "ocr_confidence": "42.6"
+   },
+   {
+    "address": 134,
+    "grid": [
+     837652.3,
+     821390.7
+    ],
+    "t_along_160_to_72": 0.382,
+    "dist_to_line_m": 3.4,
+    "ocr_confidence": "79.6"
+   },
+   {
+    "address": 132,
+    "grid": [
+     837660.9,
+     821394.7
+    ],
+    "t_along_160_to_72": 0.428,
+    "dist_to_line_m": 3.1,
+    "ocr_confidence": "94.2"
+   },
+   {
+    "address": 130,
+    "grid": [
+     837663.8,
+     821396.2
+    ],
+    "t_along_160_to_72": 0.444,
+    "dist_to_line_m": 2.9,
+    "ocr_confidence": "37.4"
+   },
+   {
+    "address": 120,
+    "grid": [
+     837678.7,
+     821406.1
+    ],
+    "t_along_160_to_72": 0.529,
+    "dist_to_line_m": 0.3,
+    "ocr_confidence": "83.9"
+   },
+   {
+    "address": 106,
+    "grid": [
+     837702.2,
+     821418.3
+    ],
+    "t_along_160_to_72": 0.656,
+    "dist_to_line_m": 2.1,
+    "ocr_confidence": "88.6"
+   },
+   {
+    "address": 102,
+    "grid": [
+     837713.3,
+     821423.5
+    ],
+    "t_along_160_to_72": 0.715,
+    "dist_to_line_m": 2.5,
+    "ocr_confidence": "45.9"
+   },
+   {
+    "address": 98,
+    "grid": [
+     837721.1,
+     821426.7
+    ],
+    "t_along_160_to_72": 0.756,
+    "dist_to_line_m": 2.3,
+    "ocr_confidence": "93.8"
+   },
+   {
+    "address": 92,
+    "grid": [
+     837729.5,
+     821429.1
+    ],
+    "t_along_160_to_72": 0.798,
+    "dist_to_line_m": 1.2,
+    "ocr_confidence": "82.2"
+   }
+  ],
+  "ocr_note": "南列近傍OCR候補（未目視［推定］、他街路の同番号を除外）は番地減少とともに160→72線上のtが単調増加し、92号t≈0.80から72号t=1.0への外挿と整合。間隔は2番地あたり約4-5m級",
+  "model_south_chain": [
+   {
+    "seq": 1,
+    "piece": "KWC_BLD_174_F10",
+    "addr_est_v21": "160",
+    "centroid_v3": [
+     -99.7,
+     -43.9
+    ],
+    "bbox_v3": [
+     -103.27,
+     -96.16,
+     -46.11,
+     -41.15
+    ]
+   },
+   {
+    "seq": 2,
+    "piece": "KWC_BLD_170_F10",
+    "addr_est_v21": "156",
+    "centroid_v3": [
+     -94.8,
+     -43.4
+    ],
+    "bbox_v3": [
+     -97.22,
+     -92.71,
+     -46.51,
+     -40.3
+    ]
+   },
+   {
+    "seq": 3,
+    "piece": "KWC_BLD_176_F11",
+    "addr_est_v21": "152",
+    "centroid_v3": [
+     -87.3,
+     -45.8
+    ],
+    "bbox_v3": [
+     -92.32,
+     -82.24,
+     -48.55,
+     -42.89
+    ]
+   },
+   {
+    "seq": 4,
+    "piece": "KWC_BLD_177_F11",
+    "addr_est_v21": "148",
+    "centroid_v3": [
+     -72.2,
+     -48.0
+    ],
+    "bbox_v3": [
+     -81.47,
+     -62.87,
+     -51.88,
+     -44.14
+    ]
+   },
+   {
+    "seq": 5,
+    "piece": "KWC_BLD_167_F11",
+    "addr_est_v21": "144",
+    "centroid_v3": [
+     -55.1,
+     -47.0
+    ],
+    "bbox_v3": [
+     -61.84,
+     -48.27,
+     -53.54,
+     -40.37
+    ]
+   },
+   {
+    "seq": 6,
+    "piece": "KWC_BLD_184_F12",
+    "addr_est_v21": "140",
+    "centroid_v3": [
+     -46.7,
+     -50.7
+    ],
+    "bbox_v3": [
+     -49.71,
+     -43.95,
+     -54.07,
+     -47.41
+    ]
+   },
+   {
+    "seq": 7,
+    "piece": "KWC_BLD_189_F11",
+    "addr_est_v21": "134",
+    "centroid_v3": [
+     -40.4,
+     -53.2
+    ],
+    "bbox_v3": [
+     -43.26,
+     -37.87,
+     -56.13,
+     -50.19
+    ]
+   },
+   {
+    "seq": 8,
+    "piece": "KWC_BLD_179_F11",
+    "addr_est_v21": "130",
+    "centroid_v3": [
+     -31.4,
+     -51.2
+    ],
+    "bbox_v3": [
+     -37.8,
+     -24.72,
+     -56.01,
+     -46.39
+    ]
+   },
+   {
+    "seq": 9,
+    "piece": "KWC_BLD_211_F11",
+    "addr_est_v21": "126",
+    "centroid_v3": [
+     -21.5,
+     -49.8
+    ],
+    "bbox_v3": [
+     -24.79,
+     -18.58,
+     -56.39,
+     -43.27
+    ]
+   },
+   {
+    "seq": 10,
+    "piece": "KWC_BLD_187_F11",
+    "addr_est_v21": "122",
+    "centroid_v3": [
+     -18.1,
+     -52.3
+    ],
+    "bbox_v3": [
+     -21.78,
+     -14.71,
+     -56.0,
+     -48.56
+    ]
+   },
+   {
+    "seq": 11,
+    "piece": "KWC_BLD_185_F12",
+    "addr_est_v21": "118",
+    "centroid_v3": [
+     -4.4,
+     -51.8
+    ],
+    "bbox_v3": [
+     -7.63,
+     -1.3,
+     -55.54,
+     -48.11
+    ]
+   },
+   {
+    "seq": 12,
+    "piece": "KWC_BLD_S022_0_F11",
+    "addr_est_v21": "114",
+    "centroid_v3": [
+     4.6,
+     -52.3
+    ],
+    "bbox_v3": [
+     -1.86,
+     11.12,
+     -55.92,
+     -48.5
+    ]
+   },
+   {
+    "seq": 13,
+    "piece": "KWC_BLD_212_F11",
+    "addr_est_v21": "110",
+    "centroid_v3": [
+     15.4,
+     -52.8
+    ],
+    "bbox_v3": [
+     11.2,
+     19.35,
+     -56.77,
+     -48.76
+    ]
+   },
+   {
+    "seq": 14,
+    "piece": "KWC_BLD_161_F10",
+    "addr_est_v21": "106",
+    "centroid_v3": [
+     27.4,
+     -42.4
+    ],
+    "bbox_v3": [
+     18.09,
+     36.77,
+     -46.32,
+     -38.48
+    ]
+   },
+   {
+    "seq": 15,
+    "piece": "KWC_BLD_182_F12",
+    "addr_est_v21": "102",
+    "centroid_v3": [
+     29.6,
+     -52.9
+    ],
+    "bbox_v3": [
+     25.74,
+     33.52,
+     -57.9,
+     -47.89
+    ]
+   },
+   {
+    "seq": 16,
+    "piece": "KWC_BLD_183_F15",
+    "addr_est_v21": "98",
+    "centroid_v3": [
+     39.2,
+     -53.2
+    ],
+    "bbox_v3": [
+     36.52,
+     41.95,
+     -58.37,
+     -48.09
+    ]
+   },
+   {
+    "seq": 17,
+    "piece": "KWC_BLD_181_F11",
+    "addr_est_v21": "92",
+    "centroid_v3": [
+     46.3,
+     -53.7
+    ],
+    "bbox_v3": [
+     42.93,
+     49.6,
+     -59.7,
+     -47.74
+    ]
+   },
+   {
+    "seq": 18,
+    "piece": "KWC_BLD_S017_4_F12",
+    "addr_est_v21": "88",
+    "centroid_v3": [
+     58.6,
+     -49.1
+    ],
+    "bbox_v3": [
+     49.48,
+     67.8,
+     -60.33,
+     -47.24
+    ]
+   },
+   {
+    "seq": 19,
+    "piece": "KWC_BLD_S017_0_F12",
+    "addr_est_v21": "84",
+    "centroid_v3": [
+     57.5,
+     -56.2
+    ],
+    "bbox_v3": [
+     53.66,
+     64.92,
+     -61.89,
+     -50.68
+    ]
+   },
+   {
+    "seq": 20,
+    "piece": "KWC_BLD_S017_3_F12",
+    "addr_est_v21": "80",
+    "centroid_v3": [
+     68.0,
+     -62.6
+    ],
+    "bbox_v3": [
+     61.34,
+     74.63,
+     -63.92,
+     -54.16
+    ]
+   },
+   {
+    "seq": 21,
+    "piece": "KWC_BLD_S017_1_F12",
+    "addr_est_v21": "76",
+    "centroid_v3": [
+     79.2,
+     -59.6
+    ],
+    "bbox_v3": [
+     72.58,
+     83.83,
+     -64.51,
+     -54.73
+    ]
+   },
+   {
+    "seq": 22,
+    "piece": "KWC_BLD_191_F10",
+    "addr_est_v21": "72",
+    "centroid_v3": [
+     90.2,
+     -59.8
+    ],
+    "bbox_v3": [
+     85.0,
+     95.43,
+     -63.87,
+     -56.19
+    ]
+   }
+  ],
+  "model_note": "南面チェーン22ピースは西→東に番地推定160→72（4刻み）。終端seq22=KWC_BLD_191_F10（bbox x85.0-95.4,y-63.9--56.2）の南東頂点がSE訓練点。その北隣KWC_BLD_164_F11（x88.6-97.4,y-56.2--41.3）東頂点がE-TIP1。南列終端→東列終端の隣接順が測量図72→1と一致［推定］",
+  "pairwise_distance_ratios": [
+   {
+    "pair": "NW 40号西角 -- SW 160号先端",
+    "model_orig_m": 124.9,
+    "survey_m": 129.0,
+    "ratio_survey_over_model": 1.033
+   },
+   {
+    "pair": "NW 40号西角 -- SE 72号尖端(目視修正)",
+    "model_orig_m": 244.3,
+    "survey_m": 254.6,
+    "ratio_survey_over_model": 1.042
+   },
+   {
+    "pair": "SW 160号先端 -- SE 72号尖端(目視修正)",
+    "model_orig_m": 194.5,
+    "survey_m": 207.4,
+    "ratio_survey_over_model": 1.066
+   },
+   {
+    "pair": "NW 40号西角 -- SE v23座標(除外)",
+    "model_orig_m": 244.3,
+    "survey_m": 261.0,
+    "ratio_survey_over_model": 1.068
+   },
+   {
+    "pair": "SW 160号先端 -- SE v23座標(除外)",
+    "model_orig_m": 194.5,
+    "survey_m": 213.3,
+    "ratio_survey_over_model": 1.097
+   },
+   {
+    "pair": "NW 40号西角 -- E-NE63 北列東端63号北角",
+    "model_orig_m": 189.0,
+    "survey_m": 201.1,
+    "ratio_survey_over_model": 1.064
+   },
+   {
+    "pair": "SW 160号先端 -- E-NE63 北列東端63号北角",
+    "model_orig_m": 224.7,
+    "survey_m": 236.1,
+    "ratio_survey_over_model": 1.05
+   },
+   {
+    "pair": "SE 72号尖端(目視修正) -- E-NE63 北列東端63号北角",
+    "model_orig_m": 146.7,
+    "survey_m": 144.1,
+    "ratio_survey_over_model": 0.982
+   },
+   {
+    "pair": "SE 72号尖端(目視修正) -- E-TIP1 1号東角(目視修正)",
+    "model_orig_m": 9.4,
+    "survey_m": 13.7,
+    "ratio_survey_over_model": 1.453
+   }
+  ],
+  "pairwise_note": "距離比（測量/原形状）はNW-SW1.033・NW-SE72尖端1.042・SW-SE72尖端1.066・NW-NE63 1.064と1.03-1.07に収まるのに対し、SE72尖端-NE63は0.982と突出して小さい＝東辺だけが短い形状不一致。v23座標ではNW-SE1.068・SW-SE1.097とばらつきが拡大する",
+  "apex_sensitivity": [
+   {
+    "apex_offset_m": [
+     0,
+     0
+    ],
+    "scale": 1.049,
+    "rotation_deg": 29.671,
+    "residuals_m": {
+     "NW 40号西角": 1.97,
+     "SW 160号先端": 2.48,
+     "SE 72号尖端(目視修正)": 1.27,
+     "東頭村道24号(K1)重心相当": 7.86,
+     "E-NE63 北列東端63号北角": 9.87,
+     "E-TIP1 1号東角(目視修正)": 13.98
+    }
+   },
+   {
+    "apex_offset_m": [
+     -2,
+     0
+    ],
+    "scale": 1.04156,
+    "rotation_deg": 29.716,
+    "residuals_m": {
+     "NW 40号西角": 1.85,
+     "SW 160号先端": 2.32,
+     "SE 72号尖端(目視修正)": 1.19,
+     "東頭村道24号(K1)重心相当": 7.67,
+     "E-NE63 北列東端63号北角": 10.41,
+     "E-TIP1 1号東角(目視修正)": 15.69
+    }
+   },
+   {
+    "apex_offset_m": [
+     2,
+     0
+    ],
+    "scale": 1.05645,
+    "rotation_deg": 29.626,
+    "residuals_m": {
+     "NW 40号西角": 2.18,
+     "SW 160号先端": 2.74,
+     "SE 72号尖端(目視修正)": 1.4,
+     "東頭村道24号(K1)重心相当": 8.14,
+     "E-NE63 北列東端63号北角": 9.57,
+     "E-TIP1 1号東角(目視修正)": 12.27
+    }
+   },
+   {
+    "apex_offset_m": [
+     0,
+     -2
+    ],
+    "scale": 1.04821,
+    "rotation_deg": 29.264,
+    "residuals_m": {
+     "NW 40号西角": 1.59,
+     "SW 160号先端": 1.99,
+     "SE 72号尖端(目視修正)": 1.02,
+     "東頭村道24号(K1)重心相当": 8.67,
+     "E-NE63 北列東端63号北角": 8.35,
+     "E-TIP1 1号東角(目視修正)": 14.08
+    }
+   },
+   {
+    "apex_offset_m": [
+     0,
+     2
+    ],
+    "scale": 1.04984,
+    "rotation_deg": 30.077,
+    "residuals_m": {
+     "NW 40号西角": 2.38,
+     "SW 160号先端": 2.98,
+     "SE 72号尖端(目視修正)": 1.53,
+     "東頭村道24号(K1)重心相当": 7.07,
+     "E-NE63 北列東端63号北角": 11.41,
+     "E-TIP1 1号東角(目視修正)": 14.09
+    }
+   }
+  ]
+ },
+ "fits": {
+  "F0_v23train3_reference": {
+   "train": [
+    "NW 40号西角",
+    "SW 160号先端",
+    "SE v23座標(除外)"
+   ],
+   "rotation_deg": 29.525,
+   "scale": 1.07284,
+   "translation": [
+    837645.2,
+    821466.98
+   ],
+   "matrix_orig_to_grid_3x3": [
+    [
+     0.933516,
+     -0.5287,
+     837645.197
+    ],
+    [
+     0.5287,
+     0.933516,
+     821466.982
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "F2_72label_reference": {
+   "train": [
+    "NW 40号西角",
+    "SW 160号先端",
+    "SE72文字位置v25(除外)"
+   ],
+   "rotation_deg": 29.378,
+   "scale": 1.03901,
+   "translation": [
+    837641.63,
+    821465.12
+   ],
+   "matrix_orig_to_grid_3x3": [
+    [
+     0.905397,
+     -0.509708,
+     837641.626
+    ],
+    [
+     0.509708,
+     0.905397,
+     821465.12
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "G2_2pt_NW_SW_SEexcluded": {
+   "train": [
+    "NW 40号西角",
+    "SW 160号先端"
+   ],
+   "rotation_deg": 28.003,
+   "scale": 1.03263,
+   "translation": [
+    837642.04,
+    821462.1
+   ],
+   "matrix_orig_to_grid_3x3": [
+    [
+     0.91174,
+     -0.484833,
+     837642.04
+    ],
+    [
+     0.484833,
+     0.91174,
+     821462.101
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "G3_primary_NW_SW_SE72apex": {
+   "train": [
+    "NW 40号西角",
+    "SW 160号先端",
+    "SE 72号尖端(目視修正)"
+   ],
+   "rotation_deg": 29.671,
+   "scale": 1.049,
+   "translation": [
+    837642.47,
+    821466.17
+   ],
+   "matrix_orig_to_grid_3x3": [
+    [
+     0.911461,
+     -0.51927,
+     837642.469
+    ],
+    [
+     0.51927,
+     0.911461,
+     821466.166
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "G5_diagnostic_incl_east_not_adopted": {
+   "train": [
+    "NW 40号西角",
+    "SW 160号先端",
+    "SE 72号尖端(目視修正)",
+    "E-NE63 北列東端63号北角",
+    "E-TIP1 1号東角(目視修正)"
+   ],
+   "rotation_deg": 29.019,
+   "scale": 1.0627,
+   "translation": [
+    837646.65,
+    821465.4
+   ],
+   "matrix_orig_to_grid_3x3": [
+    [
+     0.929291,
+     -0.515517,
+     837646.648
+    ],
+    [
+     0.515517,
+     0.929291,
+     821465.402
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  }
+ },
+ "control_points": [
+  {
+   "name": "NW 40号西角",
+   "survey_grid": [
+    837515.7,
+    821475.1
+   ],
+   "model_v3": [
+    -104.4,
+    55.4
+   ],
+   "model_orig": [
+    -102.11,
+    68.56
+   ],
+   "role_v26": "train",
+   "identification": "v23継続［推定］。モデル側=KWC_BLD_S002_0_F9頂点。測量図40号北辺西寄り（真のNW角は約2m西の可能性、未修正）",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 2.81,
+     "dx_m": -2.07,
+     "dy_m": 1.89
+    },
+    "F2_72label_reference": {
+     "residual_m": 1.47,
+     "dx_m": -1.47,
+     "dy_m": 0.04
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 0.0,
+     "dx_m": 0.0,
+     "dy_m": -0.0
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 1.97,
+     "dx_m": -1.9,
+     "dy_m": 0.53
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 1.55,
+     "dx_m": 0.71,
+     "dy_m": 1.37
+    }
+   }
+  },
+  {
+   "name": "SW 160号先端",
+   "survey_grid": [
+    837578.2,
+    821362.3
+   ],
+   "model_v3": [
+    -102.2,
+    -45.5
+   ],
+   "model_orig": [
+    -99.96,
+    -56.31
+   ],
+   "role_v26": "train",
+   "identification": "v23継続［推定］。モデル側=KWC_BLD_174_F10頂点（南面チェーンseq1、番地推定160）。測量図160号南角付近と一致",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 3.53,
+     "dx_m": 3.45,
+     "dy_m": -0.73
+    },
+    "F2_72label_reference": {
+     "residual_m": 1.85,
+     "dx_m": 1.62,
+     "dy_m": 0.89
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 0.0,
+     "dx_m": 0.0,
+     "dy_m": -0.0
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 2.48,
+     "dx_m": 2.4,
+     "dy_m": 0.64
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 4.64,
+     "dx_m": 4.58,
+     "dy_m": -0.75
+    }
+   }
+  },
+  {
+   "name": "SE 72号尖端(目視修正)",
+   "survey_grid": [
+    837768.5,
+    821444.7
+   ],
+   "model_v3": [
+    95.39,
+    -63.02
+   ],
+   "model_orig": [
+    93.3,
+    -77.99
+   ],
+   "role_v26": "train",
+   "identification": "龍津道72号尖端の東頂点、目視採録±1.5m［推定］。モデル側=KWC_BLD_191_F10南東頂点（南面チェーンseq22終端、番地推定72）。南列偶数160→72の終端同士の対応［推定］。棟=区画の同一性は未確定",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 5.17,
+     "dx_m": 5.03,
+     "dy_m": -1.19
+    },
+    "F2_72label_reference": {
+     "residual_m": 3.74,
+     "dx_m": -2.65,
+     "dy_m": -2.63
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 9.19,
+     "dx_m": -3.58,
+     "dy_m": -8.47
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 1.27,
+     "dx_m": -0.49,
+     "dy_m": -1.17
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 6.25,
+     "dx_m": 5.06,
+     "dy_m": -3.67
+    }
+   }
+  },
+  {
+   "name": "SE v23座標(除外)",
+   "survey_grid": [
+    837774.9,
+    821444.7
+   ],
+   "model_v3": [
+    95.4,
+    -63.0
+   ],
+   "model_orig": [
+    93.31,
+    -77.96
+   ],
+   "role_v26": "excluded_erroneous_coordinate",
+   "identification": "［確定:目視］建物角ではない。1号区画南の道路空間内、72号尖端の6.4m東・1号東角の9.7m南西。座標誤読として訓練から除外",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 1.8,
+     "dx_m": -1.38,
+     "dy_m": -1.16
+    },
+    "F2_72label_reference": {
+     "residual_m": 9.42,
+     "dx_m": -9.05,
+     "dy_m": -2.61
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 13.08,
+     "dx_m": -9.99,
+     "dy_m": -8.44
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 6.99,
+     "dx_m": -6.9,
+     "dy_m": -1.14
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 3.89,
+     "dx_m": -1.35,
+     "dy_m": -3.64
+    }
+   }
+  },
+  {
+   "name": "SE72文字位置v25(除外)",
+   "survey_grid": [
+    837766,
+    821443
+   ],
+   "model_v3": [
+    95.39,
+    -63.02
+   ],
+   "model_orig": [
+    93.3,
+    -77.99
+   ],
+   "role_v26": "excluded_not_a_vertex",
+   "identification": "72号区画内部の文字付近で尖端頂点ではない（尖端まで約3.0m）。F2の入力であり、頂点として使わない",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 7.54,
+     "dx_m": 7.53,
+     "dy_m": 0.51
+    },
+    "F2_72label_reference": {
+     "residual_m": 0.95,
+     "dx_m": -0.15,
+     "dy_m": -0.93
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 6.85,
+     "dx_m": -1.08,
+     "dy_m": -6.77
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 2.08,
+     "dx_m": 2.01,
+     "dy_m": 0.53
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 7.81,
+     "dx_m": 7.56,
+     "dy_m": -1.97
+    }
+   }
+  },
+  {
+   "name": "東頭村道24号(K1)重心相当",
+   "survey_grid": [
+    837606.7,
+    821501.9
+   ],
+   "model_v3": [
+    -10,
+    32
+   ],
+   "model_orig": [
+    -9.78,
+    39.6
+   ],
+   "role_v26": "holdout",
+   "identification": "重心相当、角ではない［推定］",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 8.99,
+     "dx_m": 8.43,
+     "dy_m": -3.12
+    },
+    "F2_72label_reference": {
+     "residual_m": 8.34,
+     "dx_m": 5.89,
+     "dy_m": -5.91
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 11.11,
+     "dx_m": 7.22,
+     "dy_m": -8.44
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 7.86,
+     "dx_m": 6.29,
+     "dy_m": -4.72
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 11.47,
+     "dx_m": 10.44,
+     "dy_m": -4.74
+    }
+   }
+  },
+  {
+   "name": "E-NE63 北列東端63号北角",
+   "survey_grid": [
+    837694,
+    821568
+   ],
+   "model_v3": [
+    88.81,
+    55.44
+   ],
+   "model_orig": [
+    86.86,
+    68.61
+   ],
+   "role_v26": "holdout_east",
+   "identification": "北列東端同士の対応［推定］、棟同一性は未確定",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 9.8,
+     "dx_m": -3.99,
+     "dy_m": 8.95
+    },
+    "F2_72label_reference": {
+     "residual_m": 9.38,
+     "dx_m": -8.7,
+     "dy_m": 3.51
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 6.15,
+     "dx_m": -6.03,
+     "dy_m": -1.23
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 9.87,
+     "dx_m": -7.98,
+     "dy_m": 5.81
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 6.27,
+     "dx_m": -2.0,
+     "dy_m": 5.94
+    }
+   }
+  },
+  {
+   "name": "E-TIP1 龍城道1号東端角(v25座標)",
+   "survey_grid": [
+    837778,
+    821452
+   ],
+   "model_v3": [
+    97.42,
+    -55.57
+   ],
+   "model_orig": [
+    95.29,
+    -68.77
+   ],
+   "role_v26": "holdout_east",
+   "identification": "モデル側=KWC_BLD_164_F11東頂点（191の北隣、東列終端・番地推定1）［推定］",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 7.58,
+     "dx_m": -7.49,
+     "dy_m": 1.16
+    },
+    "F2_72label_reference": {
+     "residual_m": 15.06,
+     "dx_m": -15.05,
+     "dy_m": -0.57
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 16.99,
+     "dx_m": -15.74,
+     "dy_m": -6.4
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 13.01,
+     "dx_m": -12.97,
+     "dy_m": 0.97
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 7.48,
+     "dx_m": -7.35,
+     "dy_m": -1.38
+    }
+   }
+  },
+  {
+   "name": "E-TIP1 1号東角(目視修正)",
+   "survey_grid": [
+    837779,
+    821453.5
+   ],
+   "model_v3": [
+    97.42,
+    -55.57
+   ],
+   "model_orig": [
+    95.29,
+    -68.77
+   ],
+   "role_v26": "holdout_east_eye",
+   "identification": "1号区画東角の目視採録±1.5m［推定］。v25座標とは1.8m差",
+   "residuals_m": {
+    "F0_v23train3_reference": {
+     "residual_m": 8.5,
+     "dx_m": -8.49,
+     "dy_m": -0.34
+    },
+    "F2_72label_reference": {
+     "residual_m": 16.18,
+     "dx_m": -16.05,
+     "dy_m": -2.07
+    },
+    "G2_2pt_NW_SW_SEexcluded": {
+     "residual_m": 18.51,
+     "dx_m": -16.74,
+     "dy_m": -7.9
+    },
+    "G3_primary_NW_SW_SE72apex": {
+     "residual_m": 13.98,
+     "dx_m": -13.97,
+     "dy_m": -0.53
+    },
+    "G5_diagnostic_incl_east_not_adopted": {
+     "residual_m": 8.84,
+     "dx_m": -8.35,
+     "dy_m": -2.88
+    }
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "name": "SE v23座標(837774.9,821444.7)",
+   "reason": "建物角でない誤読座標［確定:目視］"
+  },
+  {
+   "name": "SE72文字位置v25(837766,821443)",
+   "reason": "区画内部の文字位置で頂点でない［確定:目視］"
+  },
+  {
+   "name": "NE Garden/Shr・School・天后廟・南門・E-MID",
+   "reason": "v25から継続除外（モデル側対応物未同定）［不明］"
+  }
+ ],
+ "next": "東辺形状不一致（TIP1残差約14m）は区画単位の棟親変換・台形平面リテイク側で扱う。SE点はG3訓練点として維持するが、目視採録±1.5mの不確かさと棟=区画同一性［不明］を保持する"
+}
