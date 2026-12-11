@@ -91,7 +91,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
     <input id="yearTo" inputmode="numeric" placeholder="終了年">
     <button class="btn dark wide" id="clearBtn">絞込解除</button>
   </section>
-  <section class="fulltext-box"><div class="eyebrow">FULL TEXT SEARCH</div><div class="fulltext-row"><input id="fulltextQuery" placeholder="翻刻本文を全文検索　例：地震、借金、龍馬"><button class="btn dark" id="fulltextBtn">本文検索</button></div><div class="fulltext-status" id="fulltextStatus">独自収録の公開翻刻は即時検索。通常コーパス3,657件は「みん翻検索」の公開JSON APIをこの欄から直接検索します。端末内索引は任意のバックアップです。</div><div class="corpus-sync"><button class="btn" id="corpusSyncBtn">端末内索引を作る（任意）</button><button class="btn" id="corpusStopBtn" hidden>停止</button><progress id="corpusProgress" max="1" value="0"></progress><span id="corpusSyncStatus">カタログ読込中</span></div><div class="fulltext-results" id="fulltextResults"></div></section>
+  <section class="fulltext-box"><div class="eyebrow">FULL TEXT SEARCH</div><div class="fulltext-row"><input id="fulltextQuery" placeholder="翻刻本文を全文検索　例：地震、借金、龍馬"><button class="btn dark" id="fulltextBtn">本文検索</button></div><div class="fulltext-status" id="fulltextStatus">独自収録の公開翻刻は即時検索。通常コーパス<span id="corpusCount">（カタログ読込中）</span>は「みん翻検索」の公開JSON APIをこの欄から直接検索します。端末内索引は任意のバックアップです。</div><div class="corpus-sync"><button class="btn" id="corpusSyncBtn">端末内索引を作る（任意）</button><button class="btn" id="corpusStopBtn" hidden>停止</button><progress id="corpusProgress" max="1" value="0"></progress><span id="corpusSyncStatus">カタログ読込中</span></div><div class="fulltext-results" id="fulltextResults"></div></section>
   <div class="library-head"><h2>読める資料</h2><div class="count" id="count"></div></div>
   <section class="grid" id="grid"></section>
   <section class="about">
@@ -906,7 +906,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
       if(!key||localIds.has(key)||seen.has(key))return;
       seen.add(key);out.push(d);
     });
-    remoteDocs=out;remoteLoaded=true;fillFilters();renderStats();render();refreshCorpusStatus();return out;
+    remoteDocs=out;remoteLoaded=true;var cc=document.getElementById("corpusCount");if(cc)cc.textContent=out.length.toLocaleString("ja-JP")+"件";fillFilters();renderStats();render();refreshCorpusStatus();return out;
   }
   function loadRemoteCatalogLegacy(projects){
     remoteCatalogVersion="legacy-v3";
@@ -1020,7 +1020,8 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
   document.getElementById("fulltextQuery").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();runFulltextSearch(e.target.value)}};
   document.getElementById("corpusSyncBtn").onclick=function(){
     if(corpusIndexed>=remoteDocs.length&&remoteDocs.length){startCorpusSync();return}
-    if(!window.confirm("端末内索引は通常コーパス最大75,519頁の公開txtを順次取得します。通信量と保存容量を使います。オフライン用に作成しますか？"))return;
+    var totalPages=remoteDocs.reduce(function(s,d){return s+(Number(d.pageCount)||0)},0);
+    if(!window.confirm("端末内索引は通常コーパス最大"+totalPages.toLocaleString("ja-JP")+"頁の公開txtを順次取得します。通信量と保存容量を使います。オフライン用に作成しますか？"))return;
     startCorpusSync();
   };
   document.getElementById("corpusStopBtn").onclick=function(){stopCorpusSync()};

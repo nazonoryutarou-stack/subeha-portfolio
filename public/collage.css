@@ -130,7 +130,7 @@ figcaption{font:9px var(--sans);letter-spacing:.12em;line-height:1.55;color:#675
 .branch-next small,.branch-prev small{font:10px var(--sans);letter-spacing:.18em}
 .branch-next strong,.branch-prev strong{font-size:clamp(18px,2.2vw,27px);line-height:1.5}
 .branch-end{font-size:16px;color:var(--soft)}
-.endmatter{border-top:1px solid var(--ink);margin-top:10px;padding:34px clamp(20px,4vw,60px);display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;font:11px var(--sans);letter-spacing:.18em}
+.endmatter{border-top:1px solid var(--ink);margin-top:10px;padding:34px clamp(20px,4vw,60px) calc(34px + 72px);/* reserve for fixed .cinema-master */display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;font:11px var(--sans);letter-spacing:.18em}
 .utility-panel[hidden]{display:none}
 .utility-panel{position:fixed;inset:0;z-index:60;overflow:auto;background:rgba(238,233,223,.98);padding:32px clamp(20px,7vw,100px) 80px}
 .utility-inner{max-width:1100px;margin:auto}
@@ -225,7 +225,7 @@ figcaption{font:9px var(--sans);letter-spacing:.12em;line-height:1.55;color:#675
  .branch-label{font-size:9px}
  .branch-links{grid-template-columns:1fr;gap:10px}
  .branch-next,.branch-prev{padding:19px;min-height:105px}
- .endmatter{padding:28px 20px;font-size:9px}
+ .endmatter{padding:28px 20px calc(28px + 72px);font-size:9px}
  .utility-panel{padding:18px 20px 50px}
  .utility-head{font-size:18px}
  .utility-head small{display:none}

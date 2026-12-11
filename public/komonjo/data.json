@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-09-30T17:41:00+09:00",
+  "updatedAt": "2026-12-12T01:24:33+09:00",
   "title": "古文書文庫 β",
   "description": "翻刻本文を取得でき、出典と利用条件を確認できる資料だけ公開する古文書デジタル文庫。",
   "policy": {
@@ -208,23 +208,23 @@
     }
   ],
   "transcriptionBuild": {
-    "embedded": 0,
-    "missing": 20,
-    "total": 20,
-    "note": "現時点では20点すべて未翻刻。過去の失敗OCRとsource-live表示は撤回。"
+    "embedded": 7,
+    "missing": 0,
+    "total": 7,
+    "note": "独自収録のみ。公開は2点、未公開（AI草稿等）は5点。"
   },
   "transcriptionCoverage": {
     "sourceOrVerified": 2,
     "machineDraft": 5,
-    "missing": 13,
-    "total": 20,
-    "note": "Actions不使用。本文はdata.jsonへ直接保存。"
+    "missing": 0,
+    "total": 7,
+    "note": "独自収録のみ。みんなで翻刻由来は counts.catalog を参照。"
   },
   "publicationPolicy": "固定収録した翻刻に加え、みんなで翻刻V3の全プロジェクトから progress=size の全文翻刻済み資料を自動で棚へ追加する。本文はサイト内でページ単位に直接読む。",
   "publication": {
-    "publicReadable": 22,
-    "backlog": 18,
-    "total": 40,
+    "publicReadable": 3659,
+    "backlog": 5,
+    "total": 3664,
     "lastImport": {
       "source": "みんなで翻刻 V3",
       "added": 20,
@@ -358,5 +358,40 @@
       "scope": "通常コーパスに存在するentry IDだけ結果表示",
       "fallback": "端末内IndexedDB索引 → 公開検索ページ"
     }
+  },
+  "counts": {
+    "generatedBy": "tools/komonjo/generate_meta.py",
+    "catalog": {
+      "records": 3657,
+      "uniqueIds": 3657,
+      "duplicateIds": 0,
+      "duplicateManifestUrls": 0,
+      "missingRequiredFields": 0,
+      "totalPages": 75519,
+      "projectsScanned": 71,
+      "projectsWithDocuments": 39,
+      "textEmbedded": 0,
+      "textExternalOnDemand": 3657,
+      "textFetchVerified": null
+    },
+    "local": {
+      "records": 7,
+      "publicReadable": 2,
+      "publicWithTranscription": 2,
+      "unpublished": 5,
+      "missingTranscription": 0,
+      "byTranscriptionStatus": {
+        "ai-draft": 5,
+        "source": 1,
+        "source-normalized": 1
+      }
+    },
+    "searchIndex": {
+      "records": 2,
+      "matchesLocalPublic": true
+    },
+    "overlapLocalCatalog": 0,
+    "publicTotal": 3659,
+    "collectedTotal": 3664
   }
 }

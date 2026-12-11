@@ -16,5 +16,9 @@
     "remote-08.json",
     "remote-09.json",
     "remote-10-curated.json"
-  ]
+  ],
+  "projectCountWithDocuments": 39,
+  "totalPages": 75519,
+  "duplicateIds": 0,
+  "missingRequiredFields": 0
 }

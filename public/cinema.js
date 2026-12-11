@@ -404,7 +404,7 @@ function start(){
  if(paragraphs.length!==config.length)return;
  if(!config.every((sc,i)=>paragraphs[i].querySelector(".copy")?.textContent.includes(sc[1])))return;
  story.classList.add("cinema-enhanced");
- master.hidden=false;
+ master.hidden=false;queueDock();
  master.textContent=document.documentElement.classList.contains("cinema-still")?"演出を再開":"演出を止める";
  master.setAttribute("aria-pressed",String(document.documentElement.classList.contains("cinema-still")));
  showCurtain(chapter);
@@ -460,6 +460,21 @@ function updateScroll(){
  }
 }
 function onScroll(){if(!scrollFrame&&!reduced())scrollFrame=requestAnimationFrame(updateScroll);}
+/* Keep the fixed master button clear of the footer: as .endmatter enters
+   the viewport, dock the button just above it instead of overlaying its
+   links. It stays visible/clickable; collage.css reserves footer space. */
+const endmatter=document.querySelector(".endmatter");
+let dockFrame=0;
+function dockMaster(){
+ dockFrame=0;
+ if(!endmatter||master.hidden){master.style.bottom="";return;}
+ const overlap=innerHeight-endmatter.getBoundingClientRect().top;
+ master.style.bottom=overlap>0
+  ?Math.min(Math.max(16,Math.ceil(overlap)+12),Math.max(16,innerHeight-64))+"px":"";
+}
+function queueDock(){if(!dockFrame)dockFrame=requestAnimationFrame(dockMaster);}
+window.addEventListener("scroll",queueDock,{passive:true});
+window.addEventListener("resize",queueDock,{passive:true});
 master.addEventListener("click",()=>{
  const still=document.documentElement.classList.toggle("cinema-still");
  master.textContent=still?"演出を再開":"演出を止める";
