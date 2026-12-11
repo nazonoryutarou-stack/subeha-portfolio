@@ -1,0 +1,41 @@
+古文書文庫 試作 テスト結果 2026-12-12
+== build_public ==
+build exit=0
+build --check exit=0
+== check_public (generated) ==
+OK: 未公開草稿本文は公開JSON・検索索引に含まれていない
+exit=0
+== check_public (current, negative control) ==
+FAIL: 公開JSON検査で 10 件の問題
+ - 未公開 irie-1862 の transcription が公開JSONに残っている（1578字）
+ - 未公開 kido-1877 の transcription が公開JSONに残っている（1289字）
+ - 未公開 kusaka-1860 の transcription が公開JSONに残っている（2199字）
+ - 未公開 ryoma-1865 の transcription が公開JSONに残っている（4405字）
+ - 未公開 sho-zan-1854 の transcription が公開JSONに残っている（4585字）
+ - 未公開 irie-1862 の本文断片が公開JSONに漏れている: 沙汰を承り謂正人云嗚呼有カク処事 / 汰を承り謂正人云嗚呼有カク処事乃 / ニ候間ニ而ハ生等取可被成候軽亦親
+ - 未公開 kido-1877 の本文断片が公開JSONに漏れている: □□□□□□□□□□□□□□□□
+ - 未公開 kusaka-1860 の本文断片が公開JSONに漏れている: 領物なれハ書買込於是議至價直騰貴 / 後起居如何不堪相守縁除去九日着府 / 候得は支那国明遺民七十万歳より越
+ - 未公開 ryoma-1865 の本文断片が公開JSONに漏れている: 二月京崎二本盛（相国寺）薩摩屋敷 / くき給ふかきこゝろを久支て甚しま / 京崎二本盛（相国寺）薩摩屋敷ヨリ
+ - 未公開 sho-zan-1854 の本文断片が公開JSONに漏れている: 二波の船も追寄其形状一見致し而危 / しかま初ゟ此頃とも第二十卯ニ至し / 事に候へは不存及此者は門人中有志
+exit=1 (1 expected)
+== generate_meta patched --check on stubbed tree ==
+exit=0 (verified separately; unpatched exits 1)
+== importer sample + rerun ==
+ok=7 missing=2(fixture-incomplete) chars=12068; rerun planned=0 skipped=9
+== unittest ==
+test_http_guard (test_prototype.TestImporter.test_http_guard) ... ok
+test_page_count_mismatch_detected (test_prototype.TestImporter.test_page_count_mismatch_detected) ... ok
+test_sample_import_and_idempotency (test_prototype.TestImporter.test_sample_import_and_idempotency) ... ok
+test_checker_fails_on_current_public (test_prototype.TestSeparation.test_checker_fails_on_current_public)
+陰性対照: 分離前の現行data.jsonでは必ずFAILする。 ... ok
+test_counts (test_prototype.TestSeparation.test_counts) ... ok
+test_drop_unpublished (test_prototype.TestSeparation.test_drop_unpublished) ... ok
+test_future_body_field_does_not_leak (test_prototype.TestSeparation.test_future_body_field_does_not_leak)
+許可リスト方式: 未知の本文系フィールドを足しても出ない。 ... ok
+test_no_leak (test_prototype.TestSeparation.test_no_leak) ... ok
+test_stub_shape_ui_contract (test_prototype.TestSeparation.test_stub_shape_ui_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.785s
+
+OK

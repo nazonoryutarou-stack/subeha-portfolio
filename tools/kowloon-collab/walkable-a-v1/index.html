@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>九龍城寨 北部廊下・最小歩行区間A（ローカル試作）</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:sans-serif;color:#eee}
+  #c{position:fixed;inset:0;touch-action:none}
+  .panel{position:fixed;background:rgba(10,10,12,.78);border:1px solid #555;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;z-index:5}
+  #hud{top:8px;left:8px;max-width:min(430px,86vw)}
+  #hud b{font-size:15px}
+  #perf{top:8px;right:8px;text-align:right;font-variant-numeric:tabular-nums;min-width:150px}
+  #info{left:8px;bottom:8px;max-width:min(460px,86vw);display:none}
+  #controls{right:8px;bottom:8px}
+  #controls button,#controls label{display:block;margin:4px 0;font-size:13px}
+  button{background:#2a2f36;color:#eee;border:1px solid #777;border-radius:6px;padding:6px 10px;cursor:pointer}
+  #map{position:fixed;right:8px;top:150px;z-index:5;background:rgba(10,10,12,.78);border:1px solid #555;border-radius:8px}
+  #stick{position:fixed;left:26px;bottom:90px;width:110px;height:110px;border:2px solid rgba(255,255,255,.4);border-radius:50%;z-index:6;display:none}
+  #stickKnob{position:absolute;left:35px;top:35px;width:40px;height:40px;background:rgba(255,255,255,.45);border-radius:50%}
+  .warn{color:#ffd27a}.unk{color:#ff9ae2}
+  @media (pointer:coarse){#stick{display:block}#map{display:none}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="panel">
+  <b>九龍城寨 北部廊下・最小歩行区間A（ローカル試作 v1）</b><br>
+  東頭村道入口 → K1 → X → K2（4階相当・道路同レベル廊下）。<span class="warn">全域完成ではありません。</span><br>
+  接続の存在は1993年調査に記載［確定］。開口位置・廊下中心線・入口は<span class="warn">推定配置</span>、
+  候補床差1.375mはモデル仮定（地盤推定差）由来で、歴史的段差とは称しません［実態不明］。<br>
+  操作: WASD/矢印＋ドラッグ視点（スマホ: 左スティック＋右ドラッグ）。歩行1.2m/s・眼高1.6m。
+</div>
+<div id="perf" class="panel">読込中…</div>
+<canvas id="map" width="170" height="190"></canvas>
+<div id="info" class="panel"></div>
+<div id="controls" class="panel">
+  <label><input type="checkbox" id="tglEst" checked> 推定レイヤー表示</label>
+  <label><input type="checkbox" id="tglUnk"> 接触帯＝開口探索域［不明］表示</label>
+  <label><input type="checkbox" id="tglCtx" checked> 周辺外観（外観のみ区域）</label>
+  <label><input type="checkbox" id="tglEvidence"> 証拠モード色分け</label>
+  <button id="btnAuto">自動歩行（入口→K2終点）</button>
+  <button id="btnReset">開始地点へ戻る</button>
+</div>
+<div id="stick"><div id="stickKnob"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const t0 = performance.now();
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9db4c4);
+scene.fog = new THREE.Fog(0x9db4c4, 60, 160);
+const camera = new THREE.PerspectiveCamera(68, 1, 0.05, 400);
+scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x554a3a, 1.15));
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.2);
+sun.position.set(30, 80, -40); scene.add(sun);
+// 廊下内照明（演出。史実の主張ではない）
+for (const [x,y,z] of [[-11.2,32,20.9],[-11.2,25,20.9],[-14,19.74,19.5],[-21,19.74,19.5],[-26.5,19.74,19.5]]) {
+  const p = new THREE.PointLight(0xffe6b8, 14, 9, 1.8);
+  p.position.set(x, z, -y); scene.add(p);
+}
+
+// ---- 歩行可能区域（Blender座標 x=東,y=北,z=上。矩形＋床高）----
+const K1F = 18.825, XF = 17.45;
+const RECTS = [
+  {x0:-19.0,x1:-3.5, y0:39.9,y1:47.4, z:K1F, name:'東頭村道デッキ［形状は推定］'},
+  {x0:-12.0,x1:-10.4,y0:22.55,y1:40.2, z:K1F, name:'K1廊下'},
+  {x0:-12.0,x1:-10.4,y0:20.95,y1:23.05, z0:XF, z1:K1F, ramp:'y', ry0:21.2, ry1:22.8, name:'段差表現部［実態不明］'},
+  {x0:-12.0,x1:-10.4,y0:18.8,y1:21.45,z:XF, name:'接続部'},
+  {x0:-27.7,x1:-10.4,y0:18.94,y1:20.54,z:XF, name:'X→K2廊下'},
+];
+const R = 0.3; // 衝突カプセル半径
+function floorAt(x, y){
+  let best = null;
+  for (const r of RECTS){
+    if (x < r.x0+R*0.4 || x > r.x1-R*0.4 || y < r.y0+R*0.4 || y > r.y1-R*0.4) continue;
+    // 狭い廊下(1.6m)では半径分を完全には引けないため 0.4R(=0.12m) で判定し壁めり込みを抑える
+    if (r.ramp === 'y'){
+      // 段差表現部は重なる平坦矩形より優先する。旧実装（現在高に最も近い矩形を選択）は
+      // 往路y≈22.67・復路y≈21.33で床高が約0.11m跳ぶ不連続があった（2026-12-12実測）。
+      // ランプ式は両端で平坦部と連続するため、優先すれば跳びが消える。
+      return r.z0 + (r.z1-r.z0) *
+        THREE.MathUtils.clamp((y - r.ry0)/(r.ry1-r.ry0), 0, 1);
+    }
+    if (best === null || Math.abs(r.z-player.z) < Math.abs(best-player.z)) best = r.z;
+  }
+  return best;
+}
+const START = {x:-11.2, y:44.5, z:K1F, yaw:Math.PI}; // yaw: 北向き=0、南向き=PI（Blender平面）
+const player = {...START};
+let pitch = -0.03;
+const keys = {};
+addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
+addEventListener('keyup',   e => keys[e.key.toLowerCase()] = false);
+
+// ドラッグ視点
+let dragging = null;
+canvas.addEventListener('pointerdown', e => { if (e.pointerType==='touch' && e.clientX < innerWidth/2) return;
+  dragging = {x:e.clientX, y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (!dragging) return;
+  player.yaw -= (e.clientX-dragging.x)*0.004;
+  pitch = THREE.MathUtils.clamp(pitch-(e.clientY-dragging.y)*0.004, -1.2, 1.2);
+  dragging = {x:e.clientX, y:e.clientY}; auto = null; });
+canvas.addEventListener('pointerup', () => dragging = null);
+
+// バーチャルスティック
+const stickVec = {x:0, y:0};
+const stick = document.getElementById('stick'), knob = document.getElementById('stickKnob');
+stick.addEventListener('pointerdown', e => stick.setPointerCapture(e.pointerId));
+stick.addEventListener('pointermove', e => { if (!e.buttons) return;
+  const r = stick.getBoundingClientRect();
+  let dx = (e.clientX-r.left-55)/45, dy = (e.clientY-r.top-55)/45;
+  const m = Math.hypot(dx,dy); if (m>1){dx/=m;dy/=m;}
+  stickVec.x = dx; stickVec.y = dy;
+  knob.style.left = (35+dx*32)+'px'; knob.style.top = (35+dy*32)+'px'; auto = null; });
+const stickEnd = () => { stickVec.x = stickVec.y = 0; knob.style.left='35px'; knob.style.top='35px'; };
+stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
+
+// 自動歩行（タップ移動の代替）
+const ROUTE = [[-11.2,44.5],[-11.2,40.5],[-11.2,30],[-11.2,23.4],[-11.2,21.6],[-11.2,19.74],[-17,19.74],[-23,19.74],[-27.2,19.74]];
+let auto = null;
+document.getElementById('btnAuto').onclick = () => { Object.assign(player, START); pitch=-0.03; auto = 0; };
+document.getElementById('btnReset').onclick = () => { Object.assign(player, START); pitch=-0.03; auto = null; };
+
+// 解説札
+const NOTES = [
+  {x:-11.2,y:41.5,r:3.2,t:'<b>入口［推定配置］</b> 東頭村道と同標高の廊下が4階相当で北部14棟を結ぶことは1993年調査に記載［確定］。入口の実位置は不明（北面写真の採録未了）。'},
+  {x:-11.2,y:30,r:4,t:'<b>K1（聯興樓一期・東頭村道24号、13階53戸）</b> 廊下が5・7・9・11・13階向けであることは図面記載［確定］。この4階相当廊下の中心線・幅・扉位置は推定。住戸内部は未再現。'},
+  {x:-11.2,y:22,r:2.6,t:'<b>K1→X接続</b> 接続の存在は記載［確定］、開口位置は接触帯（長さ10.03m）内の推定。候補床差1.375mは地盤推定差そのもので、段差か斜路か階の数え方の差か不明。ここでは5段の段差として表現［推定表現］。'},
+  {x:-18,y:19.74,r:2.6,t:'<b>X→K2接続</b> 接続の存在は記載［確定］、開口位置は接触帯（長さ3.62m）内の推定。候補床高の一致は同一地盤推定を与えた構成上の一致で、実測の裏付けではない。'},
+  {x:-26.5,y:19.74,r:2.8,t:'<b>K2（聯興樓二期、15階53戸）終点</b> 試作の打ち切り点。K2以遠・1階貫通路は未再現区域。折り返して戻ってください。'},
+];
+const infoEl = document.getElementById('info');
+
+// ---- GLB読込とレイヤー切替 ----
+const layers = {L0:[], L1:[], L2:[], L3:[]};
+const origMat = new Map();
+let loadMs = null, glbBytes = null;
+fetch('stats.json').then(r=>r.json()).then(s=>{ glbBytes = s.glb_bytes; }).catch(()=>{});
+new GLTFLoader().load('segment-a.glb', g => {
+  scene.add(g.scene);
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const layer = o.name.slice(0,2);
+    if (layers[layer]) layers[layer].push(o);
+    origMat.set(o, o.material);
+  });
+  applyToggles();
+  loadMs = performance.now() - t0;
+}, undefined, e => { document.getElementById('perf').textContent = 'GLB読込失敗: '+e.message; });
+
+const evColors = {L0:0x8a8f96, L1:0x3f9e6b, L2:0xe08a2e, L3:0xe04fd0};
+function applyToggles(){
+  const est = document.getElementById('tglEst').checked;
+  const unk = document.getElementById('tglUnk').checked;
+  const ctx = document.getElementById('tglCtx').checked;
+  const ev  = document.getElementById('tglEvidence').checked;
+  for (const o of layers.L0) o.visible = ctx;
+  for (const o of layers.L2) o.visible = est;
+  for (const o of layers.L3) o.visible = unk;
+  for (const [layer, objs] of Object.entries(layers))
+    for (const o of objs)
+      o.material = ev ? new THREE.MeshStandardMaterial({color:evColors[layer],
+        transparent: layer==='L3', opacity: layer==='L3'?0.55:1, roughness:0.9})
+        : origMat.get(o);
+}
+for (const id of ['tglEst','tglUnk','tglCtx','tglEvidence'])
+  document.getElementById(id).addEventListener('change', applyToggles);
+
+// ---- 小地図 ----
+const map = document.getElementById('map').getContext('2d');
+function drawMap(){
+  map.clearRect(0,0,170,190); map.fillStyle='#ddd'; map.font='11px sans-serif';
+  map.fillText('N ↑  小地図（歩行区域）', 8, 14);
+  const sx = x => (x+30)*3.6+8, sy = y => 178-(y-16)*3.6;
+  map.strokeStyle='#666'; map.strokeRect(sx(-18.1),sy(39.7),13*3.6,17.4*3.6); // K1外形目安
+  map.fillStyle='rgba(224,138,46,.85)';
+  for (const r of RECTS) map.fillRect(sx(r.x0), sy(r.y1), (r.x1-r.x0)*3.6, (r.y1-r.y0)*3.6);
+  map.fillStyle='#fff'; map.beginPath(); map.arc(sx(player.x), sy(player.y), 4, 0, 7); map.fill();
+  map.strokeStyle='#fff'; map.beginPath(); map.moveTo(sx(player.x),sy(player.y));
+  map.lineTo(sx(player.x)+Math.sin(player.yaw)*12, sy(player.y)-Math.cos(player.yaw)*12); map.stroke();
+}
+
+// ---- メインループ＋fps測定 ----
+const perfEl = document.getElementById('perf');
+let frames = [], last = performance.now(), fpsShown = 0;
+function resize(){
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function step(now){
+  requestAnimationFrame(step);
+  const dt = Math.min((now-last)/1000, 0.05); const frameMs = now-last; last = now;
+  frames.push(frameMs); if (frames.length > 240) frames.shift();
+
+  // 移動入力
+  let fwd = 0, side = 0;
+  if (keys['w']||keys['arrowup']) fwd += 1;
+  if (keys['s']||keys['arrowdown']) fwd -= 1;
+  if (keys['a']||keys['arrowleft']) side -= 1;
+  if (keys['d']||keys['arrowright']) side += 1;
+  fwd += -stickVec.y; side += stickVec.x;
+  if (auto !== null && auto < ROUTE.length){
+    const [tx,ty] = ROUTE[auto];
+    const dx = tx-player.x, dy = ty-player.y, d = Math.hypot(dx,dy);
+    if (d < 0.25) auto++;
+    else {
+      const targetYaw = Math.atan2(dx, dy);
+      let dyaw = targetYaw - player.yaw;
+      while (dyaw > Math.PI) dyaw -= 2*Math.PI;
+      while (dyaw < -Math.PI) dyaw += 2*Math.PI;
+      player.yaw += THREE.MathUtils.clamp(dyaw, -2.2*dt, 2.2*dt);
+      fwd = 1; side = 0;
+    }
+    if (auto >= ROUTE.length) auto = null;
+  }
+  const m = Math.hypot(fwd, side);
+  if (m > 0.01){
+    const sp = 1.2 * dt / Math.max(m,1);
+    const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
+    const dx = (sin*fwd + cos*side)*sp, dy = (cos*fwd - sin*side)*sp;
+    // 軸別に判定して壁沿いに滑れるようにする
+    let z = floorAt(player.x+dx, player.y);
+    if (z !== null){ player.x += dx; player.z = z; }
+    z = floorAt(player.x, player.y+dy);
+    if (z !== null){ player.y += dy; player.z = z; }
+  }
+  const eye = player.z + 1.6;
+  camera.position.set(player.x, eye, -player.y);
+  const dir = new THREE.Vector3(
+    Math.sin(player.yaw)*Math.cos(pitch), Math.sin(pitch), -Math.cos(player.yaw)*Math.cos(pitch));
+  camera.lookAt(camera.position.clone().add(dir));
+
+  // 解説札
+  const note = NOTES.find(n => Math.hypot(player.x-n.x, player.y-n.y) < n.r);
+  infoEl.style.display = note ? 'block' : 'none';
+  if (note) infoEl.innerHTML = note.t;
+  drawMap();
+
+  renderer.render(scene, camera);
+  if (now - fpsShown > 500){
+    fpsShown = now;
+    const avg = frames.reduce((a,b)=>a+b,0)/Math.max(frames.length,1);
+    const sorted = [...frames].sort((a,b)=>a-b);
+    const p99 = sorted[Math.floor(sorted.length*0.99)] || avg;
+    const info = renderer.info;
+    perfEl.innerHTML =
+      `fps 平均 <b>${(1000/avg).toFixed(1)}</b> / 1%low相当 ${(1000/p99).toFixed(1)}<br>` +
+      `描画コール ${info.render.calls} / 三角形 ${info.render.triangles.toLocaleString()}<br>` +
+      `テクスチャ ${info.memory.textures} / ジオメトリ ${info.memory.geometries}<br>` +
+      (loadMs!==null ? `ロード ${(loadMs/1000).toFixed(2)}s` : 'ロード中') +
+      (glbBytes ? ` / GLB ${(glbBytes/1048576).toFixed(2)}MB` : '') + `<br>` +
+      `DPR ${renderer.getPixelRatio()} / ${innerWidth}×${innerHeight}<br>` +
+      `<span class="warn">実機fpsは本人測定待ち</span>`;
+  }
+}
+requestAnimationFrame(step);
+</script>
+</body>
+</html>

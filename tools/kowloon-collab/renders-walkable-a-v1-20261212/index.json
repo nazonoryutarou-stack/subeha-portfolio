@@ -1,0 +1,50 @@
+[
+ {
+  "name": "walkable-a-entrance",
+  "file": "walkable-a-entrance.jpg.b64.txt",
+  "source": "check-1-road-entrance.png",
+  "sha256": "24696484fdba49c12349268e94e979ab8836f8d354f1b0bc3d9ef47d04b702dc",
+  "bytes": 12704,
+  "note": "自作レンダ(Blender Workbench)のみ。原写真・測量図画像は含まない。L3不明マスクは非表示で撮影"
+ },
+ {
+  "name": "walkable-a-k1-corridor",
+  "file": "walkable-a-k1-corridor.jpg.b64.txt",
+  "source": "check-2-k1-corridor.png",
+  "sha256": "788f9cbb5dcfed9e3caeb49760be4ff5352c528f4026b7dfb49df4370739d853",
+  "bytes": 11731,
+  "note": "自作レンダ(Blender Workbench)のみ。原写真・測量図画像は含まない。L3不明マスクは非表示で撮影"
+ },
+ {
+  "name": "walkable-a-steps-down",
+  "file": "walkable-a-steps-down.jpg.b64.txt",
+  "source": "check-3-steps.png",
+  "sha256": "f2257dfd27a6096c3c70701ddcc1aa8ca8b21d4165a4a88a2cae317fcadd3844",
+  "bytes": 8875,
+  "note": "自作レンダ(Blender Workbench)のみ。原写真・測量図画像は含まない。L3不明マスクは非表示で撮影"
+ },
+ {
+  "name": "walkable-a-steps-up",
+  "file": "walkable-a-steps-up.jpg.b64.txt",
+  "source": "check-3b-steps-up.png",
+  "sha256": "ebd09ccafa9e9e76e88416a04b901712081e245113cab62ed1655bcb4e56d395",
+  "bytes": 14802,
+  "note": "自作レンダ(Blender Workbench)のみ。原写真・測量図画像は含まない。L3不明マスクは非表示で撮影"
+ },
+ {
+  "name": "walkable-a-xk2-corridor",
+  "file": "walkable-a-xk2-corridor.jpg.b64.txt",
+  "source": "check-4-xk2-corridor.png",
+  "sha256": "3f63b15478989322f35f32c1d9df4645c617e9b9d4b9198ca4dd9bb3d6bd8ecd",
+  "bytes": 10517,
+  "note": "自作レンダ(Blender Workbench)のみ。原写真・測量図画像は含まない。L3不明マスクは非表示で撮影"
+ },
+ {
+  "name": "walkable-a-aerial",
+  "file": "walkable-a-aerial.jpg.b64.txt",
+  "source": "check-5-aerial.png",
+  "sha256": "2082d5defdf09a1e05a6087995fa55f5223e737bbd0293d69443abdf7943b355",
+  "bytes": 22882,
+  "note": "自作レンダ(Blender Workbench)のみ。原写真・測量図画像は含まない。L3不明マスクは非表示で撮影"
+ }
+]

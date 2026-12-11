@@ -1,0 +1,56 @@
+{
+  "publicCatalog": {
+    "catalogRecords": 3657,
+    "catalogPages": 75519,
+    "localPublic": 2,
+    "publicTotal": 3659,
+    "note": "公開総数 = 独自公開 + カタログ。カタログ件数は本文が読める件数と同義ではない"
+  },
+  "bodyFetched": {
+    "localPublicEmbeddedVerified": 2,
+    "catalogSampleFullyFetched": 4,
+    "catalogSamplePartial": 1,
+    "catalogSamplePagesOk": 7,
+    "catalogSampleChars": 12068,
+    "catalogAllVerified": null,
+    "note": "カタログ全件の本文取得は未検証（null）。サンプルは収集台帳が根拠"
+  },
+  "bodyNotFetchedOrUnverified": {
+    "catalogUnverifiedDocuments": 3652,
+    "catalogFailedDocuments": 0,
+    "localUnpublishedDrafts": 5,
+    "catalogOnlyOrUntranscribedInCurrentCatalog": 0,
+    "note": "現カタログは全文翻刻済み（progress=size）選定のため目録のみ・未翻刻は含まれていない。全古文書を入れる長期目標では catalog-only / untranscribed 区分で別表示し、本文収録数に数えない"
+  },
+  "reviewed": {
+    "verifiedReviewedKnown": 0,
+    "localSourceTranscription": 2,
+    "catalogExpertReviewed": null,
+    "note": "source/source-normalized は人手校訂済みと同義ではない。みんなで翻刻は出典README明記で専門家チェック未経由のため校訂済みに数えない（件数は未検証=null）"
+  },
+  "fulltextSearchable": {
+    "staticIndexVerified": 2,
+    "remoteApiTarget": 3657,
+    "remoteApiVerified": null,
+    "deviceIndex": "利用者が端末内索引を作成した場合のみ",
+    "note": "みん翻検索API経由の検索可否は実検索で未検証（null）"
+  },
+  "ledger": {
+    "documentsAttempted": 5,
+    "documentsFullyFetched": 4,
+    "documentsPartial": 1,
+    "documentsFailed": 0,
+    "pagesOk": 7,
+    "pagesAttempted": 9,
+    "charsFetched": 12068,
+    "fullyFetchedIds": [
+      "006BC09DAAB50D4C91ED5D7339C7DF2A",
+      "1371FE0BD6E55E0EBCC13ABB600D2D77",
+      "3C1CCE60D696D93E3AC748AD95A1E045",
+      "a9bad7ba2aee0881ddea5fc7e1d70f0a"
+    ],
+    "partialIds": [
+      "9B85F7CE766218FB577C43AB80F25627"
+    ]
+  }
+}
