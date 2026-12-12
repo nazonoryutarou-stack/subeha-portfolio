@@ -1,0 +1,142 @@
+{
+ "version": "v31 window offset audit (data only; kowloon-base-v30.blend unchanged, sha256 f98b2a29...)",
+ "question": "v30 residual: are windows on chord segments (mid_to_wall>1m, 48/267) buried/floating?",
+ "method": "WIN22 quad centre vs nearest point on own building mesh (BVH). Headline uses unsigned distance (sign-independent). Signed buried/float split is provisional: 14.5% of nearest wall faces have inward normals (normal_sanity), so sign flips there.",
+ "evidence": "model geometry [確定:計算]; windows statistical [推定]; real-city openings [不明]",
+ "normal_sanity": {
+  "outward": 13268,
+  "inward": 2257
+ },
+ "window_units": {
+  "n": 4709,
+  "dist_le_0_15": 2532,
+  "dist_0_15_0_5": 785,
+  "dist_gt_0_5": 1392,
+  "dist_gt_1": 707,
+  "median_dist": 0.14
+ },
+ "all_quads": {
+  "n": 15662,
+  "dist_le_0_15": 7532,
+  "dist_0_15_0_5": 3436,
+  "dist_gt_0_5": 4694,
+  "dist_gt_1": 2443,
+  "median_dist": 0.155
+ },
+ "by_segment_mid_to_wall": {
+  "seg_mid=0": {
+   "n": 2779,
+   "dist_le_0_15": 2338,
+   "dist_0_15_0_5": 371,
+   "dist_gt_0_5": 70,
+   "dist_gt_1": 52,
+   "median_dist": 0.093
+  },
+  "0<seg_mid<=0.5": {
+   "n": 550,
+   "dist_le_0_15": 181,
+   "dist_0_15_0_5": 299,
+   "dist_gt_0_5": 70,
+   "dist_gt_1": 0,
+   "median_dist": 0.274
+  },
+  "0.5<seg_mid<=1": {
+   "n": 366,
+   "dist_le_0_15": 13,
+   "dist_0_15_0_5": 87,
+   "dist_gt_0_5": 266,
+   "dist_gt_1": 41,
+   "median_dist": 0.75
+  },
+  "seg_mid>1": {
+   "n": 1014,
+   "dist_le_0_15": 0,
+   "dist_0_15_0_5": 28,
+   "dist_gt_0_5": 986,
+   "dist_gt_1": 614,
+   "median_dist": 1.156
+  }
+ },
+ "buildings_with_windows": 142,
+ "buildings_majority_dist_gt_0_5": 28,
+ "worst_buildings": [
+  {
+   "bld": "KWC_BLD_136_F10",
+   "windows": 88,
+   "dist_gt_0_5": 88
+  },
+  {
+   "bld": "KWC_BLD_123_F11",
+   "windows": 95,
+   "dist_gt_0_5": 73
+  },
+  {
+   "bld": "KWC_BLD_016_F10",
+   "windows": 95,
+   "dist_gt_0_5": 71
+  },
+  {
+   "bld": "KWC_BLD_036_F11",
+   "windows": 109,
+   "dist_gt_0_5": 62
+  },
+  {
+   "bld": "KWC_BLD_038_F12",
+   "windows": 101,
+   "dist_gt_0_5": 54
+  },
+  {
+   "bld": "KWC_BLD_S017_2_F11",
+   "windows": 66,
+   "dist_gt_0_5": 54
+  },
+  {
+   "bld": "KWC_BLD_214_F13",
+   "windows": 53,
+   "dist_gt_0_5": 53
+  },
+  {
+   "bld": "KWC_BLD_S017_0_F12",
+   "windows": 64,
+   "dist_gt_0_5": 52
+  },
+  {
+   "bld": "KWC_BLD_212_F11",
+   "windows": 105,
+   "dist_gt_0_5": 47
+  },
+  {
+   "bld": "KWC_BLD_S017_1_F12",
+   "windows": 49,
+   "dist_gt_0_5": 46
+  },
+  {
+   "bld": "KWC_BLD_091_F12",
+   "windows": 42,
+   "dist_gt_0_5": 42
+  },
+  {
+   "bld": "KWC_BLD_148_F10",
+   "windows": 50,
+   "dist_gt_0_5": 40
+  },
+  {
+   "bld": "KWC_BLD_226_F10",
+   "windows": 40,
+   "dist_gt_0_5": 40
+  },
+  {
+   "bld": "KWC_BLD_052_F12",
+   "windows": 83,
+   "dist_gt_0_5": 39
+  },
+  {
+   "bld": "KWC_BLD_S003_1_F9",
+   "windows": 83,
+   "dist_gt_0_5": 39
+  }
+ ],
+ "visual_check": "036 iso: most windows invisible/buried, only slits visible. 187 iso: windows look flush (median dist 0.155m) despite signed 'float' label - threshold/normal artifact, not claimed as floating. 136: 88/88 windows dist>0.5, median 1.149m.",
+ "conclusion": "Chord hypothesis confirmed [確定:計算]: seg_mid>1 windows 1014, 97% dist>0.5m from own wall, 0 flush. Overall only 54% of window units within 0.15m of wall; 30% >0.5m. Window layer was generated on angular-ring chord segments, not real wall faces.",
+ "recommendation": "Regenerate window layer on real vertical wall faces (per-face, not ring chords), at minimum for seg_mid>0.5 segments (72 segments, 1380 window units, 91% dist>0.5). Full-layer regen also fixes 0.01-0.5 band (13% >0.5). Decision: Chappy/user."
+}

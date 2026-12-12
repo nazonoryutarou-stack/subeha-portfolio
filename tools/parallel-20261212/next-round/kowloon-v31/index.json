@@ -1,0 +1,30 @@
+{
+ "round": "2026-12-12 kowloon auto-dev #1",
+ "version": "v31 window offset audit (data only)",
+ "report": "report-v31.md",
+ "images": [
+  {
+   "file": "window-offset-v31-plan.jpg.b64.txt",
+   "source_png": "window-offset-v31-plan.png",
+   "caption": "監査平面図（自作図、弦面48面を赤表示）",
+   "width": 800,
+   "height": 520,
+   "format": "base64 JPEG (width<=800px)",
+   "bytes_jpeg": 39601
+  },
+  {
+   "file": "window-offset-v31-036-iso.jpg.b64.txt",
+   "source_png": "window-offset-v31-036-iso.png",
+   "caption": "036アイソレンダ（窓の大半が埋没）[推定:統計配置]",
+   "width": 800,
+   "height": 600,
+   "format": "base64 JPEG (width<=800px)",
+   "bytes_jpeg": 29201
+  }
+ ],
+ "artifacts": [
+  "window-offset-audit-v31.json",
+  "window-offset-dump-v31.json (dev/, not in share)"
+ ],
+ "note": "原本写真・測量図は含まない。自作レンダと自作図・数値のみ。窓は統計配置[推定]。"
+}
