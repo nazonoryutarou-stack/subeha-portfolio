@@ -1,0 +1,40 @@
+{
+ "round": "2026-12-12 kowloon 20%",
+ "version": "v30 window contact-wall audit",
+ "report": "report-v30.md",
+ "images": [
+  {
+   "file": "window-contact-v30-plan.jpg.b64.txt",
+   "source_png": "window-contact-v30-plan.png",
+   "caption": "監査平面図（自作図、267外周面の接触率）",
+   "width": 800,
+   "height": 507,
+   "format": "base64 JPEG (width<=800px)",
+   "bytes_jpeg": 81570
+  },
+  {
+   "file": "window-contact-v30-216-iso.jpg.b64.txt",
+   "source_png": "window-contact-v30-216-iso.png",
+   "caption": "216/K4南東面レンダ（Cycles CPU、窓32件生成後）[推定:統計配置]",
+   "width": 800,
+   "height": 600,
+   "format": "base64 JPEG (width<=800px)",
+   "bytes_jpeg": 35133
+  },
+  {
+   "file": "window-contact-v30-111-iso.jpg.b64.txt",
+   "source_png": "window-contact-v30-111-iso.png",
+   "caption": "111西面レンダ（Cycles CPU、窓12件生成後）[推定:統計配置]",
+   "width": 800,
+   "height": 600,
+   "format": "base64 JPEG (width<=800px)",
+   "bytes_jpeg": 20118
+  }
+ ],
+ "artifacts": [
+  "kowloon-base-v30.blend (dev/, not in share)",
+  "window-contact-audit-v30.json",
+  "window-contact-ledger-v30.json"
+ ],
+ "note": "原本写真・測量図は含まない。自作レンダと自作図・数値のみ。窓は統計配置[推定]。"
+}

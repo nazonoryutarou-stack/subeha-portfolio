@@ -1,0 +1,60 @@
+{
+  "file_route": {
+    "exit": 0,
+    "wall_s": 0.85,
+    "tail": [
+      "txt: /tmp/micscope-synth-typ4pwkk/out-file/whisper-whisper/whisper/micscope-like-48k-stereo.wav.3a4e7d33a0.txt (22B)",
+      "srt: /tmp/micscope-synth-typ4pwkk/out-file/whisper-whisper/whisper/micscope-like-48k-stereo.wav.3a4e7d33a0.srt (54B)",
+      "vtt: /tmp/micscope-synth-typ4pwkk/out-file/whisper-whisper/whisper/micscope-like-48k-stereo.wav.3a4e7d33a0.vtt (62B)",
+      "セグメント数: 1 / 音声7.0秒 / complete=True",
+      "--- txt 先頭 ---",
+      "合成テスト発話",
+      "",
+      "完了。SRT/VTTは動画編集・字幕表示にそのまま使える。"
+    ],
+    "audio_seconds": 7.0,
+    "segments": 1,
+    "complete": true,
+    "srt_has_arrow": true,
+    "vtt_header": true,
+    "fake_text_in_txt": true
+  },
+  "check_route": {
+    "exit": 0,
+    "saw_48k": true
+  },
+  "pcm_stdin_route": {
+    "exit": 0,
+    "wall_s": 0.45,
+    "pcm_seconds": 7.0,
+    "jsonl_rows": 4,
+    "segments": 2,
+    "boundaries": [
+      null,
+      "idle",
+      "pause",
+      "pause"
+    ],
+    "seg_times": [
+      [
+        0.88,
+        3.36
+      ],
+      [
+        3.88,
+        6.36
+      ]
+    ]
+  },
+  "socket_route": {
+    "exit": 0,
+    "code_len": 32,
+    "srt_exists": true,
+    "srt_bytes": 110
+  },
+  "socket_wrong_code": {
+    "exit": 1,
+    "rejected": true
+  }
+}
+SYNTHETIC VERIFY OK (偽バックエンド。認識精度・実機遅延ではない)

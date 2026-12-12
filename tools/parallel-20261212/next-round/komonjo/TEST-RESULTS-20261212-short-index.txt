@@ -1,0 +1,25 @@
+test_audit_missing_numbers (test_importer_v2.TestSampleReal.test_audit_missing_numbers) ... ok
+test_body_stored_ledger_ok_search_verify (test_importer_v2.TestSampleReal.test_body_stored_ledger_ok_search_verify) ... ok
+test_idempotency_ledger_and_store (test_importer_v2.TestSampleReal.test_idempotency_ledger_and_store) ... ok
+test_missing_and_corrupt_stored_refetched (test_importer_v2.TestSampleReal.test_missing_and_corrupt_stored_refetched) ... ok
+test_audit_classification (test_importer_v2.TestSynthetic.test_audit_classification) ... ok
+test_git_source_verification (test_importer_v2.TestSynthetic.test_git_source_verification) ... ok
+test_http_guard (test_importer_v2.TestSynthetic.test_http_guard) ... ok
+test_index_repair_and_rebuild (test_importer_v2.TestSynthetic.test_index_repair_and_rebuild) ... ok
+test_pair_selection (test_importer_v2.TestSynthetic.test_pair_selection) ... ok
+test_raw_vs_normalized_sha_and_empty (test_importer_v2.TestSynthetic.test_raw_vs_normalized_sha_and_empty) ... ok
+test_revision_and_source_verification (test_importer_v2.TestSynthetic.test_revision_and_source_verification) ... ok
+test_strict_utf8_decode_error_and_retry (test_importer_v2.TestSynthetic.test_strict_utf8_decode_error_and_retry) ... ok
+test_long_phrase_and_title (test_search.TestSearch.test_long_phrase_and_title) ... ok
+test_query_syntax_not_interpreted (test_search.TestSearch.test_query_syntax_not_interpreted) ... ok
+test_space_and_mixed_lengths (test_search.TestSearch.test_space_and_mixed_lengths) ... ok
+test_two_char_term_found (test_search.TestSearch.test_two_char_term_found) ... ok
+test_old_db_fallback_and_backfill (test_search.TestShortIndex.test_old_db_fallback_and_backfill) ... ok
+test_one_and_two_char_via_index (test_search.TestShortIndex.test_one_and_two_char_via_index) ... ok
+test_separator_char_in_original (test_search.TestShortIndex.test_separator_char_in_original) ... ok
+test_short_index_built_and_aligned (test_search.TestShortIndex.test_short_index_built_and_aligned) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.927s
+
+OK
