@@ -1,0 +1,20 @@
+{
+ "round": "2026-12-12 kowloon auto-dev #2",
+ "version": "v32 window projection prototype (candidate only, base unchanged)",
+ "report": "report-v32.md",
+ "images": [
+  {
+   "file": "window-proj-v32-136-iso.jpg.b64.txt",
+   "source_png": "window-proj-v32-136-iso.png",
+   "caption": "136アイソレンダ（投影後、除外列はスリット状に残存）[推定:統計配置]",
+   "width": 800,
+   "height": 600,
+   "format": "base64 JPEG (width<=800px)",
+   "bytes_jpeg": 30208
+  }
+ ],
+ "artifacts": [
+  "window-proj-v32.json (summary; full unit detail in dev/)"
+ ],
+ "note": "原本写真・測量図は含まない。自作レンダと数値のみ。窓は統計配置[推定]。候補ファイルのみで本体未適用。"
+}

@@ -1,0 +1,99 @@
+{
+ "version": "v32 window projection prototype (candidate only; kowloon-base-v30.blend unchanged, not applied to base)",
+ "target": "KWC_BLD_136_F10",
+ "method": "unit = union-find cluster of WIN22 quads with centre distance <0.6m (dark/glass/shop anchor); vertical faces (BVH, |nz|<0.3) tried in distance order, first passing all checks wins; outward normal by building-centroid radial; rigid Rz+translation, z preserved, anchor placed 0.04m off wall; slide along wall to fit face width",
+ "evidence": "model geometry [確定:計算]; window placement statistical [推定]; real openings [不明]",
+ "units_total": 94,
+ "units_by_kind": {
+  "shop": 6,
+  "dark": 75,
+  "glass": 13
+ },
+ "projected": 83,
+ "excluded": 11,
+ "excluded_detail": [
+  {
+   "unit": 8,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 16,
+   "kind": "glass",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 24,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 32,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 40,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 48,
+   "kind": "glass",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 56,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 64,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 72,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 80,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  },
+  {
+   "unit": 88,
+   "kind": "dark",
+   "reason": "no vertical face within 3m passed: face35:normal108deg,face38:width0.67m<unit,face26:normal149deg,face36:normal167deg,face37:normal122deg,face19:normal112deg"
+  }
+ ],
+ "face_normal_flipped_among_projected": 47,
+ "slide_abs_max_m": 3.1304,
+ "rotate_abs_max_deg": 41.38,
+ "wall_dist_dark_glass_units": {
+  "before": {
+   "n": 88,
+   "median": 1.1491,
+   "le_0_15": 0,
+   "gt_0_5": 88,
+   "gt_1": 55,
+   "max": 1.9008
+  },
+  "after": {
+   "n": 88,
+   "median": 0.04,
+   "le_0_15": 77,
+   "gt_0_5": 11,
+   "gt_1": 11,
+   "max": 1.0498
+  }
+ },
+ "overlap_pairs_lt_0_5m": 0,
+ "projected_centres_inside_other_building": [],
+ "roof_z": 40.81,
+ "win_max_z_after": 39.899,
+ "roof_exceed_m": 0.0,
+ "building_geometry_sha256_before": "ff3d21cbf48796282e9393c2e7987cc6e8a2eeb34122ead9fc6e890a89a195ce",
+ "building_geometry_sha256_after": "ff3d21cbf48796282e9393c2e7987cc6e8a2eeb34122ead9fc6e890a89a195ce"
+}
