@@ -1,0 +1,3483 @@
+{
+ "version": "v58 walker checker redo 2026-12-13",
+ "base": "kowloon-base-v30.blend",
+ "base_sha256": "f98b2a29b079c7784a22a5da82cf665b5038d0e2dbcc057001158d347cde1a2e",
+ "audit_of": "v57: WALKER_W unused, point probe only, no continuous Z, support/opening unevaluated. Legacy collision-0 kept as point-probe result only, NOT width/headroom checked.",
+ "footprint_source": "building-overlap-v45.json footprints (317 rings); no footprints-v45.json file exists",
+ "thresholds_working_assumptions": {
+  "capsule_radius_m": 0.3,
+  "headroom_m": 2.0,
+  "max_riser_m": 0.2,
+  "tread_m": 0.28,
+  "bridge_half_width_m": 0.6,
+  "sample_spacing_m": 0.05
+ },
+ "limitations": [
+  "host interiors/partitions excluded from capsule obstacles [unknown]",
+  "openings and ceilings unknown for all real routes",
+  "deck = whole footprint ring [estimate geometry]; corridor position unknown",
+  "stair/bridge placement virtual [estimate]; unknown openings not historicised",
+  "walkability is NOT asserted for any route"
+ ],
+ "control_tests": [
+  {
+   "name": "poly_dist overlapping squares = 0",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "poly_dist containment = 0",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "poly_dist separated by 1.0m",
+   "expected": 1.0,
+   "got": 1.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "poly_dist touching = 0",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "opening width 0.5m capsule",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "detail": "min_clearance=0.25"
+  },
+  {
+   "name": "opening width 0.5m opening-check",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "opening width 0.8m capsule",
+   "expected": "PASS_vs_third_buildings_only",
+   "got": "PASS_vs_third_buildings_only",
+   "ok": true,
+   "detail": "min_clearance=0.4"
+  },
+  {
+   "name": "opening width 0.8m opening-check",
+   "expected": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "path 0.2m from wall: point probe 0 collisions",
+   "expected": 0,
+   "got": 0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "path 0.2m from wall: capsule FAIL",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "detail": "min_clearance=0.2"
+  },
+  {
+   "name": "path 0.4m from wall: capsule PASS",
+   "expected": "PASS_vs_third_buildings_only",
+   "got": "PASS_vs_third_buildings_only",
+   "ok": true,
+   "detail": "min_clearance=0.4"
+  },
+  {
+   "name": "floor present: support PASS_deck",
+   "expected": "PASS_deck",
+   "got": "PASS_deck",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "floor missing 1m: support FAIL",
+   "expected": "FAIL_unsupported",
+   "got": "FAIL_unsupported",
+   "ok": true,
+   "detail": "unsupported=0.95m"
+  },
+  {
+   "name": "floor missing + virtual bridge: support virtual-only",
+   "expected": "PASS_only_with_virtual_structure[estimate]",
+   "got": "PASS_only_with_virtual_structure[estimate]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ceiling 1.8m headroom",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ceiling 2.2m headroom",
+   "expected": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "opening 0.9w x 1.8h: opening FAIL (height)",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stair dz-1.34: 7 steps",
+   "expected": 7,
+   "got": 7,
+   "ok": true,
+   "detail": "riser=0.191 run=1.96"
+  },
+  {
+   "name": "stair dz-1.34: continuous-Z PASS",
+   "expected": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "detail": "max_jump=0.191"
+  },
+  {
+   "name": "dz-2.05 in 1m path: run 3.08m exceeds path (flagged)",
+   "expected": true,
+   "got": true,
+   "ok": true,
+   "detail": "run=3.08 length=1.0 max_jump=0.186"
+  },
+  {
+   "name": "obstacle roof below feet: capsule PASS",
+   "expected": "PASS_vs_third_buildings_only",
+   "got": "PASS_vs_third_buildings_only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "obstacle crossing z-band: capsule FAIL",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "control_tests_passed": "22/22",
+ "step_routes": [
+  {
+   "length_m": 4.03,
+   "samples": 82,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.046,
+    "worst": [
+     "KWC_BLD_225_F11",
+     -16.71,
+     23.27,
+     18.02
+    ],
+    "fail_samples": 13,
+    "fail_pids": [
+     "KWC_BLD_225_F11"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_225_F11",
+      -16.47,
+      23.45,
+      18.22,
+      0.257
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.51,
+      23.42,
+      18.22,
+      0.214
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.55,
+      23.39,
+      18.22,
+      0.174
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.59,
+      23.36,
+      18.22,
+      0.141
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.63,
+      23.33,
+      18.02,
+      0.109
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 0,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_deck",
+    "deck_fraction": 1.0,
+    "virtual_fraction": 0.0,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 18.79,
+    "z1": 17.45,
+    "dz_m": -1.34,
+    "steps": 7,
+    "riser_m": 0.191,
+    "tread_m": 0.28,
+    "stair_run_m": 1.96,
+    "max_sample_jump_m": 0.191,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.046,
+     "min_clearance_note": null,
+     "fail_samples": 13,
+     "fail_pids": [
+      "KWC_BLD_225_F11"
+     ]
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 1.114,
+     "min_clearance_note": null,
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "host_overlap_m2_of_fail_pids": {
+     "KWC_BLD_225_F11": 0.256
+    }
+   },
+   "a": "K1",
+   "b": "X",
+   "piece_a": "KWC_BLD_S023_1_F10",
+   "piece_b": "KWC_BLD_224_F12",
+   "gap_m": 0.033,
+   "qa": [
+    -16.71,
+    23.27
+   ],
+   "qb": [
+    -16.71,
+    23.24
+   ],
+   "start": [
+    -15.11,
+    24.47
+   ],
+   "end": [
+    -15.11,
+    22.04
+   ],
+   "start_clearance_m": 0.924,
+   "end_clearance_m": 1.009,
+   "path": [
+    [
+     -15.11,
+     24.47
+    ],
+    [
+     -16.71,
+     23.27
+    ],
+    [
+     -16.71,
+     23.24
+    ],
+    [
+     -15.11,
+     22.04
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.033,
+      "dz_m": -1.34,
+      "steps": 7
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_S023_1_F10",
+     "piece_b": "KWC_BLD_224_F12",
+     "dz_m": -1.34,
+     "steps": 7,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_S023_1_F10",
+     "piece_b": "KWC_BLD_224_F12",
+     "gap_m": 0.033,
+     "dz_m": -1.34,
+     "steps": 7
+    }
+   },
+   "evidence": "confirmed:existence / estimate:geometry",
+   "legacy_v57_point_probe": {
+    "a": "K1",
+    "b": "X",
+    "evidence": "confirmed:existence / estimate:geometry",
+    "gap_m": 0.033,
+    "dz_m": -1.34,
+    "steps_needed_riser_le_0p20": 7,
+    "stair_run_m": 1.96,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 55,
+    "probe_collisions": 0,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "length_m": 2.44,
+    "samples": 50,
+    "capsule": {
+     "radius_m": 0.3,
+     "verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 1.637,
+     "worst": [
+      "KWC_BLD_225_F11",
+      -15.08,
+      23.43,
+      18.22
+     ],
+     "fail_samples": 0,
+     "fail_pids": [],
+     "fail_examples": [],
+     "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+    },
+    "legacy_point_probe": {
+     "collision_samples": 0,
+     "note": "point probe only; width/headroom NOT checked by this"
+    },
+    "support": {
+     "verdict": "FAIL_unsupported",
+     "deck_fraction": 0.98,
+     "virtual_fraction": 0.0,
+     "unsupported_length_m": 0.05
+    },
+    "continuous_z": {
+     "z0": 18.79,
+     "z1": 17.45,
+     "dz_m": -1.34,
+     "steps": 7,
+     "riser_m": 0.191,
+     "tread_m": 0.28,
+     "stair_run_m": 1.96,
+     "max_sample_jump_m": 0.191,
+     "verdict": "PASS",
+     "note": "stair placement along path is a working assumption [estimate]"
+    },
+    "headroom": {
+     "required_m": 2.0,
+     "verdict": "UNKNOWN_ceiling",
+     "fail_samples": 0
+    },
+    "opening": {
+     "verdict": "UNKNOWN",
+     "width_m": null,
+     "height_m": null,
+     "required_width_m": 0.6,
+     "required_height_m": 2.0
+    },
+    "verdict": "PATH_FOUND_virtual_probe_only",
+    "cell_m": 0.25,
+    "grid_path_points": 10,
+    "path": [
+     [
+      -15.11,
+      24.47
+     ],
+     [
+      -15.08,
+      24.38
+     ],
+     [
+      -15.08,
+      24.13
+     ],
+     [
+      -15.08,
+      23.88
+     ],
+     [
+      -15.08,
+      23.63
+     ],
+     [
+      -15.08,
+      23.38
+     ],
+     [
+      -15.08,
+      23.13
+     ],
+     [
+      -15.08,
+      22.88
+     ],
+     [
+      -15.08,
+      22.63
+     ],
+     [
+      -15.08,
+      22.38
+     ],
+     [
+      -15.08,
+      22.13
+     ],
+     [
+      -15.11,
+      22.04
+     ]
+    ]
+   },
+   "overall": "FAIL_capsule_third_building"
+  },
+  {
+   "length_m": 3.99,
+   "samples": 81,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.057,
+    "worst": [
+     "KWC_BLD_224_F12",
+     -16.75,
+     23.28,
+     18.1
+    ],
+    "fail_samples": 13,
+    "fail_pids": [
+     "KWC_BLD_224_F12"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_224_F12",
+      -16.47,
+      23.49,
+      18.44,
+      0.273
+     ],
+     [
+      "KWC_BLD_224_F12",
+      -16.51,
+      23.46,
+      18.44,
+      0.238
+     ],
+     [
+      "KWC_BLD_224_F12",
+      -16.55,
+      23.43,
+      18.27,
+      0.204
+     ],
+     [
+      "KWC_BLD_224_F12",
+      -16.59,
+      23.4,
+      18.27,
+      0.169
+     ],
+     [
+      "KWC_BLD_224_F12",
+      -16.63,
+      23.37,
+      18.27,
+      0.135
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 0,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_deck",
+    "deck_fraction": 1.0,
+    "virtual_fraction": 0.0,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 18.79,
+    "z1": 17.75,
+    "dz_m": -1.04,
+    "steps": 6,
+    "riser_m": 0.173,
+    "tread_m": 0.28,
+    "stair_run_m": 1.68,
+    "max_sample_jump_m": 0.173,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.057,
+     "min_clearance_note": null,
+     "fail_samples": 13,
+     "fail_pids": [
+      "KWC_BLD_224_F12"
+     ]
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.057,
+     "min_clearance_note": null,
+     "fail_samples": 13,
+     "fail_pids": [
+      "KWC_BLD_224_F12"
+     ]
+    },
+    "host_overlap_m2_of_fail_pids": {
+     "KWC_BLD_224_F12": 0.011
+    }
+   },
+   "a": "K1",
+   "b": "R1",
+   "piece_a": "KWC_BLD_S023_1_F10",
+   "piece_b": "KWC_BLD_225_F11",
+   "gap_m": 0.0,
+   "qa": [
+    -16.75,
+    23.28
+   ],
+   "qb": [
+    -16.75,
+    23.28
+   ],
+   "start": [
+    -15.15,
+    24.48
+   ],
+   "end": [
+    -18.65,
+    22.68
+   ],
+   "start_clearance_m": 0.892,
+   "end_clearance_m": 0.903,
+   "path": [
+    [
+     -15.15,
+     24.48
+    ],
+    [
+     -16.75,
+     23.28
+    ],
+    [
+     -18.65,
+     22.68
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.136,
+      "dz_m": -1.04,
+      "steps": 6
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_S023_1_F10",
+     "piece_b": "KWC_BLD_225_F11",
+     "dz_m": -1.04,
+     "steps": 6,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_S023_1_F10",
+     "piece_b": "KWC_BLD_225_F11",
+     "gap_m": 0.0,
+     "dz_m": -1.04,
+     "steps": 6
+    }
+   },
+   "evidence": "estimate:candidate connector (gap<=1m)",
+   "legacy_v57_point_probe": {
+    "a": "K1",
+    "b": "R1",
+    "evidence": "estimate:candidate connector (gap<=1m)",
+    "gap_m": 0.136,
+    "dz_m": -1.04,
+    "steps_needed_riser_le_0p20": 6,
+    "stair_run_m": 1.68,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 44,
+    "probe_collisions": 0,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "length_m": 4.34,
+    "samples": 95,
+    "capsule": {
+     "radius_m": 0.3,
+     "verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 0.41,
+     "worst": [
+      "KWC_BLD_224_F12",
+      -17.0,
+      23.53,
+      18.1
+     ],
+     "fail_samples": 0,
+     "fail_pids": [],
+     "fail_examples": [],
+     "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+    },
+    "legacy_point_probe": {
+     "collision_samples": 0,
+     "note": "point probe only; width/headroom NOT checked by this"
+    },
+    "support": {
+     "verdict": "PASS_deck",
+     "deck_fraction": 1.0,
+     "virtual_fraction": 0.0,
+     "unsupported_length_m": 0.0
+    },
+    "continuous_z": {
+     "z0": 18.79,
+     "z1": 17.75,
+     "dz_m": -1.04,
+     "steps": 6,
+     "riser_m": 0.173,
+     "tread_m": 0.28,
+     "stair_run_m": 1.68,
+     "max_sample_jump_m": 0.173,
+     "verdict": "PASS",
+     "note": "stair placement along path is a working assumption [estimate]"
+    },
+    "headroom": {
+     "required_m": 2.0,
+     "verdict": "UNKNOWN_ceiling",
+     "fail_samples": 0
+    },
+    "opening": {
+     "verdict": "UNKNOWN",
+     "width_m": null,
+     "height_m": null,
+     "required_width_m": 0.6,
+     "required_height_m": 2.0
+    },
+    "verdict": "PATH_FOUND_virtual_probe_only",
+    "cell_m": 0.25,
+    "grid_path_points": 15,
+    "path": [
+     [
+      -15.15,
+      24.48
+     ],
+     [
+      -15.13,
+      24.4
+     ],
+     [
+      -15.38,
+      24.15
+     ],
+     [
+      -15.63,
+      24.15
+     ],
+     [
+      -15.88,
+      23.9
+     ],
+     [
+      -16.13,
+      23.9
+     ],
+     [
+      -16.38,
+      23.65
+     ],
+     [
+      -16.63,
+      23.65
+     ],
+     [
+      -16.88,
+      23.65
+     ],
+     [
+      -17.13,
+      23.4
+     ],
+     [
+      -17.38,
+      23.15
+     ],
+     [
+      -17.63,
+      22.9
+     ],
+     [
+      -17.88,
+      22.9
+     ],
+     [
+      -18.13,
+      22.9
+     ],
+     [
+      -18.38,
+      22.65
+     ],
+     [
+      -18.63,
+      22.65
+     ],
+     [
+      -18.65,
+      22.68
+     ]
+    ]
+   },
+   "overall": "FAIL_capsule_third_building"
+  },
+  {
+   "length_m": 4.71,
+   "samples": 96,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.0,
+    "worst": [
+     "KWC_BLD_234_F12",
+     -30.18,
+     2.86,
+     15.39
+    ],
+    "fail_samples": 20,
+    "fail_pids": [
+     "KWC_BLD_234_F12"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_234_F12",
+      -29.97,
+      3.14,
+      15.56,
+      0.278
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -30.0,
+      3.1,
+      15.56,
+      0.233
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -30.03,
+      3.06,
+      15.56,
+      0.188
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -30.06,
+      3.02,
+      15.56,
+      0.143
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -30.09,
+      2.98,
+      15.39,
+      0.098
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 7,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.854,
+    "virtual_fraction": 0.146,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 15.56,
+    "z1": 14.54,
+    "dz_m": -1.02,
+    "steps": 6,
+    "riser_m": 0.17,
+    "tread_m": 0.28,
+    "stair_run_m": 1.68,
+    "max_sample_jump_m": 0.17,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 2.122,
+     "min_clearance_note": null,
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 2.122,
+     "min_clearance_note": null,
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "host_overlap_m2_of_fail_pids": {
+     "KWC_BLD_234_F12": 3.388
+    }
+   },
+   "a": "K3",
+   "b": "WA",
+   "piece_a": "KWC_BLD_215_F12",
+   "piece_b": "KWC_BLD_S024_0_F13",
+   "gap_m": 0.723,
+   "qa": [
+    -30.36,
+    2.62
+   ],
+   "qb": [
+    -30.5,
+    1.91
+   ],
+   "start": [
+    -29.16,
+    4.22
+   ],
+   "end": [
+    -29.0,
+    0.61
+   ],
+   "start_clearance_m": 0.696,
+   "end_clearance_m": 0.856,
+   "path": [
+    [
+     -29.16,
+     4.22
+    ],
+    [
+     -30.36,
+     2.62
+    ],
+    [
+     -30.5,
+     1.91
+    ],
+    [
+     -29.0,
+     0.61
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.723,
+      "dz_m": -1.02,
+      "steps": 6
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_215_F12",
+     "piece_b": "KWC_BLD_S024_0_F13",
+     "dz_m": -1.02,
+     "steps": 6,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_215_F12",
+     "piece_b": "KWC_BLD_S024_0_F13",
+     "gap_m": 0.723,
+     "dz_m": -1.02,
+     "steps": 6
+    }
+   },
+   "evidence": "estimate:candidate connector (gap<=1m)",
+   "legacy_v57_point_probe": {
+    "a": "K3",
+    "b": "WA",
+    "evidence": "estimate:candidate connector (gap<=1m)",
+    "gap_m": 0.723,
+    "dz_m": -1.02,
+    "steps_needed_riser_le_0p20": 6,
+    "stair_run_m": 1.68,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 66,
+    "probe_collisions": 5,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "verdict": "NO_PATH_support_constrained_capsule",
+    "cell_m": 0.25,
+    "note": "no grid path inside A/B decks keeping 0.30m from third buildings"
+   },
+   "overall": "FAIL_capsule_third_building"
+  },
+  {
+   "length_m": 4.08,
+   "samples": 83,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.0,
+    "worst": [
+     "KWC_BLD_234_F12",
+     -19.61,
+     0.85,
+     15.2
+    ],
+    "fail_samples": 33,
+    "fail_pids": [
+     "KWC_BLD_234_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_234_F12",
+      -19.88,
+      1.21,
+      15.56,
+      0.278
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -19.85,
+      1.17,
+      15.38,
+      0.244
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -19.82,
+      1.13,
+      15.38,
+      0.211
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -19.79,
+      1.09,
+      15.38,
+      0.177
+     ],
+     [
+      "KWC_BLD_234_F12",
+      -19.76,
+      1.05,
+      15.38,
+      0.143
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 11,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.988,
+    "virtual_fraction": 0.012,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 15.56,
+    "z1": 14.48,
+    "dz_m": -1.08,
+    "steps": 6,
+    "riser_m": 0.18,
+    "tread_m": 0.28,
+    "stair_run_m": 1.68,
+    "max_sample_jump_m": 0.18,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.0,
+     "min_clearance_note": null,
+     "fail_samples": 21,
+     "fail_pids": [
+      "KWC_BLD_S025_2_F12"
+     ]
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": null,
+     "min_clearance_note": "null = no obstacle within 3m path-bbox prefilter",
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "host_overlap_m2_of_fail_pids": {
+     "KWC_BLD_234_F12": 3.388,
+     "KWC_BLD_S025_2_F12": 9.281
+    }
+   },
+   "a": "K3",
+   "b": "QL",
+   "piece_a": "KWC_BLD_215_F12",
+   "piece_b": "KWC_BLD_S025_4_F12",
+   "gap_m": 0.075,
+   "qa": [
+    -19.37,
+    0.53
+   ],
+   "qb": [
+    -19.3,
+    0.5
+   ],
+   "start": [
+    -20.57,
+    2.13
+   ],
+   "end": [
+    -18.1,
+    -1.1
+   ],
+   "start_clearance_m": 1.052,
+   "end_clearance_m": 1.425,
+   "path": [
+    [
+     -20.57,
+     2.13
+    ],
+    [
+     -19.37,
+     0.53
+    ],
+    [
+     -19.3,
+     0.5
+    ],
+    [
+     -18.1,
+     -1.1
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.075,
+      "dz_m": -1.08,
+      "steps": 6
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_215_F12",
+     "piece_b": "KWC_BLD_S025_4_F12",
+     "dz_m": -1.08,
+     "steps": 6,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_215_F12",
+     "piece_b": "KWC_BLD_S025_4_F12",
+     "gap_m": 0.075,
+     "dz_m": -1.08,
+     "steps": 6
+    }
+   },
+   "evidence": "estimate:candidate connector (gap<=1m)",
+   "legacy_v57_point_probe": {
+    "a": "K3",
+    "b": "QL",
+    "evidence": "estimate:candidate connector (gap<=1m)",
+    "gap_m": 0.075,
+    "dz_m": -1.08,
+    "steps_needed_riser_le_0p20": 6,
+    "stair_run_m": 1.68,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 68,
+    "probe_collisions": 6,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "verdict": "NO_PATH_support_constrained_capsule",
+    "cell_m": 0.25,
+    "note": "no grid path inside A/B decks keeping 0.30m from third buildings"
+   },
+   "overall": "FAIL_capsule_third_building"
+  },
+  {
+   "length_m": 5.36,
+   "samples": 109,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.0,
+    "worst": [
+     "KWC_BLD_237_F12",
+     -2.53,
+     9.07,
+     15.6
+    ],
+    "fail_samples": 37,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_3_F13"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_237_F12",
+      -2.58,
+      9.36,
+      15.78,
+      0.278
+     ],
+     [
+      "KWC_BLD_237_F12",
+      -2.57,
+      9.32,
+      15.6,
+      0.232
+     ],
+     [
+      "KWC_BLD_237_F12",
+      -2.56,
+      9.27,
+      15.6,
+      0.185
+     ],
+     [
+      "KWC_BLD_237_F12",
+      -2.55,
+      9.22,
+      15.6,
+      0.139
+     ],
+     [
+      "KWC_BLD_237_F12",
+      -2.55,
+      9.17,
+      15.6,
+      0.093
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 1,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.954,
+    "virtual_fraction": 0.046,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 16.53,
+    "z1": 14.48,
+    "dz_m": -2.05,
+    "steps": 11,
+    "riser_m": 0.186,
+    "tread_m": 0.28,
+    "stair_run_m": 3.08,
+    "max_sample_jump_m": 0.186,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.0,
+     "min_clearance_note": null,
+     "fail_samples": 37,
+     "fail_pids": [
+      "KWC_BLD_237_F12",
+      "KWC_BLD_S025_3_F13"
+     ]
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.0,
+     "min_clearance_note": null,
+     "fail_samples": 24,
+     "fail_pids": [
+      "KWC_BLD_237_F12"
+     ]
+    },
+    "host_overlap_m2_of_fail_pids": {
+     "KWC_BLD_237_F12": 0.01,
+     "KWC_BLD_S025_3_F13": 3.764
+    }
+   },
+   "a": "K5B",
+   "b": "QL",
+   "piece_a": "KWC_BLD_218_F12",
+   "piece_b": "KWC_BLD_S025_0_F11",
+   "gap_m": 0.299,
+   "qa": [
+    -2.53,
+    9.07
+   ],
+   "qb": [
+    -2.59,
+    8.78
+   ],
+   "start": [
+    -2.93,
+    11.57
+   ],
+   "end": [
+    -4.99,
+    7.98
+   ],
+   "start_clearance_m": 0.831,
+   "end_clearance_m": 0.964,
+   "path": [
+    [
+     -2.93,
+     11.57
+    ],
+    [
+     -2.53,
+     9.07
+    ],
+    [
+     -2.59,
+     8.78
+    ],
+    [
+     -4.99,
+     7.98
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.389,
+      "dz_m": -2.05,
+      "steps": 11
+     },
+     {
+      "gap_m": 0.299,
+      "dz_m": -2.05,
+      "steps": 11
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_218_F12",
+     "piece_b": "KWC_BLD_S025_4_F12",
+     "dz_m": -2.05,
+     "steps": 11,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_218_F12",
+     "piece_b": "KWC_BLD_S025_0_F11",
+     "gap_m": 0.299,
+     "dz_m": -2.05,
+     "steps": 11
+    }
+   },
+   "evidence": "estimate:candidate connector (gap<=1m)",
+   "legacy_v57_point_probe": {
+    "a": "K5B",
+    "b": "QL",
+    "evidence": "estimate:candidate connector (gap<=1m)",
+    "gap_m": 0.389,
+    "dz_m": -2.05,
+    "steps_needed_riser_le_0p20": 11,
+    "stair_run_m": 3.08,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 109,
+    "probe_collisions": 8,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "verdict": "NO_PATH_support_constrained_capsule",
+    "cell_m": 0.25,
+    "note": "no grid path inside A/B decks keeping 0.30m from third buildings"
+   },
+   "overall": "FAIL_capsule_third_building"
+  },
+  {
+   "length_m": 4.79,
+   "samples": 98,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.0,
+    "worst": [
+     "KWC_BLD_247_F12",
+     -17.23,
+     6.35,
+     15.67
+    ],
+    "fail_samples": 49,
+    "fail_pids": [
+     "KWC_BLD_247_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_247_F12",
+      -17.48,
+      6.73,
+      16.06,
+      0.298
+     ],
+     [
+      "KWC_BLD_247_F12",
+      -17.45,
+      6.69,
+      15.87,
+      0.263
+     ],
+     [
+      "KWC_BLD_247_F12",
+      -17.42,
+      6.64,
+      15.87,
+      0.227
+     ],
+     [
+      "KWC_BLD_247_F12",
+      -17.4,
+      6.6,
+      15.87,
+      0.192
+     ],
+     [
+      "KWC_BLD_247_F12",
+      -17.37,
+      6.56,
+      15.87,
+      0.156
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 18,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_deck",
+    "deck_fraction": 1.0,
+    "virtual_fraction": 0.0,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 16.46,
+    "z1": 14.48,
+    "dz_m": -1.98,
+    "steps": 10,
+    "riser_m": 0.198,
+    "tread_m": 0.28,
+    "stair_run_m": 2.8,
+    "max_sample_jump_m": 0.198,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "FAIL",
+     "min_clearance_m": 0.0,
+     "min_clearance_note": null,
+     "fail_samples": 49,
+     "fail_pids": [
+      "KWC_BLD_247_F12",
+      "KWC_BLD_S025_2_F12"
+     ]
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 0.832,
+     "min_clearance_note": null,
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "host_overlap_m2_of_fail_pids": {
+     "KWC_BLD_247_F12": 3.526,
+     "KWC_BLD_S025_2_F12": 9.281
+    }
+   },
+   "a": "S",
+   "b": "QL",
+   "piece_a": "KWC_BLD_228_F12",
+   "piece_b": "KWC_BLD_S025_4_F12",
+   "gap_m": 0.0,
+   "qa": [
+    -17.02,
+    6.02
+   ],
+   "qb": [
+    -17.02,
+    6.02
+   ],
+   "start": [
+    -18.32,
+    8.02
+   ],
+   "end": [
+    -17.02,
+    3.62
+   ],
+   "start_clearance_m": 1.4,
+   "end_clearance_m": 0.624,
+   "path": [
+    [
+     -18.32,
+     8.02
+    ],
+    [
+     -17.02,
+     6.02
+    ],
+    [
+     -17.02,
+     3.62
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.081,
+      "dz_m": -1.98,
+      "steps": 10
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_228_F12",
+     "piece_b": "KWC_BLD_S025_4_F12",
+     "dz_m": -1.98,
+     "steps": 10,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_228_F12",
+     "piece_b": "KWC_BLD_S025_4_F12",
+     "gap_m": 0.0,
+     "dz_m": -1.98,
+     "steps": 10
+    }
+   },
+   "evidence": "estimate:candidate connector (gap<=1m)",
+   "legacy_v57_point_probe": {
+    "a": "S",
+    "b": "QL",
+    "evidence": "estimate:candidate connector (gap<=1m)",
+    "gap_m": 0.081,
+    "dz_m": -1.98,
+    "steps_needed_riser_le_0p20": 10,
+    "stair_run_m": 2.8,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 124,
+    "probe_collisions": 5,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "verdict": "NO_PATH_support_constrained_capsule",
+    "cell_m": 0.25,
+    "note": "no grid path inside A/B decks keeping 0.30m from third buildings"
+   },
+   "overall": "FAIL_capsule_third_building"
+  },
+  {
+   "length_m": 4.0,
+   "samples": 81,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "PASS_vs_third_buildings_only",
+    "min_clearance_m": 2.348,
+    "worst": [
+     "KWC_BLD_248_F13",
+     -26.25,
+     -10.01,
+     14.54
+    ],
+    "fail_samples": 0,
+    "fail_pids": [],
+    "fail_examples": [],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 0,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_deck",
+    "deck_fraction": 1.0,
+    "virtual_fraction": 0.0,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 14.54,
+    "z1": 13.68,
+    "dz_m": -0.86,
+    "steps": 5,
+    "riser_m": 0.172,
+    "tread_m": 0.28,
+    "stair_run_m": 1.4,
+    "max_sample_jump_m": 0.172,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   },
+   "capsule_sensitivity": {
+    "excl_quarantine4": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 2.348,
+     "min_clearance_note": null,
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "excl_host_overlapping_fragments": {
+     "capsule_verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": null,
+     "min_clearance_note": "null = no obstacle within 3m path-bbox prefilter",
+     "fail_samples": 0,
+     "fail_pids": []
+    },
+    "host_overlap_m2_of_fail_pids": {}
+   },
+   "a": "WA",
+   "b": "WC",
+   "piece_a": "KWC_BLD_S024_0_F13",
+   "piece_b": "KWC_BLD_230_F10",
+   "gap_m": 0.0,
+   "qa": [
+    -26.25,
+    -8.01
+   ],
+   "qb": [
+    -26.25,
+    -8.01
+   ],
+   "start": [
+    -26.25,
+    -10.01
+   ],
+   "end": [
+    -27.45,
+    -9.61
+   ],
+   "start_clearance_m": 0.606,
+   "end_clearance_m": 1.475,
+   "path": [
+    [
+     -26.25,
+     -10.01
+    ],
+    [
+     -26.25,
+     -8.01
+    ],
+    [
+     -27.45,
+     -9.61
+    ]
+   ],
+   "step_table": {
+    "original_connector_rows": [
+     {
+      "gap_m": 0.033,
+      "dz_m": -0.86,
+      "steps": 5
+     },
+     {
+      "gap_m": 0.108,
+      "dz_m": -1.06,
+      "steps": 6
+     }
+    ],
+    "representative_piece": {
+     "piece_a": "KWC_BLD_S024_0_F13",
+     "piece_b": "KWC_BLD_230_F10",
+     "dz_m": -0.86,
+     "steps": 5,
+     "note": "v57 method: largest piece per D04"
+    },
+    "closest_piece_pair": {
+     "piece_a": "KWC_BLD_S024_0_F13",
+     "piece_b": "KWC_BLD_230_F10",
+     "gap_m": 0.0,
+     "dz_m": -0.86,
+     "steps": 5
+    }
+   },
+   "evidence": "estimate:candidate connector (gap<=1m)",
+   "legacy_v57_point_probe": {
+    "a": "WA",
+    "b": "WC",
+    "evidence": "estimate:candidate connector (gap<=1m)",
+    "gap_m": 0.033,
+    "dz_m": -0.86,
+    "steps_needed_riser_le_0p20": 5,
+    "stair_run_m": 1.4,
+    "support": "deck polygons [estimate geometry]; opening [unknown]",
+    "walker_width_m": 0.6,
+    "headroom_m": 2.0,
+    "probe_samples": 38,
+    "probe_collisions": 0,
+    "walkable_asserted": false
+   },
+   "astar_support_constrained": {
+    "length_m": 1.61,
+    "samples": 35,
+    "capsule": {
+     "radius_m": 0.3,
+     "verdict": "PASS_vs_third_buildings_only",
+     "min_clearance_m": 2.283,
+     "worst": [
+      "KWC_BLD_248_F13",
+      -26.13,
+      -9.89,
+      14.02
+     ],
+     "fail_samples": 0,
+     "fail_pids": [],
+     "fail_examples": [],
+     "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+    },
+    "legacy_point_probe": {
+     "collision_samples": 0,
+     "note": "point probe only; width/headroom NOT checked by this"
+    },
+    "support": {
+     "verdict": "PASS_deck",
+     "deck_fraction": 1.0,
+     "virtual_fraction": 0.0,
+     "unsupported_length_m": 0.0
+    },
+    "continuous_z": {
+     "z0": 14.54,
+     "z1": 13.68,
+     "dz_m": -0.86,
+     "steps": 5,
+     "riser_m": 0.172,
+     "tread_m": 0.28,
+     "stair_run_m": 1.4,
+     "max_sample_jump_m": 0.172,
+     "verdict": "PASS",
+     "note": "stair placement along path is a working assumption [estimate]"
+    },
+    "headroom": {
+     "required_m": 2.0,
+     "verdict": "UNKNOWN_ceiling",
+     "fail_samples": 0
+    },
+    "opening": {
+     "verdict": "UNKNOWN",
+     "width_m": null,
+     "height_m": null,
+     "required_width_m": 0.6,
+     "required_height_m": 2.0
+    },
+    "verdict": "PATH_FOUND_virtual_probe_only",
+    "cell_m": 0.25,
+    "grid_path_points": 6,
+    "path": [
+     [
+      -26.25,
+      -10.01
+     ],
+     [
+      -26.13,
+      -9.89
+     ],
+     [
+      -26.38,
+      -9.89
+     ],
+     [
+      -26.63,
+      -9.89
+     ],
+     [
+      -26.88,
+      -9.89
+     ],
+     [
+      -27.13,
+      -9.89
+     ],
+     [
+      -27.38,
+      -9.64
+     ],
+     [
+      -27.45,
+      -9.61
+     ]
+    ]
+   },
+   "overall": "NO_CAPSULE_FAIL_but_opening/ceiling/support-structure UNKNOWN - walkability NOT asserted"
+  }
+ ],
+ "detour_candidates": {
+  "K3-WA": [
+   {
+    "kind": "astar_excl_host_overlapping_fragments_sensitivity_virtual",
+    "capsule": "PASS_vs_third_buildings_only",
+    "min_clearance_m": 2.586,
+    "fail_pids": [],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.82,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.53,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -29.06,
+      4.14
+     ],
+     [
+      -29.06,
+      3.89
+     ],
+     [
+      -29.06,
+      3.64
+     ],
+     [
+      -29.06,
+      3.39
+     ],
+     [
+      -29.31,
+      3.14
+     ],
+     [
+      -29.56,
+      2.89
+     ],
+     [
+      -29.81,
+      2.64
+     ],
+     [
+      -29.81,
+      2.39
+     ],
+     [
+      -30.06,
+      2.14
+     ],
+     [
+      -30.06,
+      1.89
+     ],
+     [
+      -29.81,
+      1.64
+     ],
+     [
+      -29.56,
+      1.39
+     ],
+     [
+      -29.31,
+      1.14
+     ],
+     [
+      -29.31,
+      0.89
+     ],
+     [
+      -29.06,
+      0.64
+     ],
+     [
+      -29.0,
+      0.61
+     ]
+    ]
+   },
+   {
+    "kind": "alt_piece_pair KWC_BLD_215_F12->KWC_BLD_S024_1_F14 gap=0.723",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.853,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.66,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -30.36,
+      2.62
+     ],
+     [
+      -30.5,
+      1.91
+     ],
+     [
+      -30.9,
+      0.01
+     ]
+    ]
+   },
+   {
+    "kind": "straight_closest_piece_pair",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.854,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.71,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -30.36,
+      2.62
+     ],
+     [
+      -30.5,
+      1.91
+     ],
+     [
+      -29.0,
+      0.61
+     ]
+    ]
+   },
+   {
+    "kind": "two_hop_via_QL_candidate_connectors[estimate]",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12",
+     "KWC_BLD_248_F13",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_deck",
+    "deck_fraction": 0.996,
+    "unsupported_length_m": 0.04,
+    "length_m": 13.94,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -19.37,
+      0.53
+     ],
+     [
+      -19.3,
+      0.5
+     ],
+     [
+      -23.07,
+      -8.61
+     ],
+     [
+      -23.07,
+      -8.61
+     ],
+     [
+      -25.07,
+      -8.61
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.82,
+    "unsupported_length_m": 0.89,
+    "length_m": 4.89,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -27.43,
+      2.4
+     ],
+     [
+      -29.0,
+      0.61
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.787,
+    "unsupported_length_m": 0.79,
+    "length_m": 3.63,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -28.93,
+      2.33
+     ],
+     [
+      -29.0,
+      0.61
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.261,
+    "fail_pids": [
+     "KWC_BLD_234_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.438,
+    "unsupported_length_m": 3.53,
+    "length_m": 6.76,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -31.93,
+      2.2
+     ],
+     [
+      -29.0,
+      0.61
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_216_F10"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.279,
+    "unsupported_length_m": 6.83,
+    "length_m": 9.43,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -33.43,
+      2.13
+     ],
+     [
+      -29.0,
+      0.61
+     ]
+    ]
+   },
+   {
+    "kind": "astar_support_constrained_capsule_virtual",
+    "capsule": "NO_PATH_support_constrained_capsule",
+    "min_clearance_m": null,
+    "fail_pids": null,
+    "support": null,
+    "deck_fraction": null,
+    "unsupported_length_m": null,
+    "length_m": null,
+    "path": null
+   }
+  ],
+  "K3-QL": [
+   {
+    "kind": "astar_excl_host_overlapping_fragments_sensitivity_virtual",
+    "capsule": "PASS_vs_third_buildings_only",
+    "min_clearance_m": null,
+    "fail_pids": [],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.845,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.52,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -20.46,
+      2.14
+     ],
+     [
+      -20.46,
+      1.89
+     ],
+     [
+      -20.46,
+      1.64
+     ],
+     [
+      -20.46,
+      1.39
+     ],
+     [
+      -20.21,
+      1.14
+     ],
+     [
+      -19.96,
+      0.89
+     ],
+     [
+      -19.71,
+      0.64
+     ],
+     [
+      -19.71,
+      0.39
+     ],
+     [
+      -19.71,
+      0.14
+     ],
+     [
+      -19.46,
+      -0.11
+     ],
+     [
+      -19.46,
+      -0.36
+     ],
+     [
+      -19.46,
+      -0.61
+     ],
+     [
+      -19.46,
+      -0.86
+     ],
+     [
+      -19.46,
+      -1.11
+     ],
+     [
+      -19.46,
+      -1.36
+     ],
+     [
+      -19.21,
+      -1.61
+     ],
+     [
+      -19.3,
+      -1.5
+     ]
+    ]
+   },
+   {
+    "kind": "straight_closest_piece_pair",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.988,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.08,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -19.37,
+      0.53
+     ],
+     [
+      -19.3,
+      0.5
+     ],
+     [
+      -18.1,
+      -1.1
+     ]
+    ]
+   },
+   {
+    "kind": "alt_piece_pair KWC_BLD_215_F12->KWC_BLD_S025_0_F11 gap=3.41",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.947,
+    "unsupported_length_m": 0.0,
+    "length_m": 7.41,
+    "path": [
+     [
+      -19.05,
+      3.38
+     ],
+     [
+      -17.85,
+      4.98
+     ],
+     [
+      -14.45,
+      5.21
+     ],
+     [
+      -12.85,
+      4.01
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.971,
+    "unsupported_length_m": 0.15,
+    "length_m": 5.05,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -18.14,
+      1.43
+     ],
+     [
+      -18.1,
+      -1.1
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.966,
+    "unsupported_length_m": 0.25,
+    "length_m": 7.25,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -16.95,
+      2.34
+     ],
+     [
+      -18.1,
+      -1.1
+     ]
+    ]
+   },
+   {
+    "kind": "two_hop_via_WA_candidate_connectors[estimate]",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12",
+     "KWC_BLD_248_F13"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.961,
+    "unsupported_length_m": 0.68,
+    "length_m": 17.6,
+    "path": [
+     [
+      -29.16,
+      4.22
+     ],
+     [
+      -30.36,
+      2.62
+     ],
+     [
+      -30.5,
+      1.91
+     ],
+     [
+      -23.07,
+      -8.61
+     ],
+     [
+      -23.07,
+      -8.61
+     ],
+     [
+      -21.87,
+      -10.21
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12",
+     "KWC_BLD_248_F13",
+     "KWC_BLD_S024_0_F13"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.612,
+    "unsupported_length_m": 1.98,
+    "length_m": 5.05,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -20.53,
+      -0.4
+     ],
+     [
+      -18.1,
+      -1.1
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_234_F12",
+     "KWC_BLD_248_F13",
+     "KWC_BLD_S024_0_F13"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.456,
+    "unsupported_length_m": 3.97,
+    "length_m": 7.25,
+    "path": [
+     [
+      -20.57,
+      2.13
+     ],
+     [
+      -21.72,
+      -1.31
+     ],
+     [
+      -18.1,
+      -1.1
+     ]
+    ]
+   },
+   {
+    "kind": "astar_support_constrained_capsule_virtual",
+    "capsule": "NO_PATH_support_constrained_capsule",
+    "min_clearance_m": null,
+    "fail_pids": null,
+    "support": null,
+    "deck_fraction": null,
+    "unsupported_length_m": null,
+    "length_m": null,
+    "path": null
+   }
+  ],
+  "K5B-QL": [
+   {
+    "kind": "astar_excl_host_overlapping_fragments_sensitivity_virtual",
+    "capsule": "PASS_vs_third_buildings_only",
+    "min_clearance_m": 0.305,
+    "fail_pids": [],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.769,
+    "unsupported_length_m": 0.4,
+    "length_m": 6.41,
+    "path": [
+     [
+      -2.93,
+      11.57
+     ],
+     [
+      -2.97,
+      11.51
+     ],
+     [
+      -2.97,
+      11.26
+     ],
+     [
+      -2.97,
+      11.01
+     ],
+     [
+      -2.97,
+      10.76
+     ],
+     [
+      -2.97,
+      10.51
+     ],
+     [
+      -2.97,
+      10.26
+     ],
+     [
+      -2.97,
+      10.01
+     ],
+     [
+      -2.72,
+      9.76
+     ],
+     [
+      -2.47,
+      9.51
+     ],
+     [
+      -2.22,
+      9.26
+     ],
+     [
+      -2.22,
+      9.01
+     ],
+     [
+      -2.22,
+      8.76
+     ],
+     [
+      -2.22,
+      8.51
+     ],
+     [
+      -2.47,
+      8.26
+     ],
+     [
+      -2.72,
+      8.26
+     ],
+     [
+      -2.97,
+      8.26
+     ],
+     [
+      -3.22,
+      8.26
+     ],
+     [
+      -3.47,
+      8.26
+     ],
+     [
+      -3.72,
+      8.26
+     ],
+     [
+      -3.97,
+      8.26
+     ],
+     [
+      -4.22,
+      8.26
+     ],
+     [
+      -4.47,
+      8.26
+     ],
+     [
+      -4.72,
+      8.26
+     ],
+     [
+      -4.97,
+      8.26
+     ],
+     [
+      -5.09,
+      8.38
+     ]
+    ]
+   },
+   {
+    "kind": "straight_closest_piece_pair",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_3_F13"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.954,
+    "unsupported_length_m": 0.0,
+    "length_m": 5.36,
+    "path": [
+     [
+      -2.93,
+      11.57
+     ],
+     [
+      -2.53,
+      9.07
+     ],
+     [
+      -2.59,
+      8.78
+     ],
+     [
+      -4.99,
+      7.98
+     ]
+    ]
+   },
+   {
+    "kind": "alt_piece_pair KWC_BLD_218_F12->KWC_BLD_S025_4_F12 gap=0.389",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_228_F12",
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.937,
+    "unsupported_length_m": 0.0,
+    "length_m": 5.44,
+    "path": [
+     [
+      -12.27,
+      12.04
+     ],
+     [
+      -14.77,
+      11.64
+     ],
+     [
+      -14.85,
+      11.26
+     ],
+     [
+      -15.15,
+      8.76
+     ]
+    ]
+   },
+   {
+    "kind": "two_hop_via_S_candidate_connectors[estimate]",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_247_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.987,
+    "unsupported_length_m": 0.12,
+    "length_m": 11.1,
+    "path": [
+     [
+      -12.36,
+      12.06
+     ],
+     [
+      -14.86,
+      11.66
+     ],
+     [
+      -14.9,
+      11.5
+     ],
+     [
+      -17.02,
+      6.02
+     ],
+     [
+      -17.02,
+      6.02
+     ],
+     [
+      -16.62,
+      3.52
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_3_F13"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.941,
+    "unsupported_length_m": 0.3,
+    "length_m": 4.96,
+    "path": [
+     [
+      -2.93,
+      11.57
+     ],
+     [
+      -5.16,
+      10.42
+     ],
+     [
+      -4.99,
+      7.98
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_3_F13"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.918,
+    "unsupported_length_m": 0.35,
+    "length_m": 4.15,
+    "path": [
+     [
+      -2.93,
+      11.57
+     ],
+     [
+      -3.86,
+      9.67
+     ],
+     [
+      -4.99,
+      7.98
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S026_1_F11"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.513,
+    "unsupported_length_m": 3.68,
+    "length_m": 7.52,
+    "path": [
+     [
+      -2.93,
+      11.57
+     ],
+     [
+      -1.26,
+      8.18
+     ],
+     [
+      -4.99,
+      7.98
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S026_1_F11"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.346,
+    "unsupported_length_m": 6.67,
+    "length_m": 10.16,
+    "path": [
+     [
+      -2.93,
+      11.57
+     ],
+     [
+      0.04,
+      7.43
+     ],
+     [
+      -4.99,
+      7.98
+     ]
+    ]
+   },
+   {
+    "kind": "astar_support_constrained_capsule_virtual",
+    "capsule": "NO_PATH_support_constrained_capsule",
+    "min_clearance_m": null,
+    "fail_pids": null,
+    "support": null,
+    "deck_fraction": null,
+    "unsupported_length_m": null,
+    "length_m": null,
+    "path": null
+   }
+  ],
+  "S-QL": [
+   {
+    "kind": "astar_excl_host_overlapping_fragments_sensitivity_virtual",
+    "capsule": "PASS_vs_third_buildings_only",
+    "min_clearance_m": 1.057,
+    "fail_pids": [],
+    "support": "PASS_deck",
+    "deck_fraction": 1.0,
+    "unsupported_length_m": 0.0,
+    "length_m": 5.33,
+    "path": [
+     [
+      -19.02,
+      7.32
+     ],
+     [
+      -19.04,
+      7.24
+     ],
+     [
+      -18.79,
+      6.99
+     ],
+     [
+      -18.54,
+      6.99
+     ],
+     [
+      -18.29,
+      6.74
+     ],
+     [
+      -18.04,
+      6.49
+     ],
+     [
+      -17.79,
+      6.24
+     ],
+     [
+      -17.54,
+      6.24
+     ],
+     [
+      -17.29,
+      6.24
+     ],
+     [
+      -17.04,
+      6.24
+     ],
+     [
+      -16.79,
+      5.99
+     ],
+     [
+      -16.79,
+      5.74
+     ],
+     [
+      -16.79,
+      5.49
+     ],
+     [
+      -16.79,
+      5.24
+     ],
+     [
+      -16.79,
+      4.99
+     ],
+     [
+      -16.79,
+      4.74
+     ],
+     [
+      -16.79,
+      4.49
+     ],
+     [
+      -16.79,
+      4.24
+     ],
+     [
+      -17.04,
+      3.99
+     ],
+     [
+      -17.04,
+      3.74
+     ],
+     [
+      -17.02,
+      3.62
+     ]
+    ]
+   },
+   {
+    "kind": "straight_closest_piece_pair",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_247_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_deck",
+    "deck_fraction": 1.0,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.79,
+    "path": [
+     [
+      -18.32,
+      8.02
+     ],
+     [
+      -17.02,
+      6.02
+     ],
+     [
+      -17.02,
+      3.62
+     ]
+    ]
+   },
+   {
+    "kind": "alt_piece_pair KWC_BLD_228_F12->KWC_BLD_S025_0_F11 gap=0.081",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_2_F12",
+     "KWC_BLD_S025_3_F13"
+    ],
+    "support": "PASS_only_with_virtual_structure[estimate]",
+    "deck_fraction": 0.99,
+    "unsupported_length_m": 0.0,
+    "length_m": 4.85,
+    "path": [
+     [
+      -16.93,
+      9.99
+     ],
+     [
+      -14.93,
+      11.29
+     ],
+     [
+      -14.85,
+      11.26
+     ],
+     [
+      -13.55,
+      9.26
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_deck",
+    "deck_fraction": 1.0,
+    "unsupported_length_m": 0.0,
+    "length_m": 6.33,
+    "path": [
+     [
+      -18.32,
+      8.02
+     ],
+     [
+      -15.58,
+      6.45
+     ],
+     [
+      -17.02,
+      3.62
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_+3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "PASS_deck",
+    "deck_fraction": 1.0,
+    "unsupported_length_m": 0.0,
+    "length_m": 8.67,
+    "path": [
+     [
+      -18.32,
+      8.02
+     ],
+     [
+      -14.14,
+      6.87
+     ],
+     [
+      -17.02,
+      3.62
+     ]
+    ]
+   },
+   {
+    "kind": "two_hop_via_K5B_candidate_connectors[estimate]",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_237_F12",
+     "KWC_BLD_S025_3_F13"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.978,
+    "unsupported_length_m": 0.37,
+    "length_m": 17.83,
+    "path": [
+     [
+      -16.9,
+      10.2
+     ],
+     [
+      -14.9,
+      11.5
+     ],
+     [
+      -14.86,
+      11.66
+     ],
+     [
+      -2.53,
+      9.07
+     ],
+     [
+      -2.59,
+      8.78
+     ],
+     [
+      -4.59,
+      7.48
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-1.5m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_215_F12",
+     "KWC_BLD_247_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.576,
+    "unsupported_length_m": 2.09,
+    "length_m": 4.87,
+    "path": [
+     [
+      -18.32,
+      8.02
+     ],
+     [
+      -18.46,
+      5.59
+     ],
+     [
+      -17.02,
+      3.62
+     ]
+    ]
+   },
+   {
+    "kind": "waypoint_offset_-3.0m_virtual",
+    "capsule": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_215_F12",
+     "KWC_BLD_247_F12",
+     "KWC_BLD_S025_2_F12"
+    ],
+    "support": "FAIL_unsupported",
+    "deck_fraction": 0.421,
+    "unsupported_length_m": 3.81,
+    "length_m": 6.53,
+    "path": [
+     [
+      -18.32,
+      8.02
+     ],
+     [
+      -19.9,
+      5.17
+     ],
+     [
+      -17.02,
+      3.62
+     ]
+    ]
+   },
+   {
+    "kind": "astar_support_constrained_capsule_virtual",
+    "capsule": "NO_PATH_support_constrained_capsule",
+    "min_clearance_m": null,
+    "fail_pids": null,
+    "support": null,
+    "deck_fraction": null,
+    "unsupported_length_m": null,
+    "length_m": null,
+    "path": null
+   }
+  ]
+ },
+ "sectionA_virtual_walk": {
+  "length_m": 26.84,
+  "samples": 541,
+  "capsule": {
+   "radius_m": 0.3,
+   "verdict": "FAIL",
+   "min_clearance_m": 0.013,
+   "worst": [
+    "KWC_BLD_243_F12",
+    -18.26,
+    17.42,
+    17.45
+   ],
+   "fail_samples": 34,
+   "fail_pids": [
+    "KWC_BLD_217_F12",
+    "KWC_BLD_225_F11",
+    "KWC_BLD_243_F12"
+   ],
+   "fail_examples": [
+    [
+     "KWC_BLD_225_F11",
+     -16.43,
+     23.4,
+     18.79,
+     0.286
+    ],
+    [
+     "KWC_BLD_225_F11",
+     -16.48,
+     23.38,
+     18.79,
+     0.242
+    ],
+    [
+     "KWC_BLD_225_F11",
+     -16.53,
+     23.35,
+     18.79,
+     0.202
+    ],
+    [
+     "KWC_BLD_225_F11",
+     -16.57,
+     23.33,
+     18.79,
+     0.163
+    ],
+    [
+     "KWC_BLD_225_F11",
+     -16.62,
+     23.31,
+     18.79,
+     0.124
+    ]
+   ],
+   "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+  },
+  "legacy_point_probe": {
+   "collision_samples": 0,
+   "note": "point probe only; width/headroom NOT checked by this"
+  },
+  "support": {
+   "verdict": "PASS_deck",
+   "deck_fraction": 1.0,
+   "virtual_fraction": 0.0,
+   "unsupported_length_m": 0.0
+  },
+  "continuous_z": {
+   "z0": 18.79,
+   "z1": 17.45,
+   "dz_m": -1.34,
+   "steps": 7,
+   "riser_m": 0.191,
+   "tread_m": 0.28,
+   "stair_run_m": 1.96,
+   "max_sample_jump_m": 0.191,
+   "verdict": "PASS",
+   "note": "stair placement along path is a working assumption [estimate]"
+  },
+  "headroom": {
+   "required_m": 2.0,
+   "verdict": "UNKNOWN_ceiling",
+   "fail_samples": 0
+  },
+  "opening": {
+   "verdict": "UNKNOWN",
+   "width_m": null,
+   "height_m": null,
+   "required_width_m": 0.6,
+   "required_height_m": 2.0
+  },
+  "route_ids": [
+   "K1_centroid",
+   "K1_X_boundary",
+   "step_bottom_X",
+   "X_centroid",
+   "X_K2_bridge_mid",
+   "K2_centroid"
+  ],
+  "path": [
+   [
+    -10.26,
+    26.2
+   ],
+   [
+    -16.71,
+    23.27
+   ],
+   [
+    -15.38,
+    21.44
+   ],
+   [
+    -12.19,
+    19.75
+   ],
+   [
+    -18.22,
+    17.4
+   ],
+   [
+    -25.13,
+    20.05
+   ]
+  ],
+  "v56_step_count": 8,
+  "v56_riser_m": 0.167,
+  "note": "K1-X/X-K2 existence documented; geometry/opening/ceiling estimate/unknown. Virtual walk only, walkability NOT asserted.",
+  "capsule_sensitivity": {
+   "excl_quarantine4": {
+    "capsule_verdict": "FAIL",
+    "min_clearance_m": 0.013,
+    "min_clearance_note": null,
+    "fail_samples": 34,
+    "fail_pids": [
+     "KWC_BLD_217_F12",
+     "KWC_BLD_225_F11",
+     "KWC_BLD_243_F12"
+    ]
+   },
+   "excl_host_overlapping_fragments": {
+    "capsule_verdict": "FAIL",
+    "min_clearance_m": 0.288,
+    "min_clearance_note": null,
+    "fail_samples": 2,
+    "fail_pids": [
+     "KWC_BLD_217_F12"
+    ]
+   },
+   "host_overlap_m2_of_fail_pids": {
+    "KWC_BLD_217_F12": 0.0,
+    "KWC_BLD_225_F11": 0.284,
+    "KWC_BLD_243_F12": 0.077
+   }
+  },
+  "bridge_shift_variants_virtual": {
+   "bridge_mid_y-1.0m": {
+    "capsule_verdict": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_217_F12",
+     "KWC_BLD_225_F11",
+     "KWC_BLD_236_F12",
+     "KWC_BLD_243_F12"
+    ],
+    "support_verdict": "FAIL_unsupported",
+    "unsupported_length_m": 3.24
+   },
+   "bridge_mid_y-0.5m": {
+    "capsule_verdict": "FAIL",
+    "min_clearance_m": 0.0,
+    "fail_pids": [
+     "KWC_BLD_217_F12",
+     "KWC_BLD_225_F11",
+     "KWC_BLD_236_F12",
+     "KWC_BLD_243_F12"
+    ],
+    "support_verdict": "FAIL_unsupported",
+    "unsupported_length_m": 0.2
+   },
+   "bridge_mid_y+0.5m": {
+    "capsule_verdict": "FAIL",
+    "min_clearance_m": 0.046,
+    "fail_pids": [
+     "KWC_BLD_225_F11"
+    ],
+    "support_verdict": "PASS_deck",
+    "unsupported_length_m": 0.0
+   },
+   "bridge_mid_y+1.0m": {
+    "capsule_verdict": "FAIL",
+    "min_clearance_m": 0.046,
+    "fail_pids": [
+     "KWC_BLD_225_F11"
+    ],
+    "support_verdict": "PASS_deck",
+    "unsupported_length_m": 0.0
+   }
+  }
+ },
+ "sectionA_subsegments": {
+  "K1_to_X": {
+   "length_m": 12.96,
+   "samples": 262,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.046,
+    "worst": [
+     "KWC_BLD_225_F11",
+     -16.71,
+     23.27,
+     17.64
+    ],
+    "fail_samples": 13,
+    "fail_pids": [
+     "KWC_BLD_225_F11"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_225_F11",
+      -16.43,
+      23.4,
+      17.83,
+      0.286
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.48,
+      23.38,
+      17.83,
+      0.242
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.53,
+      23.35,
+      17.83,
+      0.202
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.57,
+      23.33,
+      17.83,
+      0.163
+     ],
+     [
+      "KWC_BLD_225_F11",
+      -16.62,
+      23.31,
+      17.64,
+      0.124
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 0,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_deck",
+    "deck_fraction": 1.0,
+    "virtual_fraction": 0.0,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 18.79,
+    "z1": 17.45,
+    "dz_m": -1.34,
+    "steps": 7,
+    "riser_m": 0.191,
+    "tread_m": 0.28,
+    "stair_run_m": 1.96,
+    "max_sample_jump_m": 0.191,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   }
+  },
+  "X_to_K2": {
+   "length_m": 13.88,
+   "samples": 280,
+   "capsule": {
+    "radius_m": 0.3,
+    "verdict": "FAIL",
+    "min_clearance_m": 0.013,
+    "worst": [
+     "KWC_BLD_243_F12",
+     -18.26,
+     17.42,
+     17.45
+    ],
+    "fail_samples": 21,
+    "fail_pids": [
+     "KWC_BLD_217_F12",
+     "KWC_BLD_243_F12"
+    ],
+    "fail_examples": [
+     [
+      "KWC_BLD_243_F12",
+      -17.61,
+      17.63,
+      17.45,
+      0.293
+     ],
+     [
+      "KWC_BLD_243_F12",
+      -17.66,
+      17.62,
+      17.45,
+      0.271
+     ],
+     [
+      "KWC_BLD_243_F12",
+      -17.71,
+      17.6,
+      17.45,
+      0.248
+     ],
+     [
+      "KWC_BLD_243_F12",
+      -17.75,
+      17.58,
+      17.45,
+      0.226
+     ],
+     [
+      "KWC_BLD_243_F12",
+      -17.8,
+      17.56,
+      17.45,
+      0.203
+     ]
+    ],
+    "note": "host interiors/partitions excluded [unknown]; not a corridor-width check"
+   },
+   "legacy_point_probe": {
+    "collision_samples": 0,
+    "note": "point probe only; width/headroom NOT checked by this"
+   },
+   "support": {
+    "verdict": "PASS_deck",
+    "deck_fraction": 1.0,
+    "virtual_fraction": 0.0,
+    "unsupported_length_m": 0.0
+   },
+   "continuous_z": {
+    "z0": 17.45,
+    "z1": 17.45,
+    "dz_m": 0.0,
+    "steps": 0,
+    "riser_m": 0.0,
+    "tread_m": 0.28,
+    "stair_run_m": 0.0,
+    "max_sample_jump_m": 0.0,
+    "verdict": "PASS",
+    "note": "stair placement along path is a working assumption [estimate]"
+   },
+   "headroom": {
+    "required_m": 2.0,
+    "verdict": "UNKNOWN_ceiling",
+    "fail_samples": 0
+   },
+   "opening": {
+    "verdict": "UNKNOWN",
+    "width_m": null,
+    "height_m": null,
+    "required_width_m": 0.6,
+    "required_height_m": 2.0
+   }
+  }
+ }
+}
