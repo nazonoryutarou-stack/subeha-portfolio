@@ -1,0 +1,12 @@
+name,width_m,height_m,label,state,passage,note
+street_entrance_road_level,1.6,2.3,temporary,open_frame,PASS_vs_assumption,road-level entrance; NOT ground-alley connection
+L_corner_K1_to_XK2,1.6,3.45,inferred,open_cut_v60,PASS_vs_assumption,
+K1X_connector,1.6,2.4,documented_existence/geometry_inferred,open_frame,PASS_vs_assumption,
+XK2_connector,1.6,2.4,documented_existence/geometry_inferred,open_frame,PASS_vs_assumption,
+corridor_to_vestibule_door,0.9,2.1,temporary,leaf_open_modelled,PASS_if_open; FAIL_if_closed (separate),
+tower_east_door_entry,0.9,2.1,temporary,leaf_open_modelled,PASS_if_open; FAIL_if_closed (separate),
+bulkhead_roof_door,0.9,2.1,temporary,leaf_open_modelled,PASS_if_open; FAIL_if_closed (separate),documented roof connection = 0
+bulkhead_hatch,0.8,1.1,temporary,lid_open_modelled,N/A_horizontal_hatch,
+room_door,0.9,2.1,temporary,leaf_open_modelled,PASS_if_open; FAIL_if_closed (separate),
+room_window,1.6,1.0,temporary,glazed,N/A_window,
+closed_doors_corridor,0.9,2.1,temporary,closed,FAIL_closed_by_design (not on route),
