@@ -1,0 +1,71 @@
+{
+ "version": "v55 supplement: section A route clearance 2026-12-13",
+ "assumptions": {
+  "headroom_m": 2.0,
+  "buildings_solid_ground_to_roof": true,
+  "footprints": "v45 approximate rings [estimate]",
+  "route_geometry": "node centroids [estimate]"
+ },
+ "route": [
+  {
+   "id": "corridor:K1",
+   "xy": [
+    -9.015,
+    31.089999999999996
+   ],
+   "z_m": 18.82
+  },
+  {
+   "id": "corridor:X",
+   "xy": [
+    -12.19,
+    19.75
+   ],
+   "z_m": 17.45
+  },
+  {
+   "id": "corridor:K2",
+   "xy": [
+    -25.13,
+    20.05
+   ],
+   "z_m": 17.45
+  },
+  {
+   "id": "roof:KWC_BLD_214_F13",
+   "xy": [
+    -25.13,
+    20.05
+   ],
+   "z_m": 49.25
+  }
+ ],
+ "segments": [
+  {
+   "a": "corridor:K1",
+   "b": "corridor:X",
+   "plan_dist_m": 11.78,
+   "dz_m": -1.37,
+   "collision_samples": 0,
+   "collisions": []
+  },
+  {
+   "a": "corridor:X",
+   "b": "corridor:K2",
+   "plan_dist_m": 12.94,
+   "dz_m": 0.0,
+   "collision_samples": 0,
+   "collisions": []
+  },
+  {
+   "a": "corridor:K2",
+   "b": "roof:KWC_BLD_214_F13",
+   "plan_dist_m": 0.0,
+   "dz_m": 31.8,
+   "collision_samples": 0,
+   "collisions": []
+  }
+ ],
+ "collision_sample_count": 0,
+ "note": "K1-X/X-K2 existence documented, geometry estimate; K2 stair to roof is estimate candidate. Centroid-to-centroid route is a probe, not the historical path; collisions indicate probe intersecting neighbouring massing, not proof the documented corridor is blocked."
+}
