@@ -1,0 +1,8 @@
+name,width_m,height_m,label,verdict_vs_assumption,note
+street_entrance,1.6,2.3,temporary,PASS,
+K1X_connector,1.6,2.4,documented_existence/geometry_inferred,PASS,
+XK2_connector,1.6,2.4,documented_existence/geometry_inferred,PASS,
+K2_stair_door_entry,0.9,2.1,temporary,PASS,
+K2_roof_door,0.9,2.1,temporary,PASS,
+K2_roof_hatch,0.8,1.1,temporary,N/A_horizontal_hatch,horizontal hatch over south landing; roof connection documented=0
+closed_doors_corridor,0.9,2.1,temporary,PASS,

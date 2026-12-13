@@ -1,0 +1,8226 @@
+{
+ "version": "v59 vertical slice phase1 2026-12-13",
+ "instruction": "RYU-KOWLOON-VERTICALSLICE-20261213-01",
+ "base": "kowloon-base-v30.blend",
+ "base_sha256": "f98b2a29b079c7784a22a5da82cf665b5038d0e2dbcc057001158d347cde1a2e",
+ "era_assumption": "c.1992 pre-demolition prototype basis [assumption]",
+ "route": [
+  {
+   "id": "street_entrance",
+   "x": -11.2,
+   "y": 46.0,
+   "z": 18.79
+  },
+  {
+   "id": "approach_alley",
+   "x": -11.2,
+   "y": 40.5,
+   "z": 18.79
+  },
+  {
+   "id": "K1_entrance",
+   "x": -11.2,
+   "y": 39.9,
+   "z": 18.79
+  },
+  {
+   "id": "K1_corridor",
+   "x": -11.2,
+   "y": 30.0,
+   "z": 18.79
+  },
+  {
+   "id": "K1_corridor_south",
+   "x": -11.2,
+   "y": 24.0,
+   "z": 18.79
+  },
+  {
+   "id": "K1X_step_0",
+   "x": -11.2,
+   "y": 23.86,
+   "z": 18.6225
+  },
+  {
+   "id": "K1X_step_1",
+   "x": -11.2,
+   "y": 23.58,
+   "z": 18.455
+  },
+  {
+   "id": "K1X_step_2",
+   "x": -11.2,
+   "y": 23.3,
+   "z": 18.287499999999998
+  },
+  {
+   "id": "K1X_step_3",
+   "x": -11.2,
+   "y": 23.02,
+   "z": 18.119999999999997
+  },
+  {
+   "id": "K1X_step_4",
+   "x": -11.2,
+   "y": 22.74,
+   "z": 17.9525
+  },
+  {
+   "id": "K1X_step_5",
+   "x": -11.2,
+   "y": 22.46,
+   "z": 17.785
+  },
+  {
+   "id": "K1X_step_6",
+   "x": -11.2,
+   "y": 22.18,
+   "z": 17.6175
+  },
+  {
+   "id": "K1X_step_7",
+   "x": -11.2,
+   "y": 21.9,
+   "z": 17.45
+  },
+  {
+   "id": "junction_landing",
+   "x": -11.2,
+   "y": 19.740000000000002,
+   "z": 17.45
+  },
+  {
+   "id": "X_corridor",
+   "x": -15.0,
+   "y": 19.740000000000002,
+   "z": 17.45
+  },
+  {
+   "id": "XK2_connector",
+   "x": -18.2,
+   "y": 19.740000000000002,
+   "z": 17.45
+  },
+  {
+   "id": "K2_corridor",
+   "x": -23.4,
+   "y": 19.740000000000002,
+   "z": 17.45
+  },
+  {
+   "id": "K2_stair_door",
+   "x": -23.83,
+   "y": 18.75,
+   "z": 17.45
+  },
+  {
+   "id": "K2_stair_entry_landing",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 17.45
+  },
+  {
+   "id": "K2_stair_0",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 17.45
+  },
+  {
+   "id": "K2_stair_1",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 18.863333333333333
+  },
+  {
+   "id": "K2_stair_2",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 18.863333333333333
+  },
+  {
+   "id": "K2_stair_3",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 20.099999999999998
+  },
+  {
+   "id": "K2_stair_4",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 20.099999999999998
+  },
+  {
+   "id": "K2_stair_5",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 21.513333333333332
+  },
+  {
+   "id": "K2_stair_6",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 21.513333333333332
+  },
+  {
+   "id": "K2_stair_7",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 22.749999999999996
+  },
+  {
+   "id": "K2_stair_8",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 22.75
+  },
+  {
+   "id": "K2_stair_9",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 24.163333333333334
+  },
+  {
+   "id": "K2_stair_10",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 24.163333333333334
+  },
+  {
+   "id": "K2_stair_11",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 25.4
+  },
+  {
+   "id": "K2_stair_12",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 25.4
+  },
+  {
+   "id": "K2_stair_13",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 26.813333333333333
+  },
+  {
+   "id": "K2_stair_14",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 26.813333333333333
+  },
+  {
+   "id": "K2_stair_15",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 28.049999999999997
+  },
+  {
+   "id": "K2_stair_16",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 28.049999999999997
+  },
+  {
+   "id": "K2_stair_17",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 29.46333333333333
+  },
+  {
+   "id": "K2_stair_18",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 29.46333333333333
+  },
+  {
+   "id": "K2_stair_19",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 30.699999999999996
+  },
+  {
+   "id": "K2_stair_20",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 30.7
+  },
+  {
+   "id": "K2_stair_21",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 32.11333333333333
+  },
+  {
+   "id": "K2_stair_22",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 32.11333333333333
+  },
+  {
+   "id": "K2_stair_23",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 33.35
+  },
+  {
+   "id": "K2_stair_24",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 33.349999999999994
+  },
+  {
+   "id": "K2_stair_25",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 34.76333333333333
+  },
+  {
+   "id": "K2_stair_26",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 34.76333333333333
+  },
+  {
+   "id": "K2_stair_27",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 35.99999999999999
+  },
+  {
+   "id": "K2_stair_28",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 36.0
+  },
+  {
+   "id": "K2_stair_29",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 37.413333333333334
+  },
+  {
+   "id": "K2_stair_30",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 37.413333333333334
+  },
+  {
+   "id": "K2_stair_31",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 38.65
+  },
+  {
+   "id": "K2_stair_32",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 38.65
+  },
+  {
+   "id": "K2_stair_33",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 40.06333333333333
+  },
+  {
+   "id": "K2_stair_34",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 40.06333333333333
+  },
+  {
+   "id": "K2_stair_35",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 41.3
+  },
+  {
+   "id": "K2_stair_36",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 41.3
+  },
+  {
+   "id": "K2_stair_37",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 42.71333333333333
+  },
+  {
+   "id": "K2_stair_38",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 42.71333333333333
+  },
+  {
+   "id": "K2_stair_39",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 43.949999999999996
+  },
+  {
+   "id": "K2_stair_40",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 43.95
+  },
+  {
+   "id": "K2_stair_41",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 45.36333333333334
+  },
+  {
+   "id": "K2_stair_42",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 45.36333333333334
+  },
+  {
+   "id": "K2_stair_43",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 46.6
+  },
+  {
+   "id": "K2_stair_44",
+   "x": -25.63,
+   "y": 18.6,
+   "z": 46.599999999999994
+  },
+  {
+   "id": "K2_stair_45",
+   "x": -25.63,
+   "y": 21.5,
+   "z": 48.01333333333333
+  },
+  {
+   "id": "K2_stair_46",
+   "x": -24.63,
+   "y": 21.5,
+   "z": 48.01333333333333
+  },
+  {
+   "id": "K2_stair_47",
+   "x": -24.63,
+   "y": 18.6,
+   "z": 49.24999999999999
+  },
+  {
+   "id": "K2_roof_door",
+   "x": -23.83,
+   "y": 18.75,
+   "z": 49.25
+  },
+  {
+   "id": "K2_roof",
+   "x": -22.5,
+   "y": 19.74,
+   "z": 49.25
+  }
+ ],
+ "route_segments": [
+  "street entrance (road level) [documented level / inferred position]",
+  "approach alley/road deck [inferred; ground alley unknown - blocker]",
+  "K1 corridor [documented existence / inferred geometry]",
+  "8 steps down K1->X [inferred; dz is model-assumption difference]",
+  "X/K2 corridor [documented existence / inferred geometry]",
+  "K2 stair tower 12 floors [temporary candidate, position unknown]",
+  "K2 roof [temporary opening; documented roof connection = 0]"
+ ],
+ "elements": [
+  {
+   "name": "approach_deck",
+   "kind": "floor",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -16,
+    -6,
+    39.9,
+    48.0,
+    18.49,
+    18.79
+   ],
+   "note": "road-level approach deck; real alley/entrance position unknown"
+  },
+  {
+   "name": "approach_parapet_W",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -16,
+    -15.85,
+    39.9,
+    48.0,
+    18.79,
+    19.79
+   ],
+   "note": ""
+  },
+  {
+   "name": "approach_parapet_E",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -6.15,
+    -6,
+    39.9,
+    48.0,
+    18.79,
+    19.79
+   ],
+   "note": ""
+  },
+  {
+   "name": "approach_parapet_N",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -16,
+    -6,
+    47.85,
+    48.0,
+    18.79,
+    19.79
+   ],
+   "note": ""
+  },
+  {
+   "name": "entrance_jamb_W",
+   "kind": "opening_frame",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    39.75,
+    40.05,
+    18.79,
+    21.09
+   ],
+   "note": ""
+  },
+  {
+   "name": "entrance_jamb_E",
+   "kind": "opening_frame",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    39.75,
+    40.05,
+    18.79,
+    21.09
+   ],
+   "note": ""
+  },
+  {
+   "name": "entrance_lintel",
+   "kind": "opening_frame",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -10.25,
+    39.75,
+    40.05,
+    21.09,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "entrance_sign",
+   "kind": "sign",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.3,
+    -10.1,
+    39.98,
+    40.08,
+    21.44,
+    22.14
+   ],
+   "note": "placeholder sign; no historical text claimed"
+  },
+  {
+   "name": "K1_corr_floor",
+   "kind": "floor",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    24.0,
+    39.9,
+    18.64,
+    18.79
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_ceiling",
+   "kind": "ceiling",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    24.0,
+    39.9,
+    21.19,
+    21.34
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall0_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    21.76,
+    25.55,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall0_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    26.45,
+    29.55,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall0_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    30.45,
+    33.55,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall0_3",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    34.45,
+    37.05,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall0_4",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    37.95,
+    39.9,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door0_0",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.12,
+    -12.03,
+    25.55,
+    26.45,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel0_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    25.55,
+    26.45,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door0_1",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.12,
+    -12.03,
+    29.55,
+    30.45,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel0_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    29.55,
+    30.45,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door0_2",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.12,
+    -12.03,
+    33.55,
+    34.45,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel0_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    33.55,
+    34.45,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door0_3",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -12.12,
+    -12.03,
+    37.05,
+    37.95,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel0_3",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    37.05,
+    37.95,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall1_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    21.76,
+    25.55,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall1_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    26.45,
+    29.55,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall1_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    30.45,
+    33.55,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall1_3",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    34.45,
+    37.05,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_wall1_4",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    37.95,
+    39.9,
+    18.79,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door1_0",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -10.37,
+    -10.28,
+    25.55,
+    26.45,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel1_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    25.55,
+    26.45,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door1_1",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -10.37,
+    -10.28,
+    29.55,
+    30.45,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel1_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    29.55,
+    30.45,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door1_2",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -10.37,
+    -10.28,
+    33.55,
+    34.45,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel1_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    33.55,
+    34.45,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1_corr_door1_3",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -10.37,
+    -10.28,
+    37.05,
+    37.95,
+    18.79,
+    20.89
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "K1_corr_doorlintel1_3",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    37.05,
+    37.95,
+    20.89,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "junction_landing_floor",
+   "kind": "floor",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    18.94,
+    21.76,
+    17.3,
+    17.45
+   ],
+   "note": ""
+  },
+  {
+   "name": "junction_ceiling",
+   "kind": "ceiling",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    18.94,
+    24.0,
+    21.19,
+    21.34
+   ],
+   "note": ""
+  },
+  {
+   "name": "junction_wall_W",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.15,
+    -12.0,
+    20.54,
+    24.0,
+    17.45,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "junction_wall_E",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -10.4,
+    -10.25,
+    20.54,
+    24.0,
+    17.45,
+    21.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K1X_step_0",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    23.72,
+    24.0,
+    18.452,
+    18.622
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_1",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    23.44,
+    23.72,
+    18.285,
+    18.455
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_2",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    23.16,
+    23.44,
+    18.117,
+    18.287
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_3",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    22.88,
+    23.16,
+    17.95,
+    18.12
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_4",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    22.6,
+    22.88,
+    17.782,
+    17.953
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_5",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    22.32,
+    22.6,
+    17.615,
+    17.785
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_6",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    22.04,
+    22.32,
+    17.447,
+    17.617
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_step_7",
+   "kind": "stair_step",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    21.76,
+    22.04,
+    17.28,
+    17.45
+   ],
+   "note": "level-change expression; dz is model-assumption difference"
+  },
+  {
+   "name": "K1X_handrail_W",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -11.94,
+    24.0,
+    19.69
+   ],
+   "p1": [
+    -11.94,
+    21.76,
+    18.35
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_W_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -11.94,
+    24.0,
+    18.79
+   ],
+   "p1": [
+    -11.94,
+    24.0,
+    19.69
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_W_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -11.94,
+    23.253,
+    18.343
+   ],
+   "p1": [
+    -11.94,
+    23.253,
+    19.243
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_W_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -11.94,
+    22.507,
+    17.897
+   ],
+   "p1": [
+    -11.94,
+    22.507,
+    18.797
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_W_3",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -11.94,
+    21.76,
+    17.45
+   ],
+   "p1": [
+    -11.94,
+    21.76,
+    18.35
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_handrail_E",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -10.46,
+    24.0,
+    19.69
+   ],
+   "p1": [
+    -10.46,
+    21.76,
+    18.35
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_E_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -10.46,
+    24.0,
+    18.79
+   ],
+   "p1": [
+    -10.46,
+    24.0,
+    19.69
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_E_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -10.46,
+    23.253,
+    18.343
+   ],
+   "p1": [
+    -10.46,
+    23.253,
+    19.243
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_E_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -10.46,
+    22.507,
+    17.897
+   ],
+   "p1": [
+    -10.46,
+    22.507,
+    18.797
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K1X_railpost_E_3",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -10.46,
+    21.76,
+    17.45
+   ],
+   "p1": [
+    -10.46,
+    21.76,
+    18.35
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_floor",
+   "kind": "floor",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -28.0,
+    -10.4,
+    18.94,
+    20.54,
+    17.3,
+    17.45
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_ceiling",
+   "kind": "ceiling",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -28.0,
+    -10.4,
+    18.94,
+    20.54,
+    19.85,
+    20.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall0_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -28.0,
+    -27.25,
+    18.79,
+    18.94,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall0_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -26.35,
+    -21.95,
+    18.79,
+    18.94,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall0_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -21.05,
+    -15.45,
+    18.79,
+    18.94,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall0_3",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -14.55,
+    -10.4,
+    18.79,
+    18.94,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_door0_0",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -27.25,
+    -26.35,
+    18.82,
+    18.91,
+    17.45,
+    19.55
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "XK2_corr_doorlintel0_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -27.25,
+    -26.35,
+    18.79,
+    18.94,
+    19.55,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_door0_1",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -21.95,
+    -21.05,
+    18.82,
+    18.91,
+    17.45,
+    19.55
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "XK2_corr_doorlintel0_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -21.95,
+    -21.05,
+    18.79,
+    18.94,
+    19.55,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_door0_2",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -15.45,
+    -14.55,
+    18.82,
+    18.91,
+    17.45,
+    19.55
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "XK2_corr_doorlintel0_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -15.45,
+    -14.55,
+    18.79,
+    18.94,
+    19.55,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall1_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -28.0,
+    -27.25,
+    20.54,
+    20.69,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall1_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -26.35,
+    -21.95,
+    20.54,
+    20.69,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall1_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -21.05,
+    -15.45,
+    20.54,
+    20.69,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_wall1_3",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -14.55,
+    -10.4,
+    20.54,
+    20.69,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_door1_0",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -27.25,
+    -26.35,
+    20.57,
+    20.66,
+    17.45,
+    19.55
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "XK2_corr_doorlintel1_0",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -27.25,
+    -26.35,
+    20.54,
+    20.69,
+    19.55,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_door1_1",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -21.95,
+    -21.05,
+    20.57,
+    20.66,
+    17.45,
+    19.55
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "XK2_corr_doorlintel1_1",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -21.95,
+    -21.05,
+    20.54,
+    20.69,
+    19.55,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_door1_2",
+   "kind": "door_closed",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -15.45,
+    -14.55,
+    20.57,
+    20.66,
+    17.45,
+    19.55
+   ],
+   "note": "closed door placeholder; real door position unknown"
+  },
+  {
+   "name": "XK2_corr_doorlintel1_2",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -15.45,
+    -14.55,
+    20.54,
+    20.69,
+    19.55,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "XK2_corr_endwall_W",
+   "kind": "wall",
+   "label": "inferred",
+   "shape": "box",
+   "box": [
+    -28.15,
+    -28.0,
+    18.94,
+    20.54,
+    17.45,
+    19.85
+   ],
+   "note": ""
+  },
+  {
+   "name": "connector_K1X_postW",
+   "kind": "connector_marker",
+   "label": "documented",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -11.92,
+    23.19,
+    23.29,
+    17.45,
+    21.19
+   ],
+   "note": "K1X corridor existence documented; frame geometry inferred, switchable"
+  },
+  {
+   "name": "connector_K1X_postE",
+   "kind": "connector_marker",
+   "label": "documented",
+   "shape": "box",
+   "box": [
+    -10.48,
+    -10.4,
+    23.19,
+    23.29,
+    17.45,
+    21.19
+   ],
+   "note": "K1X corridor existence documented; frame geometry inferred, switchable"
+  },
+  {
+   "name": "connector_K1X_lintel",
+   "kind": "connector_marker",
+   "label": "documented",
+   "shape": "box",
+   "box": [
+    -12.0,
+    -10.4,
+    23.19,
+    23.29,
+    21.07,
+    21.19
+   ],
+   "note": "K1X corridor existence documented; frame geometry inferred, switchable"
+  },
+  {
+   "name": "connector_XK2_postS",
+   "kind": "connector_marker",
+   "label": "documented",
+   "shape": "box",
+   "box": [
+    -18.25,
+    -18.15,
+    18.94,
+    19.02,
+    17.45,
+    19.85
+   ],
+   "note": "XK2 corridor existence documented; frame geometry inferred, switchable"
+  },
+  {
+   "name": "connector_XK2_postN",
+   "kind": "connector_marker",
+   "label": "documented",
+   "shape": "box",
+   "box": [
+    -18.25,
+    -18.15,
+    20.46,
+    20.54,
+    17.45,
+    19.85
+   ],
+   "note": "XK2 corridor existence documented; frame geometry inferred, switchable"
+  },
+  {
+   "name": "connector_XK2_lintel",
+   "kind": "connector_marker",
+   "label": "documented",
+   "shape": "box",
+   "box": [
+    -18.25,
+    -18.15,
+    18.94,
+    20.54,
+    19.73,
+    19.85
+   ],
+   "note": "XK2 corridor existence documented; frame geometry inferred, switchable"
+  },
+  {
+   "name": "K2stair_wallW_f0",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    17.45,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f0",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    17.45,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f0",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    17.45,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f0_a",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    18.3,
+    17.45,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f0_b",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    19.2,
+    22.05,
+    17.45,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f0_lintel",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.3,
+    19.2,
+    19.55,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_doorframe_f0",
+   "kind": "opening_frame",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.3,
+    18.36,
+    17.45,
+    19.55
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f0",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    17.3,
+    17.45
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f0",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    18.713,
+    18.863
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    17.457,
+    17.627
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    17.633,
+    17.803
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    17.81,
+    17.98
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    17.987,
+    18.157
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    18.163,
+    18.333
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    18.34,
+    18.51
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    18.517,
+    18.687
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f0_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    18.693,
+    18.863
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    18.87,
+    19.04
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    19.047,
+    19.217
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    19.223,
+    19.393
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    19.4,
+    19.57
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    19.577,
+    19.747
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    19.753,
+    19.923
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f0_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    19.93,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f0",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    18.35
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    19.763
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f0",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    18.35
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    19.763
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f0",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    19.763
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    21.0
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f0",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    19.763
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    21.0
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f0_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    17.45
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    18.35
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f0_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    20.1
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    21.0
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f0_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    18.157
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    19.057
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f0_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    19.482
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    20.382
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f0_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    18.863
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    19.763
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f0_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    18.863
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    19.763
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f1",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    20.1,
+    22.75
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f1",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    20.1,
+    22.75
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f1",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    20.1,
+    22.75
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f1",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    20.1,
+    22.75
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f1",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    19.95,
+    20.1
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f1",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    21.363,
+    21.513
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    20.107,
+    20.277
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    20.283,
+    20.453
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    20.46,
+    20.63
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    20.637,
+    20.807
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    20.813,
+    20.983
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    20.99,
+    21.16
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    21.167,
+    21.337
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f1_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    21.343,
+    21.513
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    21.52,
+    21.69
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    21.697,
+    21.867
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    21.873,
+    22.043
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    22.05,
+    22.22
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    22.227,
+    22.397
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    22.403,
+    22.573
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f1_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    22.58,
+    22.75
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f1",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    21.0
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    22.413
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f1",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    21.0
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    22.413
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f1",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    22.413
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    23.65
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f1",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    22.413
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    23.65
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f1_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    20.1
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    21.0
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f1_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    22.75
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    23.65
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f1_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    20.807
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    21.707
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f1_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    22.132
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    23.032
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f1_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    21.513
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    22.413
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f1_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    21.513
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    22.413
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f2",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    22.75,
+    25.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f2",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    22.75,
+    25.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f2",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    22.75,
+    25.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f2",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    22.75,
+    25.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f2",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    22.6,
+    22.75
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f2",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    24.013,
+    24.163
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    22.757,
+    22.927
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    22.933,
+    23.103
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    23.11,
+    23.28
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    23.287,
+    23.457
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    23.463,
+    23.633
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    23.64,
+    23.81
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    23.817,
+    23.987
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f2_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    23.993,
+    24.163
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    24.17,
+    24.34
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    24.347,
+    24.517
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    24.523,
+    24.693
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    24.7,
+    24.87
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    24.877,
+    25.047
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    25.053,
+    25.223
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f2_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    25.23,
+    25.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f2",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    23.65
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    25.063
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f2",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    23.65
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    25.063
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f2",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    25.063
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    26.3
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f2",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    25.063
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    26.3
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f2_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    22.75
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    23.65
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f2_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    25.4
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    26.3
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f2_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    23.457
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    24.357
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f2_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    24.782
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    25.682
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f2_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    24.163
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    25.063
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f2_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    24.163
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    25.063
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f3",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    25.4,
+    28.05
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f3",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    25.4,
+    28.05
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f3",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    25.4,
+    28.05
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f3",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    25.4,
+    28.05
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f3",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    25.25,
+    25.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f3",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    26.663,
+    26.813
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    25.407,
+    25.577
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    25.583,
+    25.753
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    25.76,
+    25.93
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    25.937,
+    26.107
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    26.113,
+    26.283
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    26.29,
+    26.46
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    26.467,
+    26.637
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f3_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    26.643,
+    26.813
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    26.82,
+    26.99
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    26.997,
+    27.167
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    27.173,
+    27.343
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    27.35,
+    27.52
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    27.527,
+    27.697
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    27.703,
+    27.873
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f3_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    27.88,
+    28.05
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f3",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    26.3
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    27.713
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f3",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    26.3
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    27.713
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f3",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    27.713
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    28.95
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f3",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    27.713
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    28.95
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f3_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    25.4
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    26.3
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f3_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    28.05
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    28.95
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f3_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    26.107
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    27.007
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f3_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    27.432
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    28.332
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f3_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    26.813
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    27.713
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f3_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    26.813
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    27.713
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f4",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    28.05,
+    30.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f4",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    28.05,
+    30.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f4",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    28.05,
+    30.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f4",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    28.05,
+    30.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f4",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    27.9,
+    28.05
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f4",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    29.313,
+    29.463
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    28.057,
+    28.227
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    28.233,
+    28.403
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    28.41,
+    28.58
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    28.587,
+    28.757
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    28.763,
+    28.933
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    28.94,
+    29.11
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    29.117,
+    29.287
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f4_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    29.293,
+    29.463
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    29.47,
+    29.64
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    29.647,
+    29.817
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    29.823,
+    29.993
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    30.0,
+    30.17
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    30.177,
+    30.347
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    30.353,
+    30.523
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f4_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    30.53,
+    30.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f4",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    28.95
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    30.363
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f4",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    28.95
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    30.363
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f4",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    30.363
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    31.6
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f4",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    30.363
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    31.6
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f4_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    28.05
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    28.95
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f4_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    30.7
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    31.6
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f4_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    28.757
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    29.657
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f4_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    30.082
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    30.982
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f4_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    29.463
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    30.363
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f4_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    29.463
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    30.363
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f5",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    30.7,
+    33.35
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f5",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    30.7,
+    33.35
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f5",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    30.7,
+    33.35
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f5",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    30.7,
+    33.35
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f5",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    30.55,
+    30.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f5",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    31.963,
+    32.113
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    30.707,
+    30.877
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    30.883,
+    31.053
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    31.06,
+    31.23
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    31.237,
+    31.407
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    31.413,
+    31.583
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    31.59,
+    31.76
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    31.767,
+    31.937
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f5_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    31.943,
+    32.113
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    32.12,
+    32.29
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    32.297,
+    32.467
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    32.473,
+    32.643
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    32.65,
+    32.82
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    32.827,
+    32.997
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    33.003,
+    33.173
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f5_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    33.18,
+    33.35
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f5",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    31.6
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    33.013
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f5",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    31.6
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    33.013
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f5",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    33.013
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    34.25
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f5",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    33.013
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    34.25
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f5_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    30.7
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    31.6
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f5_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    33.35
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    34.25
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f5_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    31.407
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    32.307
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f5_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    32.732
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    33.632
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f5_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    32.113
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    33.013
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f5_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    32.113
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    33.013
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f6",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    33.35,
+    36.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f6",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    33.35,
+    36.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f6",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    33.35,
+    36.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f6",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    33.35,
+    36.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f6",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    33.2,
+    33.35
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f6",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    34.613,
+    34.763
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    33.357,
+    33.527
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    33.533,
+    33.703
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    33.71,
+    33.88
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    33.887,
+    34.057
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    34.063,
+    34.233
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    34.24,
+    34.41
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    34.417,
+    34.587
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f6_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    34.593,
+    34.763
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    34.77,
+    34.94
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    34.947,
+    35.117
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    35.123,
+    35.293
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    35.3,
+    35.47
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    35.477,
+    35.647
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    35.653,
+    35.823
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f6_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    35.83,
+    36.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f6",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    34.25
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    35.663
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f6",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    34.25
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    35.663
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f6",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    35.663
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    36.9
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f6",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    35.663
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    36.9
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f6_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    33.35
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    34.25
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f6_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    36.0
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    36.9
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f6_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    34.057
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    34.957
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f6_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    35.382
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    36.282
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f6_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    34.763
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    35.663
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f6_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    34.763
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    35.663
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f7",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    36.0,
+    38.65
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f7",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    36.0,
+    38.65
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f7",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    36.0,
+    38.65
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f7",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    36.0,
+    38.65
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f7",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    35.85,
+    36.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f7",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    37.263,
+    37.413
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    36.007,
+    36.177
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    36.183,
+    36.353
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    36.36,
+    36.53
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    36.537,
+    36.707
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    36.713,
+    36.883
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    36.89,
+    37.06
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    37.067,
+    37.237
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f7_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    37.243,
+    37.413
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    37.42,
+    37.59
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    37.597,
+    37.767
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    37.773,
+    37.943
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    37.95,
+    38.12
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    38.127,
+    38.297
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    38.303,
+    38.473
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f7_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    38.48,
+    38.65
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f7",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    36.9
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    38.313
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f7",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    36.9
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    38.313
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f7",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    38.313
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    39.55
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f7",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    38.313
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    39.55
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f7_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    36.0
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    36.9
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f7_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    38.65
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    39.55
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f7_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    36.707
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    37.607
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f7_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    38.032
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    38.932
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f7_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    37.413
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    38.313
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f7_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    37.413
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    38.313
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f8",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    38.65,
+    41.3
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f8",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    38.65,
+    41.3
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f8",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    38.65,
+    41.3
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f8",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    38.65,
+    41.3
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f8",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    38.5,
+    38.65
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f8",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    39.913,
+    40.063
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    38.657,
+    38.827
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    38.833,
+    39.003
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    39.01,
+    39.18
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    39.187,
+    39.357
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    39.363,
+    39.533
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    39.54,
+    39.71
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    39.717,
+    39.887
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f8_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    39.893,
+    40.063
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    40.07,
+    40.24
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    40.247,
+    40.417
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    40.423,
+    40.593
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    40.6,
+    40.77
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    40.777,
+    40.947
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    40.953,
+    41.123
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f8_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    41.13,
+    41.3
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f8",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    39.55
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    40.963
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f8",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    39.55
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    40.963
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f8",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    40.963
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    42.2
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f8",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    40.963
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    42.2
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f8_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    38.65
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    39.55
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f8_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    41.3
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    42.2
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f8_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    39.357
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    40.257
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f8_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    40.682
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    41.582
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f8_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    40.063
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    40.963
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f8_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    40.063
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    40.963
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f9",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    41.3,
+    43.95
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f9",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    41.3,
+    43.95
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f9",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    41.3,
+    43.95
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f9",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    41.3,
+    43.95
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f9",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    41.15,
+    41.3
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f9",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    42.563,
+    42.713
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    41.307,
+    41.477
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    41.483,
+    41.653
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    41.66,
+    41.83
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    41.837,
+    42.007
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    42.013,
+    42.183
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    42.19,
+    42.36
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    42.367,
+    42.537
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f9_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    42.543,
+    42.713
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    42.72,
+    42.89
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    42.897,
+    43.067
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    43.073,
+    43.243
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    43.25,
+    43.42
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    43.427,
+    43.597
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    43.603,
+    43.773
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f9_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    43.78,
+    43.95
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f9",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    42.2
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    43.613
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f9",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    42.2
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    43.613
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f9",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    43.613
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    44.85
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f9",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    43.613
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    44.85
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f9_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    41.3
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    42.2
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f9_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    43.95
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    44.85
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f9_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    42.007
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    42.907
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f9_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    43.332
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    44.232
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f9_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    42.713
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    43.613
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f9_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    42.713
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    43.613
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f10",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    43.95,
+    46.6
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f10",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    43.95,
+    46.6
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f10",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    43.95,
+    46.6
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f10",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    22.05,
+    43.95,
+    46.6
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f10",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    43.8,
+    43.95
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f10",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    45.213,
+    45.363
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    43.957,
+    44.127
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    44.133,
+    44.303
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    44.31,
+    44.48
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    44.487,
+    44.657
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    44.663,
+    44.833
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    44.84,
+    45.01
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    45.017,
+    45.187
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f10_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    45.193,
+    45.363
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    45.37,
+    45.54
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    45.547,
+    45.717
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    45.723,
+    45.893
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    45.9,
+    46.07
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    46.077,
+    46.247
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    46.253,
+    46.423
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f10_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    46.43,
+    46.6
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f10",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    44.85
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    46.263
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f10",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    44.85
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    46.263
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f10",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    46.263
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    47.5
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f10",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    46.263
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    47.5
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f10_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    43.95
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    44.85
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f10_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    46.6
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    47.5
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f10_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    44.657
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    45.557
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f10_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    45.982
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    46.882
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f10_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    45.363
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    46.263
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f10_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    45.363
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    46.263
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallW_f11",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.28,
+    -26.13,
+    18.05,
+    22.05,
+    46.6,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallS_f11",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    17.9,
+    18.05,
+    46.6,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallN_f11",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    22.05,
+    22.2,
+    46.6,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f11_a",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.05,
+    18.3,
+    46.6,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f11_b",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    19.2,
+    22.05,
+    46.6,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_wallE_f11_lintel",
+   "kind": "wall",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.3,
+    19.2,
+    48.7,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_doorframe_f11",
+   "kind": "opening_frame",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.13,
+    -23.98,
+    18.3,
+    18.36,
+    46.6,
+    48.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingS_f11",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    18.05,
+    19.15,
+    46.45,
+    46.6
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_landingN_f11",
+   "kind": "landing",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    20.95,
+    22.05,
+    47.863,
+    48.013
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.15,
+    19.375,
+    46.607,
+    46.777
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.375,
+    19.6,
+    46.783,
+    46.953
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.6,
+    19.825,
+    46.96,
+    47.13
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    19.825,
+    20.05,
+    47.137,
+    47.307
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.05,
+    20.275,
+    47.313,
+    47.483
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.275,
+    20.5,
+    47.49,
+    47.66
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.5,
+    20.725,
+    47.667,
+    47.837
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightA_f11_s7",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.03,
+    -25.23,
+    20.725,
+    20.95,
+    47.843,
+    48.013
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s0",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.693,
+    20.95,
+    48.02,
+    48.19
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s1",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.436,
+    20.693,
+    48.197,
+    48.367
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s2",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    20.179,
+    20.436,
+    48.373,
+    48.543
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s3",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.921,
+    20.179,
+    48.55,
+    48.72
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s4",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.664,
+    19.921,
+    48.727,
+    48.897
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s5",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.407,
+    19.664,
+    48.903,
+    49.073
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_flightB_f11_s6",
+   "kind": "stair_step",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    19.15,
+    19.407,
+    49.08,
+    49.25
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_out_f11",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.98,
+    19.15,
+    47.5
+   ],
+   "p1": [
+    -25.98,
+    20.95,
+    48.913
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railA_mid_f11",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    47.5
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    48.913
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_mid_f11",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    48.913
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    50.15
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_railB_out_f11",
+   "kind": "handrail",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.28,
+    20.95,
+    48.913
+   ],
+   "p1": [
+    -24.28,
+    19.15,
+    50.15
+   ],
+   "thick": 0.05,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f11_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    19.15,
+    46.6
+   ],
+   "p1": [
+    -25.28,
+    19.15,
+    47.5
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f11_0",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    19.15,
+    49.25
+   ],
+   "p1": [
+    -24.98,
+    19.15,
+    50.15
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f11_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.05,
+    47.307
+   ],
+   "p1": [
+    -25.28,
+    20.05,
+    48.207
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f11_1",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.05,
+    48.632
+   ],
+   "p1": [
+    -24.98,
+    20.05,
+    49.532
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postA_f11_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -25.28,
+    20.95,
+    48.013
+   ],
+   "p1": [
+    -25.28,
+    20.95,
+    48.913
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_postB_f11_2",
+   "kind": "handrail_post",
+   "label": "temporary",
+   "shape": "beam",
+   "p0": [
+    -24.98,
+    20.95,
+    48.013
+   ],
+   "p1": [
+    -24.98,
+    20.95,
+    48.913
+   ],
+   "thick": 0.04,
+   "note": ""
+  },
+  {
+   "name": "K2stair_roofslab_N",
+   "kind": "ceiling",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -24.13,
+    19.15,
+    22.05,
+    49.25,
+    49.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_roofslab_S_W",
+   "kind": "ceiling",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -26.13,
+    -25.03,
+    18.05,
+    19.15,
+    49.25,
+    49.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2stair_roofslab_S_E",
+   "kind": "ceiling",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -24.23,
+    -24.13,
+    18.05,
+    19.15,
+    49.25,
+    49.4
+   ],
+   "note": ""
+  },
+  {
+   "name": "K2roof_hatch_frame",
+   "kind": "opening_frame",
+   "label": "temporary",
+   "shape": "box",
+   "box": [
+    -25.03,
+    -24.23,
+    18.05,
+    18.11,
+    49.25,
+    49.37
+   ],
+   "note": "roof opening temporary/unknown; documented roof connection = 0 (v58)"
+  }
+ ],
+ "decks_reference": [
+  {
+   "d04": "K1",
+   "pid": "KWC_BLD_S023_1_F10",
+   "deck_z": 18.79,
+   "ring": [
+    [
+     -18.14,
+     23.42
+    ],
+    [
+     -7.56,
+     22.33
+    ],
+    [
+     -5.09,
+     32.85
+    ]
+   ],
+   "triangles": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "label": "inferred",
+   "note": "ear-clipped deck reference; notch = ring concavity, NOT filled, reality unknown"
+  },
+  {
+   "d04": "K1",
+   "pid": "KWC_BLD_S023_0_F10",
+   "deck_z": 18.86,
+   "ring": [
+    [
+     -8.27,
+     35.5
+    ],
+    [
+     -6.9,
+     33.14
+    ],
+    [
+     -5.09,
+     32.85
+    ],
+    [
+     -6.21,
+     35.03
+    ],
+    [
+     -6.98,
+     39.73
+    ],
+    [
+     -13.2,
+     39.66
+    ]
+   ],
+   "triangles": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     5,
+     0,
+     2
+    ],
+    [
+     5,
+     2,
+     3
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "label": "inferred",
+   "note": "ear-clipped deck reference; notch = ring concavity, NOT filled, reality unknown"
+  },
+  {
+   "d04": "X",
+   "pid": "KWC_BLD_224_F12",
+   "deck_z": 17.45,
+   "ring": [
+    [
+     -18.31,
+     17.41
+    ],
+    [
+     -7.5,
+     16.31
+    ],
+    [
+     -6.22,
+     22.03
+    ],
+    [
+     -16.71,
+     23.24
+    ]
+   ],
+   "triangles": [
+    [
+     3,
+     0,
+     1
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "label": "inferred",
+   "note": "ear-clipped deck reference; notch = ring concavity, NOT filled, reality unknown"
+  },
+  {
+   "d04": "K2",
+   "pid": "KWC_BLD_214_F13",
+   "deck_z": 17.45,
+   "ring": [
+    [
+     -33.54,
+     18.93
+    ],
+    [
+     -29.9,
+     18.4
+    ],
+    [
+     -30.9,
+     15.54
+    ],
+    [
+     -24.42,
+     14.64
+    ],
+    [
+     -23.5,
+     17.15
+    ],
+    [
+     -18.15,
+     17.12
+    ],
+    [
+     -17.86,
+     19.87
+    ],
+    [
+     -23.7,
+     20.25
+    ],
+    [
+     -21.89,
+     20.53
+    ],
+    [
+     -21.15,
+     24.36
+    ],
+    [
+     -22.96,
+     24.65
+    ],
+    [
+     -25.63,
+     23.75
+    ],
+    [
+     -32.11,
+     24.88
+    ],
+    [
+     -26.15,
+     20.61
+    ]
+   ],
+   "triangles": [
+    [
+     13,
+     0,
+     1
+    ],
+    [
+     13,
+     1,
+     2
+    ],
+    [
+     13,
+     2,
+     3
+    ],
+    [
+     13,
+     3,
+     4
+    ],
+    [
+     13,
+     4,
+     5
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     13,
+     5,
+     7
+    ],
+    [
+     13,
+     7,
+     8
+    ],
+    [
+     13,
+     8,
+     9
+    ],
+    [
+     13,
+     9,
+     10
+    ],
+    [
+     13,
+     10,
+     11
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ],
+   "label": "inferred",
+   "note": "ear-clipped deck reference; notch = ring concavity, NOT filled, reality unknown"
+  }
+ ],
+ "element_count": 469,
+ "label_counts": {
+  "inferred": 53,
+  "temporary": 410,
+  "documented": 6
+ },
+ "kind_counts": {
+  "floor": 4,
+  "wall": 90,
+  "opening_frame": 6,
+  "sign": 1,
+  "ceiling": 6,
+  "door_closed": 14,
+  "stair_step": 188,
+  "handrail": 50,
+  "handrail_post": 80,
+  "connector_marker": 6,
+  "landing": 24
+ },
+ "walker": {
+  "method": "v58 capsule r=0.30m, sample 0.05m, continuous Z via route profile, support/opening/headroom separate; obstacles = third buildings only (hosts K1/X/K2 excluded, interiors unknown)",
+  "route_length_m": 143.77,
+  "samples": 2903,
+  "capsule": {
+   "verdict": "PASS_vs_third_buildings_only",
+   "min_clearance_m": 0.36,
+   "worst": [
+    "KWC_BLD_225_F11",
+    -17.55,
+    19.74,
+    17.45,
+    "X_corridor"
+   ],
+   "fail_samples": 0,
+   "fail_pids": [],
+   "fail_examples": []
+  },
+  "support": {
+   "unsupported_length_m": 0.0,
+   "verdict": "PASS_designed_floors"
+  },
+  "continuous_z": {
+   "max_single_riser_m": 0.168,
+   "K1X_riser_m": 0.167,
+   "K2_stair_riser_m": 0.177,
+   "verdict": "PASS"
+  },
+  "headroom": {
+   "designed_min_m": 2.3,
+   "corridor_m": 2.4,
+   "stair_m": 2.48,
+   "verdict": "PASS_designed_geometry_only",
+   "note": "real ceiling heights unknown"
+  },
+  "openings": [
+   {
+    "name": "street_entrance",
+    "width_m": 1.6,
+    "height_m": 2.3,
+    "label": "temporary",
+    "verdict_vs_assumption": "PASS"
+   },
+   {
+    "name": "K1X_connector",
+    "width_m": 1.6,
+    "height_m": 2.4,
+    "label": "documented_existence/geometry_inferred",
+    "verdict_vs_assumption": "PASS"
+   },
+   {
+    "name": "XK2_connector",
+    "width_m": 1.6,
+    "height_m": 2.4,
+    "label": "documented_existence/geometry_inferred",
+    "verdict_vs_assumption": "PASS"
+   },
+   {
+    "name": "K2_stair_door_entry",
+    "width_m": 0.9,
+    "height_m": 2.1,
+    "label": "temporary",
+    "verdict_vs_assumption": "PASS"
+   },
+   {
+    "name": "K2_roof_door",
+    "width_m": 0.9,
+    "height_m": 2.1,
+    "label": "temporary",
+    "verdict_vs_assumption": "PASS"
+   },
+   {
+    "name": "K2_roof_hatch",
+    "width_m": 0.8,
+    "height_m": 1.1,
+    "label": "temporary",
+    "note": "horizontal hatch over south landing; roof connection documented=0",
+    "verdict_vs_assumption": "N/A_horizontal_hatch"
+   },
+   {
+    "name": "closed_doors_corridor",
+    "width_m": 0.9,
+    "height_m": 2.1,
+    "label": "temporary",
+    "verdict_vs_assumption": "PASS"
+   }
+  ],
+  "known_constraint_v58": "v58 centroid route K1->X->K2 capsule FAIL, min clearance 0.013m vs 217/225/243; retained, not erased by this inferred corridor centreline",
+  "walkability_asserted": false
+ },
+ "blockers": [
+  "ground-level entrance/alley to K1/X/K2 unknown; current model faces blocked by neighbouring footprints except north road approach",
+  "opening positions/widths, corridor width, ceiling heights unknown",
+  "K2 stair position unknown; roof opening unknown (documented=0)",
+  "deck notch reality unknown, kept unfilled",
+  "18 overlap pairs historical determination pending (original map unobtained)",
+  "v58 capsule FAIL on centroid route (0.013m, 217/225/243) retained"
+ ],
+ "note": "Prototype geometry only; not proof of historical path or walkability."
+}
