@@ -1,0 +1,355 @@
+{
+ "version": "v49 north19 corridor network 2026-12-13",
+ "base": "kowloon-base-v30.blend (unchanged)",
+ "evidence": {
+  "network_existence": "confirmed:documented (14/19, ~174m, road level=4F)",
+  "geometry": "estimate",
+  "shaft_positions": "unknown"
+ },
+ "decks": [
+  {
+   "d04": "K1",
+   "pid": "KWC_BLD_S023_1_F10",
+   "deck_z": 18.79
+  },
+  {
+   "d04": "K1",
+   "pid": "KWC_BLD_S023_0_F10",
+   "deck_z": 18.86
+  },
+  {
+   "d04": "K2",
+   "pid": "KWC_BLD_214_F13",
+   "deck_z": 17.45
+  },
+  {
+   "d04": "K3",
+   "pid": "KWC_BLD_215_F12",
+   "deck_z": 15.56
+  },
+  {
+   "d04": "K4",
+   "pid": "KWC_BLD_216_F10",
+   "deck_z": 15.41
+  },
+  {
+   "d04": "K5A",
+   "pid": "KWC_BLD_217_F12",
+   "deck_z": 16.89
+  },
+  {
+   "d04": "K5B",
+   "pid": "KWC_BLD_218_F12",
+   "deck_z": 16.53
+  },
+  {
+   "d04": "K6",
+   "pid": "KWC_BLD_219_F10",
+   "deck_z": 14.21
+  },
+  {
+   "d04": "K7A",
+   "pid": "KWC_BLD_220_F11",
+   "deck_z": 19.03
+  },
+  {
+   "d04": "K7B",
+   "pid": "KWC_BLD_221_F10",
+   "deck_z": 18.33
+  },
+  {
+   "d04": "K7C",
+   "pid": "KWC_BLD_222_F11",
+   "deck_z": 17.9
+  },
+  {
+   "d04": "K8",
+   "pid": "KWC_BLD_223_F12",
+   "deck_z": 17.79
+  },
+  {
+   "d04": "X",
+   "pid": "KWC_BLD_224_F12",
+   "deck_z": 17.45
+  },
+  {
+   "d04": "R1",
+   "pid": "KWC_BLD_225_F11",
+   "deck_z": 17.75
+  },
+  {
+   "d04": "R2A",
+   "pid": "KWC_BLD_226_F10",
+   "deck_z": 16.75
+  },
+  {
+   "d04": "R2B",
+   "pid": "KWC_BLD_227_F10",
+   "deck_z": 16.59
+  },
+  {
+   "d04": "S",
+   "pid": "KWC_BLD_228_F12",
+   "deck_z": 16.46
+  },
+  {
+   "d04": "WA",
+   "pid": "KWC_BLD_S024_0_F13",
+   "deck_z": 14.54
+  },
+  {
+   "d04": "WA",
+   "pid": "KWC_BLD_S024_1_F14",
+   "deck_z": 14.74
+  },
+  {
+   "d04": "WC",
+   "pid": "KWC_BLD_230_F10",
+   "deck_z": 13.68
+  },
+  {
+   "d04": "QL",
+   "pid": "KWC_BLD_S025_4_F12",
+   "deck_z": 14.48
+  },
+  {
+   "d04": "QL",
+   "pid": "KWC_BLD_S025_0_F11",
+   "deck_z": 14.48
+  }
+ ],
+ "connectors": [
+  {
+   "a": "K1",
+   "b": "X",
+   "gap_m": 0.033,
+   "dz_m": -1.34,
+   "evidence": "confirmed:existence / estimate:geometry"
+  },
+  {
+   "a": "K1",
+   "b": "R1",
+   "gap_m": 0.136,
+   "dz_m": -1.04,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K2",
+   "b": "K5A",
+   "gap_m": 0.0,
+   "dz_m": -0.56,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K2",
+   "b": "K7B",
+   "gap_m": 0.173,
+   "dz_m": 0.88,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K2",
+   "b": "K8",
+   "gap_m": 0.9,
+   "dz_m": 0.34,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K2",
+   "b": "X",
+   "gap_m": 0.19,
+   "dz_m": 0.0,
+   "evidence": "confirmed:existence / estimate:geometry"
+  },
+  {
+   "a": "K2",
+   "b": "R1",
+   "gap_m": 0.023,
+   "dz_m": 0.3,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K2",
+   "b": "R2A",
+   "gap_m": 0.652,
+   "dz_m": -0.7,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K2",
+   "b": "S",
+   "gap_m": 0.192,
+   "dz_m": -0.99,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K3",
+   "b": "WA",
+   "gap_m": 0.723,
+   "dz_m": -1.02,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K3",
+   "b": "QL",
+   "gap_m": 0.075,
+   "dz_m": -1.08,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K5A",
+   "b": "K5B",
+   "gap_m": 0.0,
+   "dz_m": -0.36,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K5A",
+   "b": "X",
+   "gap_m": 0.272,
+   "dz_m": 0.56,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K5A",
+   "b": "S",
+   "gap_m": 0.302,
+   "dz_m": -0.43,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K5B",
+   "b": "S",
+   "gap_m": 0.163,
+   "dz_m": -0.07,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K5B",
+   "b": "QL",
+   "gap_m": 0.389,
+   "dz_m": -2.05,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K5B",
+   "b": "QL",
+   "gap_m": 0.299,
+   "dz_m": -2.05,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K6",
+   "b": "WC",
+   "gap_m": 0.024,
+   "dz_m": -0.53,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K7A",
+   "b": "K7B",
+   "gap_m": 0.218,
+   "dz_m": -0.7,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "K7C",
+   "b": "K8",
+   "gap_m": 0.023,
+   "dz_m": -0.11,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "X",
+   "b": "R1",
+   "gap_m": 0.021,
+   "dz_m": 0.3,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "R2A",
+   "b": "R2B",
+   "gap_m": 0.057,
+   "dz_m": -0.16,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "S",
+   "b": "QL",
+   "gap_m": 0.081,
+   "dz_m": -1.98,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "WA",
+   "b": "WC",
+   "gap_m": 0.033,
+   "dz_m": -0.86,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "WA",
+   "b": "QL",
+   "gap_m": 0.068,
+   "dz_m": -0.06,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "WA",
+   "b": "WC",
+   "gap_m": 0.108,
+   "dz_m": -1.06,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  },
+  {
+   "a": "WC",
+   "b": "QL",
+   "gap_m": 0.078,
+   "dz_m": 0.8,
+   "evidence": "estimate:candidate connector (gap<=1m)"
+  }
+ ],
+ "stairs": [
+  {
+   "d04": "K1",
+   "floors": [
+    1,
+    13
+   ],
+   "note": "central stair documented; position placeholder"
+  },
+  {
+   "d04": "K3",
+   "floors": [
+    2,
+    3
+   ],
+   "note": "stairs floors 2-3 only (documented)"
+  },
+  {
+   "d04": "X",
+   "floors": [
+    1,
+    11
+   ],
+   "note": "no stairs floors 12-14 (documented)"
+  },
+  {
+   "d04": "K7C",
+   "floors": [
+    1,
+    13
+   ],
+   "note": "stair borrowed by K7B (documented dependency)"
+  },
+  {
+   "d04": "K7B",
+   "floors": [
+    1,
+    12
+   ],
+   "note": "NO own stair (documented); red volume = dependency marker, not a stair"
+  }
+ ],
+ "objects_added": 54
+}

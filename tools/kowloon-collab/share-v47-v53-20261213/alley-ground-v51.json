@@ -1,0 +1,101 @@
+{
+ "version": "v51 alley ground layer 2026-12-13",
+ "base": "kowloon-base-v30.blend (unchanged); layer built on separate copy",
+ "evidence": {
+  "footprint": "estimate:v45 angle-sorted ring approximation",
+  "free_space": "derived:model rectangle minus footprints; NOT the historical alley map",
+  "street_names": "unknown:not assigned (source/judgement task)",
+  "ground_plane": "estimate:least-squares fit to v50 ground_m (v16 slope hypothesis, primary source unconfirmed)",
+  "width": "derived:2x distance-to-nearest-footprint at 0.25m raster, approximate"
+ },
+ "site_rect_m": {
+  "x": [
+   -110.29,
+   99.69
+  ],
+  "y": [
+   -64.51,
+   55.46
+  ],
+  "width": 209.98,
+  "depth": 119.97,
+  "area_m2": 25191.3
+ },
+ "cell_m": 0.25,
+ "building_coverage_pct": 58.2,
+ "free_area_m2": 10523.2,
+ "width_classes": [
+  {
+   "name": "slit_lt0.5m_width",
+   "cells": 31207,
+   "area_m2": 1950.4
+  },
+  {
+   "name": "narrow_0.5-1m",
+   "cells": 18408,
+   "area_m2": 1150.5
+  },
+  {
+   "name": "alley_1-2m",
+   "cells": 27096,
+   "area_m2": 1693.5
+  },
+  {
+   "name": "alley_2-4m",
+   "cells": 24752,
+   "area_m2": 1547.0
+  },
+  {
+   "name": "open_gt4m",
+   "cells": 66908,
+   "area_m2": 4181.8
+  }
+ ],
+ "connectivity": [
+  {
+   "min_clearance_m": 0.3,
+   "approx_min_width_m": 0.6,
+   "passable_area_m2": 8572.8,
+   "components": 259,
+   "largest_area_m2": 7357.9,
+   "largest_share_pct": 85.8,
+   "components_touching_site_edge": 5,
+   "pockets_ge_2m2": 83,
+   "pocket_area_ge_2m2_excl_largest": 1150.4
+  },
+  {
+   "min_clearance_m": 0.5,
+   "approx_min_width_m": 1.0,
+   "passable_area_m2": 7422.2,
+   "components": 270,
+   "largest_area_m2": 3722.2,
+   "largest_share_pct": 50.1,
+   "components_touching_site_edge": 12,
+   "pockets_ge_2m2": 89,
+   "pocket_area_ge_2m2_excl_largest": 3634.6
+  },
+  {
+   "min_clearance_m": 1.0,
+   "approx_min_width_m": 2.0,
+   "passable_area_m2": 5728.8,
+   "components": 137,
+   "largest_area_m2": 2049.9,
+   "largest_share_pct": 35.8,
+   "components_touching_site_edge": 11,
+   "pockets_ge_2m2": 49,
+   "pocket_area_ge_2m2_excl_largest": 3640.9
+  }
+ ],
+ "ground_plane": {
+  "coef_ax_by_c": [
+   -5e-05,
+   0.11912,
+   7.14885
+  ],
+  "fit_buildings": 313,
+  "resid_median_abs_m": 0.005,
+  "resid_p90_abs_m": 0.027,
+  "z_at_south_edge_m": -0.54,
+  "z_at_north_edge_m": 13.76
+ }
+}

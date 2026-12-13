@@ -1,0 +1,2894 @@
+{
+ "version": "v52 pocket ledger 2026-12-13",
+ "base": "kowloon-base-v30.blend (unchanged); markers on separate copy",
+ "evidence": {
+  "footprint": "estimate:v45 angle-sorted ring approximation",
+  "pocket": "derived:free-space component at approx width>=1m, area>=2m2; NOT a historical claim",
+  "adjacent_buildings": "derived:labelled raster, overlap last-drawn wins",
+  "judgement": "unknown:Chappy to judge; flags here are geometric hints only"
+ },
+ "params": {
+  "cell_m": 0.25,
+  "min_clearance_m": 0.5,
+  "approx_min_width_m": 1.0,
+  "min_area_m2": 2.0,
+  "connectivity": 4
+ },
+ "summary": {
+  "total_ge_2m2": {
+   "count": 89,
+   "area_m2": 7356.5
+  },
+  "excl_largest": {
+   "count": 88,
+   "area_m2": 3634.3
+  },
+  "edge_touching_excl_largest": {
+   "count": 7,
+   "area_m2": 2514.1
+  },
+  "interior_excl_largest": {
+   "count": 81,
+   "area_m2": 1120.2
+  },
+  "by_band": {
+   ">=500m2": {
+    "count": 1,
+    "area_m2": 1935.3
+   },
+   "100-500": {
+    "count": 5,
+    "area_m2": 763.7
+   },
+   "20-100": {
+    "count": 11,
+    "area_m2": 429.0
+   },
+   "5-20": {
+    "count": 36,
+    "area_m2": 390.8
+   },
+   "2-5": {
+    "count": 35,
+    "area_m2": 115.5
+   }
+  },
+  "by_region": {
+   "NW": {
+    "count": 23,
+    "area_m2": 2398.9
+   },
+   "NE": {
+    "count": 18,
+    "area_m2": 563.3
+   },
+   "SW": {
+    "count": 25,
+    "area_m2": 299.2
+   },
+   "SE": {
+    "count": 22,
+    "area_m2": 372.9
+   }
+  },
+  "fully_enclosed_throat_lt1m": {
+   "count": 69,
+   "area_m2": 1205.1
+  }
+ },
+ "pockets": [
+  {
+   "pocket_id": "P000",
+   "is_largest": true,
+   "area_m2": 3722.2,
+   "size_band": ">=500m2",
+   "centroid_xy": [
+    -25.26,
+    -32.49
+   ],
+   "bbox_xy": [
+    -110.29,
+    -64.51,
+    73.46,
+    38.74
+   ],
+   "bbox_fill_ratio": 0.196,
+   "elongation": 1.78,
+   "max_width_m": 40.52,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_002_F11",
+    "KWC_BLD_003_F12",
+    "KWC_BLD_004_F10",
+    "KWC_BLD_005_F10",
+    "KWC_BLD_006_F11",
+    "KWC_BLD_007_F10",
+    "KWC_BLD_011_F11",
+    "KWC_BLD_012_F12",
+    "KWC_BLD_034_F14",
+    "KWC_BLD_038_F12",
+    "KWC_BLD_039_F10",
+    "KWC_BLD_045_F10",
+    "KWC_BLD_050_F12",
+    "KWC_BLD_053_F11",
+    "KWC_BLD_055_F11",
+    "KWC_BLD_059_F11",
+    "KWC_BLD_062_F10",
+    "KWC_BLD_064_F11",
+    "KWC_BLD_067_F10",
+    "KWC_BLD_068_F10",
+    "KWC_BLD_078_F11",
+    "KWC_BLD_080_F12",
+    "KWC_BLD_086_F12",
+    "KWC_BLD_093_F15",
+    "KWC_BLD_101_F11",
+    "KWC_BLD_107_F11",
+    "KWC_BLD_111_F11",
+    "KWC_BLD_114_F10",
+    "KWC_BLD_119_F11",
+    "KWC_BLD_124_F11",
+    "KWC_BLD_128_F11",
+    "KWC_BLD_129_F10",
+    "KWC_BLD_130_F11",
+    "KWC_BLD_135_F10",
+    "KWC_BLD_136_F10",
+    "KWC_BLD_139_F11",
+    "KWC_BLD_140_F12",
+    "KWC_BLD_141_F12",
+    "KWC_BLD_146_F11",
+    "KWC_BLD_149_F10",
+    "KWC_BLD_152_F12",
+    "KWC_BLD_153_F12",
+    "KWC_BLD_154_F10",
+    "KWC_BLD_155_F10",
+    "KWC_BLD_160_F11",
+    "KWC_BLD_161_F10",
+    "KWC_BLD_165_F11",
+    "KWC_BLD_167_F11",
+    "KWC_BLD_169_F10",
+    "KWC_BLD_170_F10",
+    "KWC_BLD_171_F11",
+    "KWC_BLD_173_F11",
+    "KWC_BLD_174_F10",
+    "KWC_BLD_175_F10",
+    "KWC_BLD_176_F11",
+    "KWC_BLD_177_F11",
+    "KWC_BLD_179_F11",
+    "KWC_BLD_180_F9",
+    "KWC_BLD_181_F11",
+    "KWC_BLD_182_F12",
+    "KWC_BLD_183_F15",
+    "KWC_BLD_184_F12",
+    "KWC_BLD_185_F12",
+    "KWC_BLD_186_F11",
+    "KWC_BLD_187_F11",
+    "KWC_BLD_188_F11",
+    "KWC_BLD_189_F11",
+    "KWC_BLD_190_F11",
+    "KWC_BLD_196_F10",
+    "KWC_BLD_201_F11",
+    "KWC_BLD_207_F8",
+    "KWC_BLD_211_F11",
+    "KWC_BLD_212_F11",
+    "KWC_BLD_218_F12",
+    "KWC_BLD_224_F12",
+    "KWC_BLD_237_F12",
+    "KWC_BLD_252_F4",
+    "KWC_BLD_253_F3",
+    "KWC_BLD_254_F1",
+    "KWC_BLD_255_F1",
+    "KWC_BLD_256_F1",
+    "KWC_BLD_257_F1",
+    "KWC_BLD_258_F1",
+    "KWC_BLD_259_F1",
+    "KWC_BLD_260_F1",
+    "KWC_BLD_261_F1",
+    "KWC_BLD_262_F1",
+    "KWC_BLD_S000_0_F10",
+    "KWC_BLD_S000_1_F10",
+    "KWC_BLD_S002_1_F9",
+    "KWC_BLD_S003_1_F9",
+    "KWC_BLD_S006_1_F10",
+    "KWC_BLD_S007_1_F12",
+    "KWC_BLD_S008_1_F10",
+    "KWC_BLD_S010_1_F12",
+    "KWC_BLD_S012_0_F11",
+    "KWC_BLD_S013_1_F10",
+    "KWC_BLD_S013_2_F11",
+    "KWC_BLD_S014_0_F11",
+    "KWC_BLD_S014_1_F10",
+    "KWC_BLD_S015_0_F10",
+    "KWC_BLD_S016_0_F14",
+    "KWC_BLD_S016_1_F14",
+    "KWC_BLD_S016_2_F15",
+    "KWC_BLD_S017_0_F12",
+    "KWC_BLD_S017_3_F12",
+    "KWC_BLD_S019_1_F11",
+    "KWC_BLD_S021_1_F12",
+    "KWC_BLD_S021_2_F12",
+    "KWC_BLD_S022_0_F11",
+    "KWC_BLD_S022_1_F12",
+    "KWC_BLD_S022_2_F12",
+    "KWC_BLD_S025_4_F12",
+    "KWC_BLD_S025_5_F13",
+    "KWC_BLD_S026_0_F12",
+    "KWC_BLD_S026_1_F11"
+   ],
+   "n_adjacent": 116,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P001",
+   "is_largest": false,
+   "area_m2": 1935.3,
+   "size_band": ">=500m2",
+   "centroid_xy": [
+    -7.2,
+    48.94
+   ],
+   "bbox_xy": [
+    -100.04,
+    25.49,
+    86.21,
+    55.49
+   ],
+   "bbox_fill_ratio": 0.346,
+   "elongation": 6.21,
+   "max_width_m": 32.45,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_001_F11",
+    "KWC_BLD_002_F11",
+    "KWC_BLD_003_F12",
+    "KWC_BLD_007_F10",
+    "KWC_BLD_009_F11",
+    "KWC_BLD_010_F11",
+    "KWC_BLD_014_F10",
+    "KWC_BLD_015_F11",
+    "KWC_BLD_016_F10",
+    "KWC_BLD_017_F10",
+    "KWC_BLD_018_F11",
+    "KWC_BLD_019_F11",
+    "KWC_BLD_020_F11",
+    "KWC_BLD_028_F10",
+    "KWC_BLD_030_F10",
+    "KWC_BLD_031_F10",
+    "KWC_BLD_032_F10",
+    "KWC_BLD_033_F10",
+    "KWC_BLD_035_F10",
+    "KWC_BLD_042_F12",
+    "KWC_BLD_043_F10",
+    "KWC_BLD_192_F12",
+    "KWC_BLD_194_F12",
+    "KWC_BLD_195_F11",
+    "KWC_BLD_220_F11",
+    "KWC_BLD_232_F11",
+    "KWC_BLD_239_F11",
+    "KWC_BLD_S000_0_F10",
+    "KWC_BLD_S001_0_F12",
+    "KWC_BLD_S002_1_F9",
+    "KWC_BLD_S018_0_F11",
+    "KWC_BLD_S018_1_F11",
+    "KWC_BLD_S018_2_F11",
+    "KWC_BLD_S023_0_F10"
+   ],
+   "n_adjacent": 34,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P002",
+   "is_largest": false,
+   "area_m2": 256.7,
+   "size_band": "100-500",
+   "centroid_xy": [
+    92.88,
+    14.47
+   ],
+   "bbox_xy": [
+    75.21,
+    -5.26,
+    99.71,
+    28.49
+   ],
+   "bbox_fill_ratio": 0.31,
+   "elongation": 1.38,
+   "max_width_m": 13.29,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_036_F11",
+    "KWC_BLD_048_F11",
+    "KWC_BLD_052_F12",
+    "KWC_BLD_060_F12",
+    "KWC_BLD_072_F10",
+    "KWC_BLD_197_F11",
+    "KWC_BLD_200_F10",
+    "KWC_BLD_205_F10",
+    "KWC_BLD_S005_0_F11",
+    "KWC_BLD_S018_1_F11"
+   ],
+   "n_adjacent": 10,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P003",
+   "is_largest": false,
+   "area_m2": 157.8,
+   "size_band": "100-500",
+   "centroid_xy": [
+    96.39,
+    43.11
+   ],
+   "bbox_xy": [
+    87.46,
+    25.99,
+    99.71,
+    55.49
+   ],
+   "bbox_fill_ratio": 0.437,
+   "elongation": 2.41,
+   "max_width_m": 18.76,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_028_F10",
+    "KWC_BLD_031_F10",
+    "KWC_BLD_036_F11"
+   ],
+   "n_adjacent": 3,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P004",
+   "is_largest": false,
+   "area_m2": 137.6,
+   "size_band": "100-500",
+   "centroid_xy": [
+    -64.81,
+    -38.26
+   ],
+   "bbox_xy": [
+    -81.54,
+    -47.26,
+    -50.04,
+    -20.51
+   ],
+   "bbox_fill_ratio": 0.163,
+   "elongation": 1.18,
+   "max_width_m": 9.05,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_092_F10",
+    "KWC_BLD_097_F11",
+    "KWC_BLD_098_F11",
+    "KWC_BLD_117_F10",
+    "KWC_BLD_122_F10",
+    "KWC_BLD_126_F11",
+    "KWC_BLD_134_F11",
+    "KWC_BLD_148_F10",
+    "KWC_BLD_157_F10",
+    "KWC_BLD_158_F11",
+    "KWC_BLD_167_F11",
+    "KWC_BLD_176_F11",
+    "KWC_BLD_177_F11",
+    "KWC_BLD_S015_1_F10",
+    "KWC_BLD_S015_2_F9"
+   ],
+   "n_adjacent": 15,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P005",
+   "is_largest": false,
+   "area_m2": 107.6,
+   "size_band": "100-500",
+   "centroid_xy": [
+    65.17,
+    -53.21
+   ],
+   "bbox_xy": [
+    59.21,
+    -61.01,
+    75.46,
+    -46.51
+   ],
+   "bbox_fill_ratio": 0.456,
+   "elongation": 1.12,
+   "max_width_m": 9.65,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_151_F11",
+    "KWC_BLD_159_F12",
+    "KWC_BLD_163_F11",
+    "KWC_BLD_175_F10",
+    "KWC_BLD_S013_1_F10",
+    "KWC_BLD_S017_0_F12",
+    "KWC_BLD_S017_2_F11",
+    "KWC_BLD_S017_3_F12",
+    "KWC_BLD_S017_4_F12"
+   ],
+   "n_adjacent": 9,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P006",
+   "is_largest": false,
+   "area_m2": 104.0,
+   "size_band": "100-500",
+   "centroid_xy": [
+    96.1,
+    -51.31
+   ],
+   "bbox_xy": [
+    78.71,
+    -64.51,
+    99.71,
+    -36.01
+   ],
+   "bbox_fill_ratio": 0.174,
+   "elongation": 1.36,
+   "max_width_m": 8.61,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_123_F11",
+    "KWC_BLD_164_F11",
+    "KWC_BLD_191_F10",
+    "KWC_BLD_S017_1_F12"
+   ],
+   "n_adjacent": 4,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P007",
+   "is_largest": false,
+   "area_m2": 79.3,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -52.7,
+    15.21
+   ],
+   "bbox_xy": [
+    -61.79,
+    11.74,
+    -44.04,
+    19.74
+   ],
+   "bbox_fill_ratio": 0.559,
+   "elongation": 2.22,
+   "max_width_m": 5.93,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_027_F11",
+    "KWC_BLD_044_F10",
+    "KWC_BLD_203_F10",
+    "KWC_BLD_226_F10",
+    "KWC_BLD_227_F10",
+    "KWC_BLD_245_F10",
+    "KWC_BLD_246_F10",
+    "KWC_BLD_S020_0_F11",
+    "KWC_BLD_S020_1_F9"
+   ],
+   "n_adjacent": 9,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P008",
+   "is_largest": false,
+   "area_m2": 58.7,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -80.71,
+    35.95
+   ],
+   "bbox_xy": [
+    -88.04,
+    31.74,
+    -68.79,
+    41.99
+   ],
+   "bbox_fill_ratio": 0.297,
+   "elongation": 1.88,
+   "max_width_m": 5.16,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_016_F10",
+    "KWC_BLD_017_F10",
+    "KWC_BLD_021_F10",
+    "KWC_BLD_022_F10",
+    "KWC_BLD_023_F10",
+    "KWC_BLD_026_F11",
+    "KWC_BLD_038_F12",
+    "KWC_BLD_041_F11",
+    "KWC_BLD_196_F10"
+   ],
+   "n_adjacent": 9,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P009",
+   "is_largest": false,
+   "area_m2": 51.9,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -11.93,
+    32.18
+   ],
+   "bbox_xy": [
+    -16.54,
+    25.49,
+    -6.79,
+    38.24
+   ],
+   "bbox_fill_ratio": 0.418,
+   "elongation": 1.31,
+   "max_width_m": 6.86,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_232_F11",
+    "KWC_BLD_S023_0_F10",
+    "KWC_BLD_S023_1_F10"
+   ],
+   "n_adjacent": 3,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P010",
+   "is_largest": false,
+   "area_m2": 40.3,
+   "size_band": "20-100",
+   "centroid_xy": [
+    76.11,
+    -4.3
+   ],
+   "bbox_xy": [
+    68.46,
+    -6.51,
+    83.96,
+    -1.01
+   ],
+   "bbox_fill_ratio": 0.473,
+   "elongation": 2.82,
+   "max_width_m": 5.45,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_082_F11",
+    "KWC_BLD_S005_0_F11",
+    "KWC_BLD_S005_1_F13"
+   ],
+   "n_adjacent": 3,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P011",
+   "is_largest": false,
+   "area_m2": 36.6,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -108.55,
+    50.81
+   ],
+   "bbox_xy": [
+    -110.29,
+    41.74,
+    -105.04,
+    55.49
+   ],
+   "bbox_fill_ratio": 0.506,
+   "elongation": 2.62,
+   "max_width_m": 10.34,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_S002_0_F9"
+   ],
+   "n_adjacent": 1,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P012",
+   "is_largest": false,
+   "area_m2": 32.1,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -32.8,
+    27.41
+   ],
+   "bbox_xy": [
+    -38.79,
+    24.49,
+    -25.04,
+    29.99
+   ],
+   "bbox_fill_ratio": 0.424,
+   "elongation": 2.5,
+   "max_width_m": 4.97,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_040_F11",
+    "KWC_BLD_214_F13",
+    "KWC_BLD_220_F11",
+    "KWC_BLD_221_F10",
+    "KWC_BLD_222_F11",
+    "KWC_BLD_223_F12",
+    "KWC_BLD_233_F13",
+    "KWC_BLD_242_F12"
+   ],
+   "n_adjacent": 8,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P013",
+   "is_largest": false,
+   "area_m2": 31.6,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -34.53,
+    0.04
+   ],
+   "bbox_xy": [
+    -42.54,
+    -5.76,
+    -28.79,
+    9.99
+   ],
+   "bbox_fill_ratio": 0.146,
+   "elongation": 1.15,
+   "max_width_m": 4.22,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_076_F11",
+    "KWC_BLD_215_F12",
+    "KWC_BLD_216_F10",
+    "KWC_BLD_219_F10",
+    "KWC_BLD_226_F10",
+    "KWC_BLD_227_F10",
+    "KWC_BLD_228_F12",
+    "KWC_BLD_230_F10",
+    "KWC_BLD_234_F12",
+    "KWC_BLD_235_F10",
+    "KWC_BLD_238_F10",
+    "KWC_BLD_247_F12",
+    "KWC_BLD_S024_1_F14"
+   ],
+   "n_adjacent": 13,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P014",
+   "is_largest": false,
+   "area_m2": 30.8,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -62.37,
+    28.02
+   ],
+   "bbox_xy": [
+    -67.79,
+    25.74,
+    -52.79,
+    30.49
+   ],
+   "bbox_fill_ratio": 0.432,
+   "elongation": 3.16,
+   "max_width_m": 4.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_023_F10",
+    "KWC_BLD_024_F10",
+    "KWC_BLD_026_F11",
+    "KWC_BLD_027_F11",
+    "KWC_BLD_044_F10"
+   ],
+   "n_adjacent": 5,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P015",
+   "is_largest": false,
+   "area_m2": 23.1,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -95.29,
+    -24.63
+   ],
+   "bbox_xy": [
+    -98.04,
+    -31.26,
+    -91.04,
+    -12.76
+   ],
+   "bbox_fill_ratio": 0.178,
+   "elongation": 2.64,
+   "max_width_m": 2.67,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_084_F9",
+    "KWC_BLD_093_F15",
+    "KWC_BLD_104_F11",
+    "KWC_BLD_111_F11",
+    "KWC_BLD_121_F9",
+    "KWC_BLD_128_F11",
+    "KWC_BLD_134_F11",
+    "KWC_BLD_141_F12",
+    "KWC_BLD_143_F10",
+    "KWC_BLD_253_F3"
+   ],
+   "n_adjacent": 10,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P016",
+   "is_largest": false,
+   "area_m2": 23.0,
+   "size_band": "20-100",
+   "centroid_xy": [
+    -8.24,
+    -43.32
+   ],
+   "bbox_xy": [
+    -10.79,
+    -46.76,
+    -5.54,
+    -39.51
+   ],
+   "bbox_fill_ratio": 0.604,
+   "elongation": 1.38,
+   "max_width_m": 4.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_156_F10",
+    "KWC_BLD_S021_0_F11",
+    "KWC_BLD_S021_1_F12",
+    "KWC_BLD_S021_2_F12"
+   ],
+   "n_adjacent": 4,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P017",
+   "is_largest": false,
+   "area_m2": 21.6,
+   "size_band": "20-100",
+   "centroid_xy": [
+    64.29,
+    11.71
+   ],
+   "bbox_xy": [
+    62.96,
+    -3.26,
+    66.21,
+    24.49
+   ],
+   "bbox_fill_ratio": 0.24,
+   "elongation": 8.54,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_042_F12",
+    "KWC_BLD_043_F10",
+    "KWC_BLD_054_F10",
+    "KWC_BLD_199_F12",
+    "KWC_BLD_200_F10",
+    "KWC_BLD_S003_0_F10",
+    "KWC_BLD_S004_0_F10",
+    "KWC_BLD_S004_1_F9",
+    "KWC_BLD_S005_1_F13",
+    "KWC_BLD_S006_0_F12"
+   ],
+   "n_adjacent": 10,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P018",
+   "is_largest": false,
+   "area_m2": 19.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    97.13,
+    -11.14
+   ],
+   "bbox_xy": [
+    93.96,
+    -13.26,
+    99.71,
+    -9.01
+   ],
+   "bbox_fill_ratio": 0.808,
+   "elongation": 1.35,
+   "max_width_m": 4.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_072_F10",
+    "KWC_BLD_095_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P019",
+   "is_largest": false,
+   "area_m2": 19.3,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -46.99,
+    2.04
+   ],
+   "bbox_xy": [
+    -49.54,
+    -1.01,
+    -45.04,
+    6.24
+   ],
+   "bbox_fill_ratio": 0.592,
+   "elongation": 1.61,
+   "max_width_m": 4.47,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_063_F10",
+    "KWC_BLD_076_F11",
+    "KWC_BLD_216_F10",
+    "KWC_BLD_S019_0_F11",
+    "KWC_BLD_S019_12_F11"
+   ],
+   "n_adjacent": 5,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P020",
+   "is_largest": false,
+   "area_m2": 18.2,
+   "size_band": "5-20",
+   "centroid_xy": [
+    46.67,
+    16.42
+   ],
+   "bbox_xy": [
+    42.71,
+    13.49,
+    49.21,
+    18.99
+   ],
+   "bbox_fill_ratio": 0.51,
+   "elongation": 1.18,
+   "max_width_m": 4.49,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_043_F10",
+    "KWC_BLD_S003_0_F10",
+    "KWC_BLD_S003_1_F9"
+   ],
+   "n_adjacent": 3,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P021",
+   "is_largest": false,
+   "area_m2": 17.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    51.72,
+    -8.42
+   ],
+   "bbox_xy": [
+    48.21,
+    -9.76,
+    56.96,
+    -6.26
+   ],
+   "bbox_fill_ratio": 0.582,
+   "elongation": 2.5,
+   "max_width_m": 3.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S007_0_F10",
+    "KWC_BLD_S008_0_F10",
+    "KWC_BLD_S008_2_F11"
+   ],
+   "n_adjacent": 3,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P022",
+   "is_largest": false,
+   "area_m2": 16.1,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -56.44,
+    38.14
+   ],
+   "bbox_xy": [
+    -68.04,
+    36.49,
+    -48.54,
+    39.99
+   ],
+   "bbox_fill_ratio": 0.236,
+   "elongation": 5.57,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_019_F11",
+    "KWC_BLD_020_F11",
+    "KWC_BLD_022_F10",
+    "KWC_BLD_023_F10",
+    "KWC_BLD_024_F10",
+    "KWC_BLD_S001_1_F10"
+   ],
+   "n_adjacent": 6,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P023",
+   "is_largest": false,
+   "area_m2": 16.0,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -65.0,
+    11.1
+   ],
+   "bbox_xy": [
+    -68.54,
+    9.24,
+    -62.04,
+    12.49
+   ],
+   "bbox_fill_ratio": 0.757,
+   "elongation": 2.0,
+   "max_width_m": 3.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S019_13_F11",
+    "KWC_BLD_S019_14_F12",
+    "KWC_BLD_S019_7_F11",
+    "KWC_BLD_S020_1_F9"
+   ],
+   "n_adjacent": 4,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P024",
+   "is_largest": false,
+   "area_m2": 15.4,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -39.1,
+    19.09
+   ],
+   "bbox_xy": [
+    -44.29,
+    17.74,
+    -30.79,
+    20.49
+   ],
+   "bbox_fill_ratio": 0.416,
+   "elongation": 4.91,
+   "max_width_m": 2.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_044_F10",
+    "KWC_BLD_214_F13",
+    "KWC_BLD_222_F11",
+    "KWC_BLD_223_F12",
+    "KWC_BLD_226_F10",
+    "KWC_BLD_233_F13",
+    "KWC_BLD_242_F12",
+    "KWC_BLD_245_F10"
+   ],
+   "n_adjacent": 8,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P025",
+   "is_largest": false,
+   "area_m2": 14.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    74.15,
+    -60.8
+   ],
+   "bbox_xy": [
+    69.21,
+    -63.26,
+    76.71,
+    -57.26
+   ],
+   "bbox_fill_ratio": 0.329,
+   "elongation": 1.25,
+   "max_width_m": 3.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S017_1_F12",
+    "KWC_BLD_S017_2_F11",
+    "KWC_BLD_S017_3_F12"
+   ],
+   "n_adjacent": 3,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P026",
+   "is_largest": false,
+   "area_m2": 14.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    8.03,
+    37.35
+   ],
+   "bbox_xy": [
+    6.21,
+    33.99,
+    10.71,
+    40.49
+   ],
+   "bbox_fill_ratio": 0.504,
+   "elongation": 1.44,
+   "max_width_m": 4.05,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_001_F11",
+    "KWC_BLD_002_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P027",
+   "is_largest": false,
+   "area_m2": 14.7,
+   "size_band": "5-20",
+   "centroid_xy": [
+    87.89,
+    -14.9
+   ],
+   "bbox_xy": [
+    86.21,
+    -23.26,
+    90.46,
+    -6.01
+   ],
+   "bbox_fill_ratio": 0.2,
+   "elongation": 4.06,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_072_F10",
+    "KWC_BLD_082_F11",
+    "KWC_BLD_094_F10",
+    "KWC_BLD_095_F11",
+    "KWC_BLD_110_F11",
+    "KWC_BLD_S005_0_F11"
+   ],
+   "n_adjacent": 6,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P028",
+   "is_largest": false,
+   "area_m2": 14.6,
+   "size_band": "5-20",
+   "centroid_xy": [
+    80.92,
+    -56.99
+   ],
+   "bbox_xy": [
+    75.46,
+    -63.01,
+    85.21,
+    -51.01
+   ],
+   "bbox_fill_ratio": 0.124,
+   "elongation": 1.23,
+   "max_width_m": 2.79,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_163_F11",
+    "KWC_BLD_166_F12",
+    "KWC_BLD_191_F10",
+    "KWC_BLD_S017_1_F12",
+    "KWC_BLD_S017_2_F11"
+   ],
+   "n_adjacent": 5,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P029",
+   "is_largest": false,
+   "area_m2": 13.4,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -47.58,
+    26.5
+   ],
+   "bbox_xy": [
+    -51.54,
+    25.24,
+    -43.29,
+    27.99
+   ],
+   "bbox_fill_ratio": 0.592,
+   "elongation": 3.0,
+   "max_width_m": 2.79,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_024_F10",
+    "KWC_BLD_044_F10",
+    "KWC_BLD_241_F11",
+    "KWC_BLD_S001_1_F10"
+   ],
+   "n_adjacent": 4,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P030",
+   "is_largest": false,
+   "area_m2": 12.5,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -66.44,
+    -32.33
+   ],
+   "bbox_xy": [
+    -71.79,
+    -34.01,
+    -61.04,
+    -30.51
+   ],
+   "bbox_fill_ratio": 0.332,
+   "elongation": 3.07,
+   "max_width_m": 2.95,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_134_F11",
+    "KWC_BLD_148_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P031",
+   "is_largest": false,
+   "area_m2": 12.0,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -38.47,
+    -25.42
+   ],
+   "bbox_xy": [
+    -48.79,
+    -28.01,
+    -29.54,
+    -22.76
+   ],
+   "bbox_fill_ratio": 0.119,
+   "elongation": 3.67,
+   "max_width_m": 1.87,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_092_F10",
+    "KWC_BLD_115_F10",
+    "KWC_BLD_120_F11",
+    "KWC_BLD_126_F11",
+    "KWC_BLD_131_F10",
+    "KWC_BLD_132_F11",
+    "KWC_BLD_S014_1_F10"
+   ],
+   "n_adjacent": 7,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P032",
+   "is_largest": false,
+   "area_m2": 11.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -75.99,
+    24.5
+   ],
+   "bbox_xy": [
+    -81.04,
+    22.99,
+    -71.54,
+    25.99
+   ],
+   "bbox_fill_ratio": 0.414,
+   "elongation": 3.17,
+   "max_width_m": 2.91,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_041_F11",
+    "KWC_BLD_046_F11",
+    "KWC_BLD_198_F10",
+    "KWC_BLD_S019_3_F11"
+   ],
+   "n_adjacent": 4,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P033",
+   "is_largest": false,
+   "area_m2": 10.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    88.0,
+    -38.73
+   ],
+   "bbox_xy": [
+    86.71,
+    -42.76,
+    89.71,
+    -36.01
+   ],
+   "bbox_fill_ratio": 0.534,
+   "elongation": 2.25,
+   "max_width_m": 3.1,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_123_F11",
+    "KWC_BLD_151_F11",
+    "KWC_BLD_164_F11",
+    "KWC_BLD_166_F12",
+    "KWC_BLD_S013_0_F11"
+   ],
+   "n_adjacent": 5,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P034",
+   "is_largest": false,
+   "area_m2": 10.6,
+   "size_band": "5-20",
+   "centroid_xy": [
+    11.46,
+    -43.9
+   ],
+   "bbox_xy": [
+    9.21,
+    -46.51,
+    12.96,
+    -40.76
+   ],
+   "bbox_fill_ratio": 0.49,
+   "elongation": 1.53,
+   "max_width_m": 3.66,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S022_1_F12",
+    "KWC_BLD_S022_2_F12"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P035",
+   "is_largest": false,
+   "area_m2": 10.2,
+   "size_band": "5-20",
+   "centroid_xy": [
+    48.79,
+    28.18
+   ],
+   "bbox_xy": [
+    47.96,
+    20.99,
+    50.46,
+    34.24
+   ],
+   "bbox_fill_ratio": 0.308,
+   "elongation": 5.3,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_012_F12",
+    "KWC_BLD_013_F10",
+    "KWC_BLD_043_F10",
+    "KWC_BLD_S000_1_F10"
+   ],
+   "n_adjacent": 4,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P036",
+   "is_largest": false,
+   "area_m2": 9.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -83.28,
+    29.97
+   ],
+   "bbox_xy": [
+    -87.29,
+    28.49,
+    -80.79,
+    31.49
+   ],
+   "bbox_fill_ratio": 0.503,
+   "elongation": 2.17,
+   "max_width_m": 3.1,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_038_F12",
+    "KWC_BLD_041_F11",
+    "KWC_BLD_198_F10"
+   ],
+   "n_adjacent": 3,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P037",
+   "is_largest": false,
+   "area_m2": 9.5,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -77.24,
+    -16.12
+   ],
+   "bbox_xy": [
+    -81.04,
+    -17.51,
+    -71.79,
+    -15.01
+   ],
+   "bbox_fill_ratio": 0.411,
+   "elongation": 3.7,
+   "max_width_m": 2.75,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_088_F9",
+    "KWC_BLD_089_F10",
+    "KWC_BLD_112_F11",
+    "KWC_BLD_S009_1_F11",
+    "KWC_BLD_S011_0_F8"
+   ],
+   "n_adjacent": 5,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P038",
+   "is_largest": false,
+   "area_m2": 8.9,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -86.78,
+    -8.89
+   ],
+   "bbox_xy": [
+    -88.79,
+    -12.51,
+    -84.79,
+    -6.26
+   ],
+   "bbox_fill_ratio": 0.355,
+   "elongation": 1.56,
+   "max_width_m": 3.1,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_079_F9",
+    "KWC_BLD_083_F10",
+    "KWC_BLD_S019_10_F12"
+   ],
+   "n_adjacent": 3,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P039",
+   "is_largest": false,
+   "area_m2": 8.8,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -30.44,
+    21.41
+   ],
+   "bbox_xy": [
+    -32.29,
+    19.74,
+    -27.54,
+    23.49
+   ],
+   "bbox_fill_ratio": 0.491,
+   "elongation": 1.27,
+   "max_width_m": 3.29,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_214_F13",
+    "KWC_BLD_233_F13"
+   ],
+   "n_adjacent": 2,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P040",
+   "is_largest": false,
+   "area_m2": 8.4,
+   "size_band": "5-20",
+   "centroid_xy": [
+    68.12,
+    -20.83
+   ],
+   "bbox_xy": [
+    66.71,
+    -26.26,
+    73.71,
+    -16.51
+   ],
+   "bbox_fill_ratio": 0.123,
+   "elongation": 1.39,
+   "max_width_m": 1.87,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_094_F10",
+    "KWC_BLD_096_F11",
+    "KWC_BLD_106_F11",
+    "KWC_BLD_110_F11",
+    "KWC_BLD_116_F11",
+    "KWC_BLD_129_F10",
+    "KWC_BLD_S012_0_F11"
+   ],
+   "n_adjacent": 7,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P041",
+   "is_largest": false,
+   "area_m2": 8.3,
+   "size_band": "5-20",
+   "centroid_xy": [
+    48.1,
+    41.09
+   ],
+   "bbox_xy": [
+    45.71,
+    39.99,
+    50.46,
+    42.24
+   ],
+   "bbox_fill_ratio": 0.778,
+   "elongation": 2.11,
+   "max_width_m": 2.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_009_F11",
+    "KWC_BLD_010_F11",
+    "KWC_BLD_S000_1_F10"
+   ],
+   "n_adjacent": 3,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P042",
+   "is_largest": false,
+   "area_m2": 8.2,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -37.59,
+    33.82
+   ],
+   "bbox_xy": [
+    -39.04,
+    31.49,
+    -36.04,
+    35.99
+   ],
+   "bbox_fill_ratio": 0.611,
+   "elongation": 1.5,
+   "max_width_m": 2.91,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_040_F11",
+    "KWC_BLD_220_F11",
+    "KWC_BLD_S001_0_F12"
+   ],
+   "n_adjacent": 3,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P043",
+   "is_largest": false,
+   "area_m2": 7.7,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -24.69,
+    -28.37
+   ],
+   "bbox_xy": [
+    -28.79,
+    -29.76,
+    -20.54,
+    -27.26
+   ],
+   "bbox_fill_ratio": 0.373,
+   "elongation": 3.3,
+   "max_width_m": 1.99,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_120_F11",
+    "KWC_BLD_124_F11",
+    "KWC_BLD_S014_0_F11",
+    "KWC_BLD_S014_1_F10"
+   ],
+   "n_adjacent": 4,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P044",
+   "is_largest": false,
+   "area_m2": 7.1,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -103.16,
+    -0.97
+   ],
+   "bbox_xy": [
+    -106.04,
+    -2.51,
+    -100.54,
+    0.74
+   ],
+   "bbox_fill_ratio": 0.395,
+   "elongation": 1.69,
+   "max_width_m": 2.91,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_067_F10",
+    "KWC_BLD_078_F11",
+    "KWC_BLD_080_F12"
+   ],
+   "n_adjacent": 3,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P045",
+   "is_largest": false,
+   "area_m2": 6.4,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -63.11,
+    -21.29
+   ],
+   "bbox_xy": [
+    -64.79,
+    -23.01,
+    -60.79,
+    -19.76
+   ],
+   "bbox_fill_ratio": 0.49,
+   "elongation": 1.23,
+   "max_width_m": 2.95,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_097_F11",
+    "KWC_BLD_102_F10",
+    "KWC_BLD_117_F10",
+    "KWC_BLD_122_F10"
+   ],
+   "n_adjacent": 4,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P046",
+   "is_largest": false,
+   "area_m2": 6.3,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -94.05,
+    -12.99
+   ],
+   "bbox_xy": [
+    -96.54,
+    -14.51,
+    -91.04,
+    -12.01
+   ],
+   "bbox_fill_ratio": 0.459,
+   "elongation": 2.2,
+   "max_width_m": 2.91,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_079_F9",
+    "KWC_BLD_084_F9",
+    "KWC_BLD_104_F11"
+   ],
+   "n_adjacent": 3,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P047",
+   "is_largest": false,
+   "area_m2": 6.2,
+   "size_band": "5-20",
+   "centroid_xy": [
+    67.07,
+    37.3
+   ],
+   "bbox_xy": [
+    64.96,
+    36.24,
+    69.71,
+    38.99
+   ],
+   "bbox_fill_ratio": 0.474,
+   "elongation": 1.73,
+   "max_width_m": 2.91,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_194_F12",
+    "KWC_BLD_S018_2_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P048",
+   "is_largest": false,
+   "area_m2": 6.1,
+   "size_band": "5-20",
+   "centroid_xy": [
+    34.32,
+    -30.56
+   ],
+   "bbox_xy": [
+    32.46,
+    -32.01,
+    37.21,
+    -29.51
+   ],
+   "bbox_fill_ratio": 0.511,
+   "elongation": 1.9,
+   "max_width_m": 2.67,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_114_F10",
+    "KWC_BLD_125_F11",
+    "KWC_BLD_140_F12"
+   ],
+   "n_adjacent": 3,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P049",
+   "is_largest": false,
+   "area_m2": 5.5,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -52.93,
+    -36.96
+   ],
+   "bbox_xy": [
+    -54.79,
+    -38.51,
+    -51.79,
+    -35.01
+   ],
+   "bbox_fill_ratio": 0.524,
+   "elongation": 1.17,
+   "max_width_m": 2.79,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S015_0_F10",
+    "KWC_BLD_S015_1_F10",
+    "KWC_BLD_S015_2_F9"
+   ],
+   "n_adjacent": 3,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P050",
+   "is_largest": false,
+   "area_m2": 5.4,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -22.69,
+    -44.45
+   ],
+   "bbox_xy": [
+    -23.79,
+    -48.01,
+    -20.79,
+    -42.26
+   ],
+   "bbox_fill_ratio": 0.315,
+   "elongation": 1.92,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_171_F11",
+    "KWC_BLD_211_F11",
+    "KWC_BLD_S014_1_F10"
+   ],
+   "n_adjacent": 3,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P051",
+   "is_largest": false,
+   "area_m2": 5.3,
+   "size_band": "5-20",
+   "centroid_xy": [
+    9.11,
+    -39.11
+   ],
+   "bbox_xy": [
+    6.71,
+    -40.51,
+    11.46,
+    -38.01
+   ],
+   "bbox_fill_ratio": 0.447,
+   "elongation": 1.9,
+   "max_width_m": 2.58,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_154_F10",
+    "KWC_BLD_S022_2_F12"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P052",
+   "is_largest": false,
+   "area_m2": 5.1,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -86.42,
+    -22.08
+   ],
+   "bbox_xy": [
+    -87.54,
+    -24.51,
+    -84.79,
+    -20.51
+   ],
+   "bbox_fill_ratio": 0.466,
+   "elongation": 1.45,
+   "max_width_m": 2.58,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_121_F9",
+    "KWC_BLD_S011_0_F8"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P053",
+   "is_largest": false,
+   "area_m2": 5.0,
+   "size_band": "5-20",
+   "centroid_xy": [
+    -94.93,
+    -0.89
+   ],
+   "bbox_xy": [
+    -99.29,
+    -1.51,
+    -91.04,
+    -0.26
+   ],
+   "bbox_fill_ratio": 0.485,
+   "elongation": 6.6,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_068_F10",
+    "KWC_BLD_078_F11",
+    "KWC_BLD_S019_6_F12"
+   ],
+   "n_adjacent": 3,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P054",
+   "is_largest": false,
+   "area_m2": 4.9,
+   "size_band": "2-5",
+   "centroid_xy": [
+    87.34,
+    -24.8
+   ],
+   "bbox_xy": [
+    83.96,
+    -26.26,
+    89.21,
+    -23.76
+   ],
+   "bbox_fill_ratio": 0.371,
+   "elongation": 2.1,
+   "max_width_m": 2.3,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_094_F10",
+    "KWC_BLD_095_F11",
+    "KWC_BLD_110_F11",
+    "KWC_BLD_123_F11",
+    "KWC_BLD_129_F10"
+   ],
+   "n_adjacent": 5,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P055",
+   "is_largest": false,
+   "area_m2": 4.8,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -38.12,
+    16.48
+   ],
+   "bbox_xy": [
+    -41.04,
+    15.49,
+    -35.29,
+    17.24
+   ],
+   "bbox_fill_ratio": 0.478,
+   "elongation": 3.29,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_226_F10",
+    "KWC_BLD_245_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P056",
+   "is_largest": false,
+   "area_m2": 4.8,
+   "size_band": "2-5",
+   "centroid_xy": [
+    33.99,
+    -10.9
+   ],
+   "bbox_xy": [
+    32.71,
+    -13.01,
+    34.96,
+    -9.01
+   ],
+   "bbox_fill_ratio": 0.535,
+   "elongation": 1.78,
+   "max_width_m": 2.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_086_F12",
+    "KWC_BLD_S008_1_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P057",
+   "is_largest": false,
+   "area_m2": 4.7,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -69.16,
+    -14.92
+   ],
+   "bbox_xy": [
+    -70.54,
+    -17.01,
+    -68.29,
+    -11.76
+   ],
+   "bbox_fill_ratio": 0.397,
+   "elongation": 2.33,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_089_F10",
+    "KWC_BLD_100_F9"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P058",
+   "is_largest": false,
+   "area_m2": 4.7,
+   "size_band": "2-5",
+   "centroid_xy": [
+    45.67,
+    20.88
+   ],
+   "bbox_xy": [
+    44.21,
+    19.74,
+    47.46,
+    22.74
+   ],
+   "bbox_fill_ratio": 0.481,
+   "elongation": 1.08,
+   "max_width_m": 2.67,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_012_F12",
+    "KWC_BLD_S003_1_F9"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P059",
+   "is_largest": false,
+   "area_m2": 4.6,
+   "size_band": "2-5",
+   "centroid_xy": [
+    7.74,
+    -48.09
+   ],
+   "bbox_xy": [
+    5.71,
+    -49.01,
+    9.71,
+    -46.76
+   ],
+   "bbox_fill_ratio": 0.514,
+   "elongation": 1.78,
+   "max_width_m": 2.58,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S022_0_F11",
+    "KWC_BLD_S022_2_F12"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P060",
+   "is_largest": false,
+   "area_m2": 4.6,
+   "size_band": "2-5",
+   "centroid_xy": [
+    66.11,
+    -8.12
+   ],
+   "bbox_xy": [
+    65.21,
+    -12.51,
+    66.71,
+    -4.01
+   ],
+   "bbox_fill_ratio": 0.358,
+   "elongation": 5.67,
+   "max_width_m": 1.81,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_082_F11",
+    "KWC_BLD_087_F12",
+    "KWC_BLD_S005_0_F11",
+    "KWC_BLD_S005_1_F13",
+    "KWC_BLD_S006_0_F12",
+    "KWC_BLD_S008_0_F10"
+   ],
+   "n_adjacent": 6,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P061",
+   "is_largest": false,
+   "area_m2": 4.4,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -35.02,
+    -23.5
+   ],
+   "bbox_xy": [
+    -36.79,
+    -24.51,
+    -33.79,
+    -22.01
+   ],
+   "bbox_fill_ratio": 0.592,
+   "elongation": 1.2,
+   "max_width_m": 2.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_115_F10",
+    "KWC_BLD_120_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P062",
+   "is_largest": false,
+   "area_m2": 4.2,
+   "size_band": "2-5",
+   "centroid_xy": [
+    74.26,
+    23.17
+   ],
+   "bbox_xy": [
+    70.96,
+    21.99,
+    77.96,
+    23.99
+   ],
+   "bbox_fill_ratio": 0.304,
+   "elongation": 3.5,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_197_F11",
+    "KWC_BLD_199_F12",
+    "KWC_BLD_200_F10"
+   ],
+   "n_adjacent": 3,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P063",
+   "is_largest": false,
+   "area_m2": 4.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    57.65,
+    -15.72
+   ],
+   "bbox_xy": [
+    55.71,
+    -17.01,
+    58.71,
+    -14.51
+   ],
+   "bbox_fill_ratio": 0.55,
+   "elongation": 1.2,
+   "max_width_m": 2.67,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_087_F12",
+    "KWC_BLD_091_F12",
+    "KWC_BLD_106_F11"
+   ],
+   "n_adjacent": 3,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P064",
+   "is_largest": false,
+   "area_m2": 3.9,
+   "size_band": "2-5",
+   "centroid_xy": [
+    88.79,
+    -31.0
+   ],
+   "bbox_xy": [
+    88.21,
+    -35.01,
+    89.21,
+    -26.51
+   ],
+   "bbox_fill_ratio": 0.463,
+   "elongation": 8.5,
+   "max_width_m": 1.55,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_110_F11",
+    "KWC_BLD_123_F11",
+    "KWC_BLD_129_F10",
+    "KWC_BLD_S013_0_F11"
+   ],
+   "n_adjacent": 4,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P065",
+   "is_largest": false,
+   "area_m2": 3.9,
+   "size_band": "2-5",
+   "centroid_xy": [
+    99.21,
+    -26.59
+   ],
+   "bbox_xy": [
+    97.96,
+    -30.51,
+    99.71,
+    -24.26
+   ],
+   "bbox_fill_ratio": 0.354,
+   "elongation": 3.57,
+   "max_width_m": 3.1,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": true,
+   "adjacent_buildings": [
+    "KWC_BLD_095_F11",
+    "KWC_BLD_123_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P066",
+   "is_largest": false,
+   "area_m2": 3.8,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -30.89,
+    -6.1
+   ],
+   "bbox_xy": [
+    -32.79,
+    -7.01,
+    -28.54,
+    -5.01
+   ],
+   "bbox_fill_ratio": 0.449,
+   "elongation": 2.12,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_230_F10",
+    "KWC_BLD_S024_1_F14"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P067",
+   "is_largest": false,
+   "area_m2": 3.8,
+   "size_band": "2-5",
+   "centroid_xy": [
+    51.29,
+    8.19
+   ],
+   "bbox_xy": [
+    50.71,
+    4.49,
+    51.96,
+    11.74
+   ],
+   "bbox_fill_ratio": 0.421,
+   "elongation": 5.8,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_058_F11",
+    "KWC_BLD_S003_0_F10",
+    "KWC_BLD_S004_1_F9",
+    "KWC_BLD_S006_2_F11"
+   ],
+   "n_adjacent": 4,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P068",
+   "is_largest": false,
+   "area_m2": 3.6,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -53.96,
+    -6.45
+   ],
+   "bbox_xy": [
+    -55.29,
+    -9.76,
+    -52.54,
+    -4.01
+   ],
+   "bbox_fill_ratio": 0.229,
+   "elongation": 2.09,
+   "max_width_m": 1.81,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_075_F10",
+    "KWC_BLD_076_F11",
+    "KWC_BLD_085_F10",
+    "KWC_BLD_S009_0_F9",
+    "KWC_BLD_S019_4_F12"
+   ],
+   "n_adjacent": 5,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P069",
+   "is_largest": false,
+   "area_m2": 3.6,
+   "size_band": "2-5",
+   "centroid_xy": [
+    53.37,
+    36.9
+   ],
+   "bbox_xy": [
+    51.71,
+    35.74,
+    54.71,
+    38.49
+   ],
+   "bbox_fill_ratio": 0.432,
+   "elongation": 1.09,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_010_F11",
+    "KWC_BLD_013_F10",
+    "KWC_BLD_S000_1_F10"
+   ],
+   "n_adjacent": 3,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P070",
+   "is_largest": false,
+   "area_m2": 3.4,
+   "size_band": "2-5",
+   "centroid_xy": [
+    35.02,
+    -46.14
+   ],
+   "bbox_xy": [
+    33.71,
+    -48.51,
+    36.21,
+    -44.01
+   ],
+   "bbox_fill_ratio": 0.3,
+   "elongation": 1.8,
+   "max_width_m": 1.99,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_161_F10",
+    "KWC_BLD_173_F11",
+    "KWC_BLD_180_F9",
+    "KWC_BLD_S016_1_F14"
+   ],
+   "n_adjacent": 4,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P071",
+   "is_largest": false,
+   "area_m2": 3.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    66.76,
+    42.85
+   ],
+   "bbox_xy": [
+    65.46,
+    41.74,
+    68.46,
+    43.49
+   ],
+   "bbox_fill_ratio": 0.595,
+   "elongation": 1.71,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_192_F12",
+    "KWC_BLD_194_F12"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P072",
+   "is_largest": false,
+   "area_m2": 3.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -93.26,
+    -38.88
+   ],
+   "bbox_xy": [
+    -94.04,
+    -41.01,
+    -92.54,
+    -37.26
+   ],
+   "bbox_fill_ratio": 0.544,
+   "elongation": 2.5,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_141_F12",
+    "KWC_BLD_143_F10",
+    "KWC_BLD_162_F10",
+    "KWC_BLD_170_F10"
+   ],
+   "n_adjacent": 4,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P073",
+   "is_largest": false,
+   "area_m2": 2.9,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -37.56,
+    -29.36
+   ],
+   "bbox_xy": [
+    -39.29,
+    -30.26,
+    -36.29,
+    -28.51
+   ],
+   "bbox_fill_ratio": 0.56,
+   "elongation": 1.71,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_131_F10",
+    "KWC_BLD_132_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P074",
+   "is_largest": false,
+   "area_m2": 2.9,
+   "size_band": "2-5",
+   "centroid_xy": [
+    43.72,
+    13.17
+   ],
+   "bbox_xy": [
+    42.21,
+    12.49,
+    46.21,
+    13.99
+   ],
+   "bbox_fill_ratio": 0.49,
+   "elongation": 2.67,
+   "max_width_m": 1.81,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_058_F11",
+    "KWC_BLD_S003_1_F9"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P075",
+   "is_largest": false,
+   "area_m2": 2.7,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -36.46,
+    -49.53
+   ],
+   "bbox_xy": [
+    -37.29,
+    -50.51,
+    -35.29,
+    -48.01
+   ],
+   "bbox_fill_ratio": 0.538,
+   "elongation": 1.25,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_165_F11",
+    "KWC_BLD_179_F11",
+    "KWC_BLD_190_F11"
+   ],
+   "n_adjacent": 3,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P076",
+   "is_largest": false,
+   "area_m2": 2.6,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -44.3,
+    -34.12
+   ],
+   "bbox_xy": [
+    -47.29,
+    -34.76,
+    -41.79,
+    -33.76
+   ],
+   "bbox_fill_ratio": 0.477,
+   "elongation": 5.5,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_147_F11",
+    "KWC_BLD_S015_0_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P077",
+   "is_largest": false,
+   "area_m2": 2.4,
+   "size_band": "2-5",
+   "centroid_xy": [
+    74.07,
+    8.21
+   ],
+   "bbox_xy": [
+    72.71,
+    6.99,
+    74.96,
+    8.99
+   ],
+   "bbox_fill_ratio": 0.542,
+   "elongation": 1.12,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_054_F10",
+    "KWC_BLD_060_F12"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P078",
+   "is_largest": false,
+   "area_m2": 2.4,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -42.35,
+    9.32
+   ],
+   "bbox_xy": [
+    -45.29,
+    8.99,
+    -39.04,
+    9.74
+   ],
+   "bbox_fill_ratio": 0.52,
+   "elongation": 8.33,
+   "max_width_m": 1.25,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_216_F10",
+    "KWC_BLD_226_F10",
+    "KWC_BLD_227_F10",
+    "KWC_BLD_235_F10",
+    "KWC_BLD_S019_0_F11",
+    "KWC_BLD_S020_0_F11"
+   ],
+   "n_adjacent": 6,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P079",
+   "is_largest": false,
+   "area_m2": 2.4,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -100.88,
+    37.18
+   ],
+   "bbox_xy": [
+    -101.54,
+    35.24,
+    -100.29,
+    39.24
+   ],
+   "bbox_fill_ratio": 0.488,
+   "elongation": 3.2,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_034_F14",
+    "KWC_BLD_035_F10",
+    "KWC_BLD_196_F10",
+    "KWC_BLD_S002_1_F9"
+   ],
+   "n_adjacent": 4,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P080",
+   "is_largest": false,
+   "area_m2": 2.4,
+   "size_band": "2-5",
+   "centroid_xy": [
+    68.23,
+    4.36
+   ],
+   "bbox_xy": [
+    66.71,
+    3.74,
+    70.46,
+    4.74
+   ],
+   "bbox_fill_ratio": 0.65,
+   "elongation": 3.75,
+   "max_width_m": 1.81,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_054_F10",
+    "KWC_BLD_S005_1_F13"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P081",
+   "is_largest": false,
+   "area_m2": 2.2,
+   "size_band": "2-5",
+   "centroid_xy": [
+    57.65,
+    -12.39
+   ],
+   "bbox_xy": [
+    56.21,
+    -13.01,
+    58.46,
+    -11.26
+   ],
+   "bbox_fill_ratio": 0.571,
+   "elongation": 1.29,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_091_F12",
+    "KWC_BLD_S008_0_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P082",
+   "is_largest": false,
+   "area_m2": 2.2,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -40.87,
+    -10.91
+   ],
+   "bbox_xy": [
+    -42.54,
+    -11.51,
+    -39.29,
+    -10.26
+   ],
+   "bbox_fill_ratio": 0.538,
+   "elongation": 2.6,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_092_F10",
+    "KWC_BLD_099_F11",
+    "KWC_BLD_219_F10",
+    "KWC_BLD_230_F10"
+   ],
+   "n_adjacent": 4,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P083",
+   "is_largest": false,
+   "area_m2": 2.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -96.78,
+    20.5
+   ],
+   "bbox_xy": [
+    -97.79,
+    19.74,
+    -95.54,
+    21.49
+   ],
+   "bbox_fill_ratio": 0.54,
+   "elongation": 1.29,
+   "max_width_m": 2.25,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_045_F10",
+    "KWC_BLD_051_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "NW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P084",
+   "is_largest": false,
+   "area_m2": 2.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -24.47,
+    -35.34
+   ],
+   "bbox_xy": [
+    -25.79,
+    -37.01,
+    -22.79,
+    -33.51
+   ],
+   "bbox_fill_ratio": 0.202,
+   "elongation": 1.17,
+   "max_width_m": 1.55,
+   "exit_throat_width_m": 1.16,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S014_0_F11",
+    "KWC_BLD_S014_1_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P085",
+   "is_largest": false,
+   "area_m2": 2.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    76.57,
+    33.48
+   ],
+   "bbox_xy": [
+    74.96,
+    32.74,
+    77.71,
+    34.24
+   ],
+   "bbox_fill_ratio": 0.515,
+   "elongation": 1.83,
+   "max_width_m": 1.75,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_S018_0_F11",
+    "KWC_BLD_S018_1_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "NE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P086",
+   "is_largest": false,
+   "area_m2": 2.1,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -95.88,
+    -7.57
+   ],
+   "bbox_xy": [
+    -96.54,
+    -9.26,
+    -95.04,
+    -6.01
+   ],
+   "bbox_fill_ratio": 0.423,
+   "elongation": 2.17,
+   "max_width_m": 1.87,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_079_F9",
+    "KWC_BLD_084_F9"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P087",
+   "is_largest": false,
+   "area_m2": 2.0,
+   "size_band": "2-5",
+   "centroid_xy": [
+    47.94,
+    -38.04
+   ],
+   "bbox_xy": [
+    47.21,
+    -39.26,
+    49.21,
+    -37.26
+   ],
+   "bbox_fill_ratio": 0.5,
+   "elongation": 1.0,
+   "max_width_m": 1.87,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_135_F10",
+    "KWC_BLD_136_F10"
+   ],
+   "n_adjacent": 2,
+   "region": "SE",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  },
+  {
+   "pocket_id": "P088",
+   "is_largest": false,
+   "area_m2": 2.0,
+   "size_band": "2-5",
+   "centroid_xy": [
+    -79.85,
+    -33.49
+   ],
+   "bbox_xy": [
+    -80.79,
+    -34.26,
+    -78.54,
+    -32.51
+   ],
+   "bbox_fill_ratio": 0.508,
+   "elongation": 1.29,
+   "max_width_m": 1.99,
+   "exit_throat_width_m": 0.87,
+   "touches_site_edge": false,
+   "adjacent_buildings": [
+    "KWC_BLD_145_F10",
+    "KWC_BLD_208_F11"
+   ],
+   "n_adjacent": 2,
+   "region": "SW",
+   "judgement": "unknown:awaiting Chappy (real open space / missing building / approx artefact / perimeter margin)"
+  }
+ ]
+}

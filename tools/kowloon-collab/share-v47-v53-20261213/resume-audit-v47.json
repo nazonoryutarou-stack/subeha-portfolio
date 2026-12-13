@@ -1,0 +1,276 @@
+{
+ "version": "v47 resume audit 2026-12-13 (data only, base v30 untouched)",
+ "note": "no merge/delete; historical outline [unknown]; winding on open meshes uncertain, cross-checked vs v45 triangle overlap",
+ "v30_sha256": "f98b2a29b079c7784a22a5da82cf665b5038d0e2dbcc057001158d347cde1a2e",
+ "closure_census": {
+  "buildings": 317,
+  "fully_closed": 35,
+  "boundary_total": 6130,
+  "nonmanifold_total": 95,
+  "boundary_median": 17,
+  "worst": [
+   {
+    "name": "KWC_BLD_S017_0_F12",
+    "boundary": 103,
+    "nonmanifold": 0,
+    "verts": 186,
+    "polys": 220
+   },
+   {
+    "name": "KWC_BLD_S017_3_F12",
+    "boundary": 99,
+    "nonmanifold": 0,
+    "verts": 172,
+    "polys": 203
+   },
+   {
+    "name": "KWC_BLD_038_F12",
+    "boundary": 81,
+    "nonmanifold": 0,
+    "verts": 127,
+    "polys": 137
+   },
+   {
+    "name": "KWC_BLD_177_F11",
+    "boundary": 80,
+    "nonmanifold": 0,
+    "verts": 146,
+    "polys": 175
+   },
+   {
+    "name": "KWC_BLD_093_F15",
+    "boundary": 70,
+    "nonmanifold": 0,
+    "verts": 132,
+    "polys": 159
+   },
+   {
+    "name": "KWC_BLD_141_F12",
+    "boundary": 70,
+    "nonmanifold": 0,
+    "verts": 132,
+    "polys": 153
+   },
+   {
+    "name": "KWC_BLD_S002_0_F9",
+    "boundary": 70,
+    "nonmanifold": 0,
+    "verts": 111,
+    "polys": 119
+   },
+   {
+    "name": "KWC_BLD_050_F12",
+    "boundary": 64,
+    "nonmanifold": 0,
+    "verts": 120,
+    "polys": 143
+   },
+   {
+    "name": "KWC_BLD_034_F14",
+    "boundary": 61,
+    "nonmanifold": 0,
+    "verts": 114,
+    "polys": 135
+   },
+   {
+    "name": "KWC_BLD_174_F10",
+    "boundary": 55,
+    "nonmanifold": 0,
+    "verts": 102,
+    "polys": 120
+   }
+  ]
+ },
+ "pairs": [
+  {
+   "a": "KWC_BLD_061_F10",
+   "b": "KWC_BLD_S019_13_F11",
+   "closure_a": [
+    22,
+    0
+   ],
+   "closure_b": [
+    22,
+    0
+   ],
+   "floors_a": 10,
+   "floors_b": 11,
+   "recorded_a": -1,
+   "recorded_b": -1,
+   "voxel": {
+    "0.5": {
+     "vol_a": 2276.9,
+     "vol_b": 2431.1,
+     "overlap": 1908.0,
+     "iou": 0.6814,
+     "frac_a": 0.838,
+     "frac_b": 0.7848
+    },
+    "0.25": {
+     "vol_a": 2266.9,
+     "vol_b": 2457.2,
+     "overlap": 1897.1,
+     "iou": 0.6711,
+     "frac_a": 0.8369,
+     "frac_b": 0.7721
+    }
+   },
+   "convergence": {
+    "overlap_diff_pct": -0.57,
+    "iou_diff": -0.0103
+   }
+  },
+  {
+   "a": "KWC_BLD_015_F11",
+   "b": "KWC_BLD_S018_0_F11",
+   "closure_a": [
+    12,
+    0
+   ],
+   "closure_b": [
+    22,
+    0
+   ],
+   "floors_a": 9,
+   "floors_b": 10,
+   "recorded_a": -1,
+   "recorded_b": -1,
+   "voxel": {
+    "0.5": {
+     "vol_a": 1568.2,
+     "vol_b": 1295.0,
+     "overlap": 210.1,
+     "iou": 0.0792,
+     "frac_a": 0.134,
+     "frac_b": 0.1623
+    },
+    "0.25": {
+     "vol_a": 1565.0,
+     "vol_b": 1290.5,
+     "overlap": 202.5,
+     "iou": 0.0763,
+     "frac_a": 0.1294,
+     "frac_b": 0.1569
+    }
+   },
+   "convergence": {
+    "overlap_diff_pct": -3.62,
+    "iou_diff": -0.0029
+   }
+  },
+  {
+   "a": "KWC_BLD_027_F11",
+   "b": "KWC_BLD_S019_3_F11",
+   "closure_a": [
+    16,
+    0
+   ],
+   "closure_b": [
+    16,
+    0
+   ],
+   "floors_a": 10,
+   "floors_b": 11,
+   "recorded_a": -1,
+   "recorded_b": -1,
+   "voxel": {
+    "0.5": {
+     "vol_a": 1667.2,
+     "vol_b": 1568.2,
+     "overlap": 197.5,
+     "iou": 0.065,
+     "frac_a": 0.1185,
+     "frac_b": 0.1259
+    },
+    "0.25": {
+     "vol_a": 1647.6,
+     "vol_b": 1571.6,
+     "overlap": 194.4,
+     "iou": 0.0643,
+     "frac_a": 0.118,
+     "frac_b": 0.1237
+    }
+   },
+   "convergence": {
+    "overlap_diff_pct": -1.57,
+    "iou_diff": -0.0007
+   }
+  },
+  {
+   "a": "KWC_BLD_206_F10",
+   "b": "KWC_BLD_S019_13_F11",
+   "closure_a": [
+    14,
+    0
+   ],
+   "closure_b": [
+    22,
+    0
+   ],
+   "floors_a": 10,
+   "floors_b": 11,
+   "recorded_a": -1,
+   "recorded_b": -1,
+   "voxel": {
+    "0.5": {
+     "vol_a": 892.8,
+     "vol_b": 2433.1,
+     "overlap": 71.6,
+     "iou": 0.022,
+     "frac_a": 0.0802,
+     "frac_b": 0.0294
+    },
+    "0.25": {
+     "vol_a": 884.5,
+     "vol_b": 2451.4,
+     "overlap": 80.4,
+     "iou": 0.0247,
+     "frac_a": 0.0909,
+     "frac_b": 0.0328
+    }
+   },
+   "convergence": {
+    "overlap_diff_pct": 12.29,
+    "iou_diff": 0.0027
+   }
+  },
+  {
+   "a": "KWC_BLD_061_F10",
+   "b": "KWC_BLD_S019_2_F10",
+   "closure_a": [
+    22,
+    0
+   ],
+   "closure_b": [
+    25,
+    0
+   ],
+   "floors_a": 10,
+   "floors_b": 11,
+   "recorded_a": -1,
+   "recorded_b": -1,
+   "voxel": {
+    "0.5": {
+     "vol_a": 2287.9,
+     "vol_b": 1144.1,
+     "overlap": 132.6,
+     "iou": 0.0402,
+     "frac_a": 0.058,
+     "frac_b": 0.1159
+    },
+    "0.25": {
+     "vol_a": 2258.0,
+     "vol_b": 1145.2,
+     "overlap": 117.1,
+     "iou": 0.0356,
+     "frac_a": 0.0519,
+     "frac_b": 0.1023
+    }
+   },
+   "convergence": {
+    "overlap_diff_pct": -11.69,
+    "iou_diff": -0.0046
+   }
+  }
+ ]
+}

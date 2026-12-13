@@ -1,0 +1,562 @@
+{
+ "version": "v48 overlap ledger 2026-12-13 (data only)",
+ "v30_sha256": "f98b2a29b079c7784a22a5da82cf665b5038d0e2dbcc057001158d347cde1a2e",
+ "note": "correspondence is spatial matching [estimate]; original-map registration not established, building-level map verdict [unknown]",
+ "pairs": [
+  {
+   "a": "KWC_BLD_061_F10",
+   "b": "KWC_BLD_S019_13_F11",
+   "section_m2": 52.25,
+   "footprint_m2": 53.5,
+   "frac_smaller": 0.823,
+   "max_depth_m": 0.869,
+   "centroid_a": [
+    -73.8,
+    6.6
+   ],
+   "centroid_b": [
+    -71.7,
+    8.7
+   ],
+   "parent_a": [
+    "KWC_P_MAP_085",
+    "KWC_P_MAP_100",
+    "KWC_P_REC_106"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_085",
+    "KWC_P_REC_106",
+    "KWC_P_REC_178"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_085",
+    "KWC_P_REC_106"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  },
+  {
+   "a": "KWC_BLD_015_F11",
+   "b": "KWC_BLD_S018_0_F11",
+   "section_m2": 7.75,
+   "footprint_m2": 6.81,
+   "frac_smaller": 0.131,
+   "max_depth_m": 1.481,
+   "centroid_a": [
+    77.3,
+    41.7
+   ],
+   "centroid_b": [
+    72.7,
+    37.4
+   ],
+   "parent_a": [
+    "KWC_P_MAN_NW12",
+    "KWC_P_MAP_006",
+    "KWC_P_REC_008"
+   ],
+   "parent_b": [
+    "KWC_P_MAN_NW12",
+    "KWC_P_MAP_013",
+    "KWC_P_REC_008"
+   ],
+   "parent_shared": [
+    "KWC_P_MAN_NW12",
+    "KWC_P_REC_008"
+   ],
+   "kind": "部分重なり（境界ずれの疑い）"
+  },
+  {
+   "a": "KWC_BLD_027_F11",
+   "b": "KWC_BLD_S019_3_F11",
+   "section_m2": 6.25,
+   "footprint_m2": 3.38,
+   "frac_smaller": 0.094,
+   "max_depth_m": 0.174,
+   "centroid_a": [
+    -66.0,
+    23.9
+   ],
+   "centroid_b": [
+    -72.5,
+    18.0
+   ],
+   "parent_a": [
+    "KWC_P_MAP_019",
+    "KWC_P_REC_059",
+    "KWC_P_REC_106"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_042",
+    "KWC_P_MAP_048",
+    "KWC_P_REC_106"
+   ],
+   "parent_shared": [
+    "KWC_P_REC_106"
+   ],
+   "kind": "部分重なり（境界ずれの疑い）"
+  },
+  {
+   "a": "KWC_BLD_206_F10",
+   "b": "KWC_BLD_S019_13_F11",
+   "section_m2": 5.75,
+   "footprint_m2": 3.44,
+   "frac_smaller": 0.128,
+   "max_depth_m": 0.437,
+   "centroid_a": [
+    -73.5,
+    12.9
+   ],
+   "centroid_b": [
+    -71.7,
+    8.7
+   ],
+   "parent_a": [
+    "KWC_P_MAP_085",
+    "KWC_P_REC_106",
+    "KWC_P_REC_178"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_085",
+    "KWC_P_REC_106",
+    "KWC_P_REC_178"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_085",
+    "KWC_P_REC_106",
+    "KWC_P_REC_178"
+   ],
+   "kind": "部分重なり（境界ずれの疑い）"
+  },
+  {
+   "a": "KWC_BLD_061_F10",
+   "b": "KWC_BLD_S019_2_F10",
+   "section_m2": 5.25,
+   "footprint_m2": 18.12,
+   "frac_smaller": 0.279,
+   "max_depth_m": 0.318,
+   "centroid_a": [
+    -73.8,
+    6.6
+   ],
+   "centroid_b": [
+    -74.6,
+    -1.0
+   ],
+   "parent_a": [
+    "KWC_P_MAP_085",
+    "KWC_P_MAP_100",
+    "KWC_P_REC_106"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_085",
+    "KWC_P_MAP_100",
+    "KWC_P_REC_106"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_085",
+    "KWC_P_MAP_100",
+    "KWC_P_REC_106"
+   ],
+   "kind": "部分重なり（境界ずれの疑い）"
+  },
+  {
+   "a": "KWC_BLD_S025_0_F11",
+   "b": "KWC_BLD_S026_1_F11",
+   "section_m2": 4.25,
+   "footprint_m2": 4.5,
+   "frac_smaller": 0.992,
+   "max_depth_m": 0.298,
+   "centroid_a": [
+    -10.0,
+    -0.6
+   ],
+   "centroid_b": [
+    -4.9,
+    1.6
+   ],
+   "parent_a": [
+    "KWC_P_MAP_100",
+    "KWC_P_MAP_127",
+    "KWC_P_MAP_134"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_091",
+    "KWC_P_MAP_100",
+    "KWC_P_MAP_108"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_100"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  },
+  {
+   "a": "KWC_BLD_111_F11",
+   "b": "KWC_BLD_253_F3",
+   "section_m2": 3.75,
+   "footprint_m2": 4.12,
+   "frac_smaller": 0.859,
+   "max_depth_m": 0.84,
+   "centroid_a": [
+    -100.9,
+    -20.2
+   ],
+   "centroid_b": [
+    -103.1,
+    -20.4
+   ],
+   "parent_a": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_177"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_177",
+    "KWC_P_MAP_194"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_177"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  },
+  {
+   "a": "KWC_BLD_030_F10",
+   "b": "KWC_BLD_S002_0_F9",
+   "section_m2": 3.25,
+   "footprint_m2": 0.0,
+   "frac_smaller": 0,
+   "max_depth_m": 0.21,
+   "centroid_a": [
+    -96.5,
+    52.4
+   ],
+   "centroid_b": [
+    -102.7,
+    49.9
+   ],
+   "parent_a": [
+    "KWC_P_MAP_001"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_001"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_001"
+   ],
+   "kind": "footprint重なり0・上層断面のみ交差（張り出し/傾斜の疑い）"
+  },
+  {
+   "a": "KWC_BLD_217_F12",
+   "b": "KWC_BLD_236_F12",
+   "section_m2": 3.0,
+   "footprint_m2": 0.5,
+   "frac_smaller": 0.151,
+   "max_depth_m": 1.01,
+   "centroid_a": [
+    -13.7,
+    15.2
+   ],
+   "centroid_b": [
+    -12.7,
+    16.4
+   ],
+   "parent_a": [
+    "KWC_P_D04_X",
+    "KWC_P_MAP_042",
+    "KWC_P_MAP_064"
+   ],
+   "parent_b": [
+    "KWC_P_D04_X",
+    "KWC_P_MAP_064",
+    "KWC_P_REC_093"
+   ],
+   "parent_shared": [
+    "KWC_P_D04_X",
+    "KWC_P_MAP_064"
+   ],
+   "kind": "部分重なり（境界ずれの疑い）"
+  },
+  {
+   "a": "KWC_BLD_117_F10",
+   "b": "KWC_BLD_122_F10",
+   "section_m2": 2.75,
+   "footprint_m2": 0.0,
+   "frac_smaller": 0,
+   "max_depth_m": 0.665,
+   "centroid_a": [
+    -65.1,
+    -25.3
+   ],
+   "centroid_b": [
+    -58.7,
+    -24.2
+   ],
+   "parent_a": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_188",
+    "KWC_P_MAP_200"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_188",
+    "KWC_P_MAP_200"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_188",
+    "KWC_P_MAP_200"
+   ],
+   "kind": "footprint重なり0・上層断面のみ交差（張り出し/傾斜の疑い）"
+  },
+  {
+   "a": "KWC_BLD_088_F9",
+   "b": "KWC_BLD_089_F10",
+   "section_m2": 2.5,
+   "footprint_m2": 0.0,
+   "frac_smaller": 0,
+   "max_depth_m": 0.853,
+   "centroid_a": [
+    -76.0,
+    -11.2
+   ],
+   "centroid_b": [
+    -72.3,
+    -13.6
+   ],
+   "parent_a": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_167",
+    "KWC_P_REC_106"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_159",
+    "KWC_P_REC_106"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_148",
+    "KWC_P_REC_106"
+   ],
+   "kind": "footprint重なり0・上層断面のみ交差（張り出し/傾斜の疑い）"
+  },
+  {
+   "a": "KWC_BLD_215_F12",
+   "b": "KWC_BLD_234_F12",
+   "section_m2": 2.25,
+   "footprint_m2": 3.44,
+   "frac_smaller": 1.009,
+   "max_depth_m": 0.443,
+   "centroid_a": [
+    -24.1,
+    3.8
+   ],
+   "centroid_b": [
+    -24.9,
+    1.7
+   ],
+   "parent_a": [
+    "KWC_P_D04_K4",
+    "KWC_P_D04_K5B",
+    "KWC_P_D04_S"
+   ],
+   "parent_b": [
+    "KWC_P_D04_K4",
+    "KWC_P_D04_K5B",
+    "KWC_P_D04_S"
+   ],
+   "parent_shared": [
+    "KWC_P_D04_K4",
+    "KWC_P_D04_K5B",
+    "KWC_P_D04_S"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  },
+  {
+   "a": "KWC_BLD_042_F12",
+   "b": "KWC_BLD_199_F12",
+   "section_m2": 2.0,
+   "footprint_m2": 0.0,
+   "frac_smaller": 0,
+   "max_depth_m": 0.513,
+   "centroid_a": [
+    69.3,
+    27.3
+   ],
+   "centroid_b": [
+    68.0,
+    23.1
+   ],
+   "parent_a": [
+    "KWC_P_MAN_NW12",
+    "KWC_P_MAP_013",
+    "KWC_P_REC_008"
+   ],
+   "parent_b": [
+    "KWC_P_MAN_NW12",
+    "KWC_P_MAP_013",
+    "KWC_P_REC_086"
+   ],
+   "parent_shared": [
+    "KWC_P_MAN_NW12",
+    "KWC_P_MAP_013"
+   ],
+   "kind": "footprint重なり0・上層断面のみ交差（張り出し/傾斜の疑い）"
+  },
+  {
+   "a": "KWC_BLD_018_F11",
+   "b": "KWC_BLD_019_F11",
+   "section_m2": 2.0,
+   "footprint_m2": 0.0,
+   "frac_smaller": 0,
+   "max_depth_m": 0.612,
+   "centroid_a": [
+    -75.0,
+    45.2
+   ],
+   "centroid_b": [
+    -69.7,
+    44.3
+   ],
+   "parent_a": [
+    "KWC_P_MAN_NE09",
+    "KWC_P_MAN_NW02",
+    "KWC_P_REC_029"
+   ],
+   "parent_b": [
+    "KWC_P_MAN_NW02",
+    "KWC_P_MAN_NW04",
+    "KWC_P_MAN_NW10"
+   ],
+   "parent_shared": [
+    "KWC_P_MAN_NW02"
+   ],
+   "kind": "footprint重なり0・上層断面のみ交差（張り出し/傾斜の疑い）"
+  },
+  {
+   "a": "KWC_BLD_223_F12",
+   "b": "KWC_BLD_242_F12",
+   "section_m2": 2.0,
+   "footprint_m2": 1.81,
+   "frac_smaller": 1.006,
+   "max_depth_m": 2.085,
+   "centroid_a": [
+    -36.0,
+    22.7
+   ],
+   "centroid_b": [
+    -34.0,
+    22.3
+   ],
+   "parent_a": [
+    "KWC_P_D04_K7C",
+    "KWC_P_MAP_048",
+    "KWC_P_REC_059"
+   ],
+   "parent_b": [
+    "KWC_P_D04_K2",
+    "KWC_P_D04_K7C",
+    "KWC_P_REC_059"
+   ],
+   "parent_shared": [
+    "KWC_P_D04_K7C",
+    "KWC_P_REC_059"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  },
+  {
+   "a": "KWC_BLD_221_F10",
+   "b": "KWC_BLD_240_F10",
+   "section_m2": 2.0,
+   "footprint_m2": 2.25,
+   "frac_smaller": 0.992,
+   "max_depth_m": 1.207,
+   "centroid_a": [
+    -25.3,
+    27.3
+   ],
+   "centroid_b": [
+    -24.7,
+    29.0
+   ],
+   "parent_a": [
+    "KWC_P_D04_K7A",
+    "KWC_P_MAP_021",
+    "KWC_P_REC_059"
+   ],
+   "parent_b": [
+    "KWC_P_D04_K7A",
+    "KWC_P_MAP_021",
+    "KWC_P_REC_059"
+   ],
+   "parent_shared": [
+    "KWC_P_D04_K7A",
+    "KWC_P_MAP_021",
+    "KWC_P_REC_059"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  },
+  {
+   "a": "KWC_BLD_085_F10",
+   "b": "KWC_BLD_098_F11",
+   "section_m2": 2.0,
+   "footprint_m2": 0.0,
+   "frac_smaller": 0,
+   "max_depth_m": 0.319,
+   "centroid_a": [
+    -48.5,
+    -8.8
+   ],
+   "centroid_b": [
+    -50.7,
+    -17.8
+   ],
+   "parent_a": [
+    "KWC_P_MAP_148",
+    "KWC_P_MAP_157",
+    "KWC_P_MAP_159"
+   ],
+   "parent_b": [
+    "KWC_P_MAP_157",
+    "KWC_P_MAP_159",
+    "KWC_P_MAP_167"
+   ],
+   "parent_shared": [
+    "KWC_P_MAP_157",
+    "KWC_P_MAP_159"
+   ],
+   "kind": "footprint重なり0・上層断面のみ交差（張り出し/傾斜の疑い）"
+  },
+  {
+   "a": "KWC_BLD_227_F10",
+   "b": "KWC_BLD_246_F10",
+   "section_m2": 2.0,
+   "footprint_m2": 1.81,
+   "frac_smaller": 0.896,
+   "max_depth_m": 0.057,
+   "centroid_a": [
+    -42.2,
+    11.7
+   ],
+   "centroid_b": [
+    -41.7,
+    14.9
+   ],
+   "parent_a": [
+    "KWC_P_D04_K4",
+    "KWC_P_D04_R2A",
+    "KWC_P_MAP_048"
+   ],
+   "parent_b": [
+    "KWC_P_D04_K4",
+    "KWC_P_D04_R2A",
+    "KWC_P_MAP_048"
+   ],
+   "parent_shared": [
+    "KWC_P_D04_K4",
+    "KWC_P_D04_R2A",
+    "KWC_P_MAP_048"
+   ],
+   "kind": "小棟ほぼ全体が他棟footprint内（重複表現の疑い）"
+  }
+ ]
+}
