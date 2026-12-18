@@ -1,113 +1,98 @@
-import fs from "node:fs/promises";
+import {readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join, resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {revision, norm, folder, findPages} from '../public/komonjo/corpus.mjs';
 
-const target = process.argv[2] || "public/komonjo/data.json";
-const raw = await fs.readFile(target, "utf8");
-const data = JSON.parse(raw);
-
-function textOf(v) {
-  if (v == null) return "";
-  if (typeof v === "string") return v;
-  if (Array.isArray(v)) return v.map(textOf).filter(Boolean).join("\n");
-  if (typeof v === "object") {
-    for (const key of ["ja","en","none","@value","value"]) {
-      if (key in v) return textOf(v[key]);
-    }
-    return Object.values(v).map(textOf).filter(Boolean).join("\n");
-  }
-  return String(v);
+const read = path => JSON.parse(readFileSync(path,'utf8'));
+const write = (path,data) => writeFileSync(path,JSON.stringify(data));
+const target=process.argv[2] || 'public/komonjo/data.json';
+const root=dirname(target);
+const catalog=read(join(root,'catalog/index.json'));
+const docs=catalog.parts.flatMap(name => read(join(root,'catalog',name)).documents);
+if (docs.length!==catalog.documentCount || new Set(docs.map(d=>d.id)).size!==docs.length ||
+    docs.reduce((sum,d)=>sum+d.pageCount,0)!==catalog.totalPages || read(target).documents.length) {
+  throw Error('Unexpected catalog or non-catalog records. Check the publication policy.');
 }
-function cleanHtml(s) {
-  return String(s || "")
-    .replace(/<br\s*\/?\s*>/gi, "\n")
-    .replace(/<\/p\s*>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(Number(n)))
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+for (const d of docs) {
+  if(!/^[a-zA-Z0-9_-]+$/.test(d.projectId) || !/^[a-f0-9]{32}$/i.test(d.id) ||
+    !Number.isSafeInteger(d.pageCount) || d.pageCount<1) throw Error('Invalid catalog row: '+d.id);
 }
-function labelText(x){ return textOf(x).toLowerCase(); }
-function extractTranscript(m) {
-  const meta = Array.isArray(m.metadata) ? m.metadata : [];
-  const preferred = [];
-  for (const row of meta) {
-    const label = labelText(row.label);
-    const val = cleanHtml(textOf(row.value));
-    if (!val) continue;
-    if (/翻刻|本文|transcription|transcript/.test(label)) preferred.push(val);
-  }
-  if (preferred.length) return preferred.join("\n\n");
-
-  const desc = cleanHtml(textOf(m.description));
-  if (desc) return desc;
-
-  return "";
+// The two existing deploy jobs share a single corpus hosted on Pages.
+// No deploy credentials, source checkout or private drafts go into the output.
+const local=process.argv[3];
+if (!local && !resolve(root).endsWith('/_site/komonjo')) {
+  console.log('Catalog checked. Using the shared Pages index.', docs.length, catalog.totalPages);
+  process.exit(0);
 }
-
-let ok = 0, missing = 0, failed = 0;
-for (const d of data.documents) {
-  const url = `https://rmda.kulib.kyoto-u.ac.jp/iiif/metadata_manifest/${encodeURIComponent(d.recordId)}/manifest.json`;
-  d.transcriptionSource = url;
-  try {
-    const r = await fetch(url, {headers: {"user-agent":"subeha-komonjo-builder/1.0"}});
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const manifest = await r.json();
-    const t = extractTranscript(manifest);
-    if (t) {
-      d.transcription = t;
-      d.transcriptionStatus = "source";
-      ok++;
-    } else {
-      d.transcriptionStatus = "missing";
-      const labels=(Array.isArray(manifest.metadata)?manifest.metadata:[]).map(row=>({
-        label:textOf(row.label),
-        len:cleanHtml(textOf(row.value)).length
-      }));
-      console.log("missing transcript metadata", d.recordId, JSON.stringify(labels), "descriptionLen", cleanHtml(textOf(manifest.description)).length);
-      missing++;
-    }
-  } catch (e) {
-    d.transcriptionStatus = "fetch-error";
-    d.transcriptionError = String(e && e.message || e);
-    failed++;
-  }
-}
-
-data.updatedAt = new Date().toISOString();
-data.transcriptionBuild = {ok, missing, failed, total:data.documents.length};
-await fs.writeFile(target, JSON.stringify(data, null, 2) + "\n", "utf8");
-console.log(`komonjo transcription build: ok=${ok} missing=${missing} failed=${failed} total=${data.documents.length}`);
-
-// PRINCETON_DIAG temporary diagnostic
+const temp=mkdtempSync(join(tmpdir(),'komonjo-'));
 try {
-  const u="https://komonjo.princeton.edu/suruga-date/view.html?d=14";
-  const r=await fetch(u,{headers:{"user-agent":"Mozilla/5.0"}});
-  const h=await r.text();
-  const p=h.toLowerCase().indexOf("trans");
-  console.log("PRINCETON_DIAG", r.status, h.length, h.slice(Math.max(0,p-1200), p>=0?p+4000:4000).replace(/\s+/g," "));
-} catch(e) { console.log("PRINCETON_DIAG_ERR", String(e)); }
-
-// DATASET_DIAG
-for (const base of ["https://komonjo.princeton.edu/suruga-date/","https://komonjo.princeton.edu/tannowa/","https://komonjo.princeton.edu/madarajima/"]) {
-  try {
-    const r=await fetch(base+"newdata.json",{headers:{"user-agent":"Mozilla/5.0"}});
-    const txt=await r.text();
-    console.log("DATASET_DIAG",base,r.status,txt.length,txt.slice(0,900).replace(/\s+/g," "));
-  } catch(e){ console.log("DATASET_DIAG_ERR",base,String(e)); }
-}
-
-// BASEPAGE_DIAG
-for (const base of ["https://komonjo.princeton.edu/madarajima/","https://komonjo.princeton.edu/tannowa/"]) {
-  try {
-    const r=await fetch(base,{headers:{"user-agent":"Mozilla/5.0"}});
-    const txt=await r.text();
-    const hrefs=[...txt.matchAll(/(?:src|href)=[\"']([^\"']+)[\"']/gi)].map(m=>m[1]).filter(x=>/json|js|api|wp-json|data|view|doc|trans/i.test(x));
-    console.log("BASEPAGE_DIAG",base,r.status,txt.length,JSON.stringify(hrefs.slice(0,80)));
-  } catch(e){console.log("BASEPAGE_DIAG_ERR",base,String(e));}
-}
+  if (!local) {
+    const git=(...args)=>execFileSync('git',args,{cwd:temp,timeout:180000,stdio:'inherit'});
+    git('init','-q');
+    git('fetch','-q','--depth=1','https://github.com/yuta1984/honkoku-data.git',revision);
+    git('checkout','-q',revision,'--','v3');
+  }
+  const dest=join(root,folder);
+  mkdirSync(dest,{recursive:true});
+  const index={revision, source:'https://github.com/yuta1984/honkoku-data/tree/'+revision+'/v3', attribution:'みんなで翻刻 contributors（頁別の翻刻をJSON化し、検索用に正規化・索引化）', license:'https://creativecommons.org/licenses/by-sa/4.0/', ids:docs.map(d=>d.id), offsets:[], packs:[], missing:[], empty:0, bytes:0};
+  const buckets=Array.from({length:256},()=>new Map());
+  let pos=0,pack=[],size=0;
+  function flush() {
+    index.packs.push(index.offsets.length-pack.length);
+    write(join(dest,'p'+(index.packs.length-1)+'.json'),pack);
+    size=0; pack=[];
+  }
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  for(const d of docs) {
+    for(let page=1;page<=d.pageCount;page++) {
+      const file=join(local||temp,'v3',d.projectId,d.id,String(page).padStart(3,'0')+'.txt');
+      const raw=existsSync(file)?decoder.decode(readFileSync(file)):null;
+      if(raw===null) index.missing.push(index.offsets.length);
+      else if(!raw.trim()) index.empty++;
+      pack.push(raw);
+      size+=Buffer.byteLength(raw||'');
+      index.offsets.push(pos);
+      for(const c of norm(raw||'')) {
+        const bucket=buckets[c.codePointAt(0)%256];
+        let row=bucket.get(c);
+        if(!row) { row={last:0,bytes:[]}; bucket.set(c,row); }
+        let delta=pos-row.last;
+        row.last=pos++;
+        while(delta>=128){row.bytes.push(128+delta%128);delta=Math.floor(delta/128);}
+        row.bytes.push(delta);
+      }
+      pos++;
+      if(size>=300000) flush();
+    }
+  }
+  if(pack.length) flush();
+  if(index.missing.length===index.offsets.length) throw Error('No corpus data');
+  for(const [i,bucket] of buckets.entries()) {
+    const out=Object.create(null);
+    for (const [c,row] of bucket) out[c]=Buffer.from(row.bytes).toString('base64');
+    write(join(dest,'i'+i+'.json'),out);
+    bucket.clear();
+  }
+  for(const name of ['p','i']) {
+    const count=name==='i'?256:index.packs.length;
+    for(let i=0;i<count;i++) index.bytes+=readFileSync(join(dest,name+i+'.json')).length;
+  }
+  write(join(dest,'index.json'),index);
+  const checks=['地','地震','大地震','年貢','米','江戸','奉申上候'];
+  const expected=checks.map(()=>[]);
+  for (const [i,start] of index.packs.entries()) {
+    read(join(dest,'p'+i+'.json')).forEach((page,j)=>{
+      const s=norm(page||'');
+      checks.forEach((q,k)=>{ if(s.includes(q)) expected[k].push(start+j); });
+    });
+  }
+  const hits={};
+  for(const [k,q] of checks.entries()) {
+    const pages=await findPages(q,index.offsets,name=>read(join(dest,name)));
+    if (JSON.stringify(pages)!==JSON.stringify(expected[k])) throw Error('Search mismatch '+q);
+    hits[q]=pages.length;
+  }
+  console.log('KOMONJO_QA',JSON.stringify({revision,documents:docs.length,pages:index.offsets.length,
+    missing:index.missing.length,empty:index.empty,bytes:index.bytes,packs:index.packs.length,hits}));
+} finally { rmSync(temp,{recursive:true,force:true}); }
