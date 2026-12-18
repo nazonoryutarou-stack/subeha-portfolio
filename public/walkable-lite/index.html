@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>クローン城 歩行版プロトタイプ v1 軽量版（デバッグ用）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0e13;
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    -webkit-user-select: none; user-select: none; touch-action: none; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+  .panel { position: absolute; background: rgba(12,16,22,.82); color: #eef2f6;
+    border: 1px solid rgba(255,255,255,.16); border-radius: 10px; backdrop-filter: blur(4px); }
+  #hud { top: 10px; left: 10px; padding: 8px 11px; font-size: 12px; line-height: 1.55; max-width: 62vw; }
+  #hud b { font-size: 13px; }
+  #hud .sub { color: #aeb9c4; font-size: 11px; }
+  #views { top: 10px; right: 10px; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+  #views button, .btn { background: #22303e; color: #eef2f6; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 7px; padding: 7px 10px; font-size: 12px; cursor: pointer; }
+  #views button:active, .btn:active { background: #35506b; }
+  #toolbar { bottom: 12px; right: 10px; padding: 6px; display: flex; flex-direction: column; gap: 5px; align-items: stretch; }
+  #toolbar .btn.on { background: #b3541e; border-color: #ffb37a; }
+  #stick { position: absolute; left: 18px; bottom: 18px; width: 128px; height: 128px; border-radius: 50%;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.25); }
+  #stickKnob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.4);
+    transform: translate(-50%,-50%); }
+  #cross { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    color: rgba(255,255,255,.75); font-size: 18px; pointer-events: none; text-shadow: 0 0 4px #000; }
+  #pinForm { left: 50%; bottom: 14px; transform: translateX(-50%); width: min(92vw, 430px); padding: 10px; display: none; }
+  #pinForm textarea { width: 100%; height: 62px; border-radius: 6px; border: 1px solid #55606c;
+    background: #141a21; color: #fff; padding: 7px; font-size: 14px; }
+  #pinForm .row { display: flex; gap: 6px; margin-top: 7px; }
+  #pinForm .row .btn { flex: 1; }
+  #pinList { top: 50%; right: 10px; transform: translateY(-50%); width: min(78vw, 320px);
+    max-height: 62vh; overflow-y: auto; padding: 9px; display: none; font-size: 12px; }
+  #pinList h3 { font-size: 13px; margin-bottom: 6px; }
+  .pinItem { border-top: 1px solid rgba(255,255,255,.12); padding: 6px 2px; }
+  .pinItem .meta { color: #9fb0c0; font-size: 11px; }
+  .pinItem button { float: right; background: #4a2323; color: #ffd9d9; border: 1px solid #7a4444;
+    border-radius: 5px; font-size: 11px; padding: 2px 7px; }
+  #loading { position: absolute; inset: 0; background: #0b0e13; color: #dfe7ee; display: flex;
+    flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 30; text-align: center; padding: 20px; }
+  #loading .bar { width: min(80vw, 340px); height: 8px; background: #22303e; border-radius: 4px; overflow: hidden; }
+  #loading .bar i { display: block; height: 100%; width: 0%; background: #e08a3c; }
+  #loading .note { font-size: 12px; color: #93a3b2; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="cross">＋</div>
+
+<div id="hud" class="panel">
+  <b>クローン城 歩行版 v1 軽量版</b> <span class="sub">デバッグ用プロトタイプ（モデル圧縮版）</span><br>
+  <span id="pos">読み込み中…</span><br>
+  <span class="sub">左スティック：移動／右側ドラッグ：視点／ピンモードでタップ：欠陥ピン</span>
+</div>
+
+<div id="views" class="panel">
+  <button data-view="south">南から</button>
+  <button data-view="east">東から</button>
+  <button data-view="west">西から</button>
+  <button data-view="north">北から</button>
+  <button data-view="roof">屋上</button>
+  <button data-view="spawn">入口へ戻る</button>
+</div>
+
+<div id="toolbar" class="panel">
+  <button id="btnPinMode" class="btn">📍 ピンモード OFF</button>
+  <button id="btnPinList" class="btn">ピン一覧 (0)</button>
+  <button id="btnShot" class="btn">📷 スクショ保存</button>
+  <button id="btnExport" class="btn">ピンJSON書き出し</button>
+  <button id="btnSpeed" class="btn">速度: 標準</button>
+  <button id="btnFish" class="btn">🐟 魚: ON</button>
+  <button id="btnFishAmt" class="btn">魚の量: ふつう</button>
+</div>
+
+<div id="stick"><div id="stickKnob"></div></div>
+
+<div id="pinForm" class="panel">
+  <div style="font-size:13px;margin-bottom:6px;">欠陥メモ <span id="pinFormMeta" class="sub" style="color:#aeb9c4"></span></div>
+  <textarea id="pinMemo" placeholder="例：窓が壁に埋まっている／テクスチャが伸びている／浮いている"></textarea>
+  <div class="row">
+    <button id="pinSave" class="btn">ピンを保存</button>
+    <button id="pinCancel" class="btn">やめる</button>
+  </div>
+</div>
+
+<div id="pinList" class="panel"><h3>欠陥ピン一覧</h3><div id="pinItems"></div></div>
+
+<div id="loading">
+  <div style="font-size:17px;">クローン城 歩行版 v1 軽量版</div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div id="loadMsg">モデルを読み込んでいます…</div>
+  <div class="note">初回はモデルの読み込みに少し時間がかかります。<br>このページはHTTPサーバー経由で開いてください（ファイル直開きでは動きません）。</div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three.module.js",
+  "three/addons/": "./lib/addons/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from './lib/addons/libs/meshopt_decoder.module.js';
+
+const $ = id => document.getElementById(id);
+const loadMsg = m => { $('loadMsg').textContent = m; };
+const loadBar = p => { $('loadBar').style.width = (p*100).toFixed(0) + '%'; };
+
+// ---------- 基本セットアップ（昼景固定） ----------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9ec7ee);
+scene.fog = new THREE.Fog(0x9ec7ee, 260, 900);
+
+const camera = new THREE.PerspectiveCamera(68, innerWidth/innerHeight, 0.1, 3000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+$('app').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xcfe5ff, 0x8a7f70, 1.05));
+const sun = new THREE.DirectionalLight(0xfff1da, 2.0);
+sun.position.set(120, 220, 60);
+scene.add(sun);
+scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+
+// ---------- データ読み込み ----------
+let cfg = { spawn: { x: 0, z: 120 }, cluster: null };
+let hmap = null;
+try { cfg = await (await fetch('./walkable-config.json')).json(); } catch(e) {}
+try { hmap = await (await fetch('./floor-heightmap.json')).json(); } catch(e) {}
+
+function sampleMap(arr, x, z) {
+  if (!hmap) return 0;
+  const { minX, minZ, step, n } = hmap;
+  let gx = (x - minX) / step, gz = (z - minZ) / step;
+  gx = Math.max(0, Math.min(n - 1.001, gx)); gz = Math.max(0, Math.min(n - 1.001, gz));
+  const i0 = Math.floor(gx), j0 = Math.floor(gz), fx = gx - i0, fz = gz - j0;
+  const a = arr[j0*n+i0], b = arr[j0*n+i0+1], c = arr[(j0+1)*n+i0], d = arr[(j0+1)*n+i0+1];
+  return a*(1-fx)*(1-fz) + b*fx*(1-fz) + c*(1-fx)*fz + d*fx*fz;
+}
+const floorAt = (x, z) => hmap ? sampleMap(hmap.ground, x, z) : 0;
+const topAt   = (x, z) => hmap ? sampleMap(hmap.top, x, z) : 0;
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder); // 軽量版: EXT_meshopt_compression 復号
+// GLBは base64 チャンク分割ファイル（chunks/）から復元して読み込む
+let chunkManifest = {};
+try { chunkManifest = await (await fetch('./chunks.json')).json(); } catch(e) {}
+function b64ToBytes(s) {
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function loadGLB(rel) {
+  const n = chunkManifest[rel];
+  if (!n) throw new Error('chunk manifest missing: ' + rel);
+  const safe = rel.replace(/\//g, '__');
+  const parts = [];
+  let total = 0;
+  for (let i = 0; i < n; i++) {
+    const name = `./chunks/${safe}.${String(i).padStart(3, '0')}.b64`;
+    const txt = await (await fetch(name)).text();
+    const bytes = b64ToBytes(txt);
+    parts.push(bytes); total += bytes.length;
+  }
+  const buf = new Uint8Array(total);
+  let off = 0;
+  for (const p of parts) { buf.set(p, off); off += p.length; }
+  return loader.parseAsync(buf.buffer, './');
+}
+const city = new THREE.Group();
+scene.add(city);
+const partFiles = (cfg.parts && cfg.parts.length) ? cfg.parts : ['kowloon-walkable.glb'];
+for (let i = 0; i < partFiles.length; i++) {
+  loadMsg(`城のモデルを読み込んでいます… (${i + 1}/${partFiles.length})`);
+  loadBar(i / partFiles.length);
+  city.add((await loadGLB(partFiles[i])).scene);
+}
+
+loadMsg('ピン判定用の簡易モデルを読み込んでいます…');
+let proxy = null;
+try {
+  proxy = new THREE.Group();
+  const proxyFiles = (cfg.proxyParts && cfg.proxyParts.length) ? cfg.proxyParts : ['kowloon-proxy.glb'];
+  for (const f of proxyFiles) proxy.add((await loadGLB(f)).scene);
+  proxy.traverse(o => { o.visible = false; });
+  scene.add(proxy);
+} catch(e) { proxy = null; /* プロキシなしでも歩行は可能 */ }
+loadBar(1);
+
+// ---------- プレイヤー ----------
+const EYE = 1.7;
+const player = {
+  x: cfg.spawn?.x ?? 0, z: cfg.spawn?.z ?? 120,
+  yOff: 0, yaw: 0, pitch: -0.02, speedMul: 1,
+};
+player.y = floorAt(player.x, player.z) + EYE;
+const speeds = [ {n:'遅い', v:0.45}, {n:'標準', v:1}, {n:'速い', v:2.6}, {n:'爆速', v:7} ];
+let speedIdx = 1;
+$('btnSpeed').onclick = () => {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  player.speedMul = speeds[speedIdx].v;
+  $('btnSpeed').textContent = '速度: ' + speeds[speedIdx].n;
+};
+
+function teleport(x, z, yaw, yOff = 0) {
+  player.x = x; player.z = z; player.yaw = yaw; player.yOff = yOff; player.pitch = -0.02;
+  player.y = floorAt(x, z) + EYE + yOff;
+}
+document.querySelectorAll('#views button').forEach(b => {
+  b.onclick = () => {
+    const c = cfg.cluster || { minX:-100, maxX:100, minZ:-100, maxZ:100 };
+    const cx = (c.minX + c.maxX)/2, cz = (c.minZ + c.maxZ)/2;
+    const yawTo = (tx, tz) => Math.atan2(-(tx - player.x), -(tz - player.z));
+    switch (b.dataset.view) {
+      case 'south': teleport(cx, c.maxZ + 26); player.yaw = yawTo(cx, cz); break;
+      case 'north': teleport(cx, c.minZ - 26); player.yaw = yawTo(cx, cz); break;
+      case 'east':  teleport(c.maxX + 26, cz); player.yaw = yawTo(cx, cz); break;
+      case 'west':  teleport(c.minX - 26, cz); player.yaw = yawTo(cx, cz); break;
+      case 'roof':  teleport(cx, cz, 0, topAt(cx, cz) - floorAt(cx, cz) + 6); break;
+      case 'spawn': teleport(cfg.spawn.x, cfg.spawn.z, 0); break;
+    }
+  };
+});
+
+// ---------- 入力：スティック＋ドラッグ視点 ----------
+const keys = {};
+addEventListener('keydown', e => keys[e.code] = true);
+addEventListener('keyup',   e => keys[e.code] = false);
+
+const stickVec = { x: 0, y: 0 };
+{
+  const stick = $('stick'), knob = $('stickKnob');
+  let sid = null;
+  const setKnob = (dx, dy) => knob.style.transform =
+    `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+  stick.addEventListener('pointerdown', e => { sid = e.pointerId; stick.setPointerCapture(sid); });
+  stick.addEventListener('pointermove', e => {
+    if (e.pointerId !== sid) return;
+    const r = stick.getBoundingClientRect();
+    let dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+    const len = Math.hypot(dx, dy), max = r.width/2 - 6;
+    if (len > max) { dx *= max/len; dy *= max/len; }
+    setKnob(dx, dy);
+    stickVec.x = dx / max; stickVec.y = dy / max;
+  });
+  const end = e => { if (e.pointerId === sid) { sid = null; stickVec.x = stickVec.y = 0; setKnob(0, 0); } };
+  stick.addEventListener('pointerup', end); stick.addEventListener('pointercancel', end);
+}
+
+// 視点ドラッグ＆タップ判定（ピン）
+let pinMode = false;
+$('btnPinMode').onclick = () => {
+  pinMode = !pinMode;
+  $('btnPinMode').textContent = pinMode ? '📍 ピンモード ON（タップで打つ）' : '📍 ピンモード OFF';
+  $('btnPinMode').classList.toggle('on', pinMode);
+};
+{
+  let drag = null;
+  const el = renderer.domElement;
+  el.addEventListener('pointerdown', e => {
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+  });
+  el.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+    drag.x = e.clientX; drag.y = e.clientY;
+    player.yaw   -= dx * 0.0042;
+    player.pitch -= dy * 0.0042;
+    player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch));
+  });
+  el.addEventListener('pointerup', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const wasTap = drag.moved < 8 && performance.now() - drag.t < 350;
+    drag = null;
+    if (wasTap && pinMode) tryPlacePin(e.clientX, e.clientY);
+  });
+}
+
+// ---------- 欠陥ピン ----------
+const raycaster = new THREE.Raycaster();
+const pins = [];
+const pinGroup = new THREE.Group();
+scene.add(pinGroup);
+const LS_KEY = 'kowloon-walkable-v1-pins';
+
+function pinMarker(n) {
+  const g = new THREE.Group();
+  const sph = new THREE.Mesh(
+    new THREE.SphereGeometry(0.55, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0xff5533, depthTest: false }));
+  sph.renderOrder = 999;
+  g.add(sph);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 96;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ff5533'; ctx.beginPath(); ctx.arc(48, 48, 44, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 52px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(n), 48, 50);
+  const tex = new THREE.CanvasTexture(cv);
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  spr.scale.setScalar(3.2); spr.position.y = 2.4; spr.renderOrder = 1000;
+  g.add(spr);
+  return g;
+}
+
+let pendingPin = null;
+function tryPlacePin(px, py) {
+  const target = proxy || city;
+  const ndc = new THREE.Vector2((px / innerWidth) * 2 - 1, -(py / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  raycaster.far = 1200;
+  const hits = raycaster.intersectObject(target, true);
+  if (!hits.length) { flashHud('ピン：何もない場所でした（空や遠すぎ）'); return; }
+  pendingPin = hits[0].point.clone();
+  $('pinFormMeta').textContent =
+    ` 座標 x:${pendingPin.x.toFixed(1)} z:${pendingPin.z.toFixed(1)} 高さ:${pendingPin.y.toFixed(1)}`;
+  $('pinForm').style.display = 'block';
+  $('pinMemo').focus();
+}
+$('pinSave').onclick = () => {
+  if (!pendingPin) return;
+  const pin = { n: pins.length + 1, memo: $('pinMemo').value.trim(),
+    x: +pendingPin.x.toFixed(2), y: +pendingPin.y.toFixed(2), z: +pendingPin.z.toFixed(2),
+    time: new Date().toISOString() };
+  pins.push(pin);
+  const m = pinMarker(pin.n); m.position.copy(pendingPin); pinGroup.add(m);
+  $('pinMemo').value = ''; pendingPin = null;
+  $('pinForm').style.display = 'none';
+  savePins(); renderPinList();
+};
+$('pinCancel').onclick = () => { pendingPin = null; $('pinForm').style.display = 'none'; };
+
+function savePins() {
+  localStorage.setItem(LS_KEY, JSON.stringify(pins));
+  $('btnPinList').textContent = `ピン一覧 (${pins.length})`;
+}
+function renderPinList() {
+  $('pinItems').innerHTML = pins.map(p =>
+    `<div class="pinItem"><button data-del="${p.n}">削除</button>
+     <b>#${p.n}</b> ${escapeHtml(p.memo) || '<i>（メモなし）</i>'}<br>
+     <span class="meta">x:${p.x} z:${p.z} 高さ:${p.y} ／ ${p.time.slice(0,16).replace('T',' ')}</span></div>`
+  ).join('') || '<div class="meta">まだピンがありません</div>';
+  $('pinItems').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.del;
+    const i = pins.findIndex(p => p.n === n);
+    if (i >= 0) { pins.splice(i, 1); pinGroup.remove(pinGroup.children[i]); }
+    pins.forEach((p, j) => p.n = j + 1);
+    pinGroup.children.forEach((g, j) => { /* 番号スプライトは作り直し */ });
+    rebuildMarkers(); savePins(); renderPinList();
+  });
+  savePins();
+}
+function rebuildMarkers() {
+  while (pinGroup.children.length) pinGroup.remove(pinGroup.children[0]);
+  pins.forEach(p => {
+    const m = pinMarker(p.n); m.position.set(p.x, p.y, p.z); pinGroup.add(m);
+  });
+}
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+  saved.forEach(p => pins.push(p));
+  rebuildMarkers();
+} catch(e) {}
+renderPinList();
+
+$('btnPinList').onclick = () => {
+  const el = $('pinList');
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  renderPinList();
+};
+$('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify({ tool: 'kowloon-walkable-v1', pins }, null, 1)],
+    { type: 'application/json' });
+  download(URL.createObjectURL(blob), 'kowloon-pins-' + stamp() + '.json');
+};
+$('btnShot').onclick = () => {
+  renderer.render(scene, camera);
+  renderer.domElement.toBlob(b => download(URL.createObjectURL(b), 'kowloon-shot-' + stamp() + '.png'));
+};
+function download(href, name) {
+  const a = document.createElement('a'); a.href = href; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(href), 4000);
+}
+function stamp() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+}
+let hudTimer = 0;
+function flashHud(msg) {
+  $('pos').textContent = msg;
+  hudTimer = 2.5;
+}
+
+// ---------- 魚（デバッグ中のお楽しみ要素・当たり判定なし） ----------
+const fishSettings = { on: true, level: 1 };
+const fishLevels = [
+  { n: '少ない', max: 3,  interval: 4.0 },
+  { n: 'ふつう', max: 8,  interval: 2.2 },
+  { n: 'たくさん', max: 16, interval: 1.1 },
+];
+$('btnFish').onclick = () => {
+  fishSettings.on = !fishSettings.on;
+  $('btnFish').textContent = fishSettings.on ? '🐟 魚: ON' : '🐟 魚: OFF';
+  if (!fishSettings.on) { fishes.forEach(f => scene.remove(f.grp)); fishes.length = 0; }
+};
+$('btnFishAmt').onclick = () => {
+  fishSettings.level = (fishSettings.level + 1) % fishLevels.length;
+  $('btnFishAmt').textContent = '魚の量: ' + fishLevels[fishSettings.level].n;
+};
+const fishTemplates = [];
+try {
+  for (const name of ['aka', 'ao', 'gin']) {
+    fishTemplates.push((await loadGLB(`fish/fish-${name}.glb`)).scene);
+  }
+} catch(e) { /* 魚が読み込めなくても歩行は可能 */ }
+const fishes = [];
+let fishTimer = 1.5;
+function spawnFish() {
+  if (!fishTemplates.length) return;
+  const tpl = fishTemplates[Math.floor(Math.random() * fishTemplates.length)];
+  const grp = new THREE.Group();
+  const inner = tpl.clone(true);
+  grp.add(inner);
+  const ang = Math.random() * Math.PI * 2;
+  const dist = 16 + Math.random() * 26;
+  const x = player.x + Math.cos(ang) * dist;
+  const z = player.z + Math.sin(ang) * dist;
+  const baseY = floorAt(x, z) + 1.6 + Math.random() * 5.5;
+  grp.position.set(x, baseY, z);
+  const s = 0.7 + Math.random() * 1.1;
+  grp.scale.setScalar(s);
+  scene.add(grp);
+  fishes.push({
+    grp, inner, tail: inner.getObjectByName('Tail'),
+    heading: Math.random() * Math.PI * 2,
+    speed: 2.0 + Math.random() * 1.8,
+    baseY, bobPhase: Math.random() * 9, wigPhase: Math.random() * 9,
+    turn: (Math.random() - 0.5) * 0.5,
+  });
+}
+function updateFish(dt, t) {
+  if (!fishSettings.on || !fishTemplates.length) return;
+  const lv = fishLevels[fishSettings.level];
+  fishTimer -= dt;
+  if (fishTimer <= 0 && fishes.length < lv.max) { spawnFish(); fishTimer = lv.interval; }
+  for (let i = fishes.length - 1; i >= 0; i--) {
+    const f = fishes[i];
+    const dx = f.grp.position.x - player.x, dz = f.grp.position.z - player.z;
+    if (dx * dx + dz * dz > 80 * 80) { scene.remove(f.grp); fishes.splice(i, 1); continue; }
+    f.heading += (Math.sin(t * 0.35 + f.bobPhase) * 0.45 + f.turn) * dt;
+    f.grp.position.x += Math.cos(f.heading) * f.speed * dt;
+    f.grp.position.z += -Math.sin(f.heading) * f.speed * dt;
+    const targetY = Math.max(f.baseY + Math.sin(t * 0.9 + f.bobPhase) * 0.8,
+                             floorAt(f.grp.position.x, f.grp.position.z) + 0.7);
+    f.grp.position.y += (targetY - f.grp.position.y) * Math.min(1, dt * 2.5);
+    f.grp.rotation.y = f.heading;  // 進行方向 (cos h, -sin h) に魚の +X（頭）を合わせる
+    const wig = Math.sin(t * 9 + f.wigPhase);
+    if (f.tail) f.tail.rotation.y = wig * 0.55;
+    f.inner.rotation.y = wig * 0.07;
+    f.inner.rotation.z = Math.sin(t * 0.9 + f.bobPhase) * 0.06;
+  }
+}
+
+// ---------- メインループ ----------
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+
+  let mx = stickVec.x, mz = stickVec.y;
+  if (keys.KeyW || keys.ArrowUp) mz -= 1;
+  if (keys.KeyS || keys.ArrowDown) mz += 1;
+  if (keys.KeyA || keys.ArrowLeft) mx -= 1;
+  if (keys.KeyD || keys.ArrowRight) mx += 1;
+  const len = Math.hypot(mx, mz);
+  if (len > 0.01) {
+    if (len > 1) { mx /= len; mz /= len; }
+    const sp = 9 * player.speedMul * dt;
+    const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
+    // 前方向 = (-sin yaw, -cos yaw)、右方向 = (cos yaw, -sin yaw)
+    player.x += (-sin * -mz + cos * mx) * sp;
+    player.z += (-cos * -mz + -sin * mx) * sp;
+    const EXT = hmap ? -hmap.minX - 2 : 440;
+    player.x = Math.max(-EXT, Math.min(EXT, player.x));
+    player.z = Math.max(-EXT, Math.min(EXT, player.z));
+  }
+  const targetY = floorAt(player.x, player.z) + EYE + player.yOff;
+  player.y += (targetY - player.y) * Math.min(1, dt * 10);
+
+  updateFish(dt, clock.elapsedTime);
+
+  camera.position.set(player.x, player.y, player.z);
+  camera.rotation.order = 'YXZ';
+  camera.rotation.set(player.pitch, player.yaw, 0);
+
+  if (hudTimer > 0) { hudTimer -= dt; }
+  else {
+    $('pos').textContent =
+      `位置 x:${player.x.toFixed(0)} z:${player.z.toFixed(0)} ／ 地面の高さ:${floorAt(player.x, player.z).toFixed(1)}m ／ ピン ${pins.length}件`;
+  }
+  renderer.render(scene, camera);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+$('loading').style.display = 'none';
+</script>
+</body>
+</html>
