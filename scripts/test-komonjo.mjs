@@ -43,12 +43,21 @@ async function probe(){
     await until(()=>el('grid').querySelector('mark'),'search snippet');
     width();el('grid').querySelector('a').click();
     await until(()=>el('text').querySelector('mark'),'highlight');width();
-    document.body.dataset.qa='ok-'+innerWidth;
-  }catch(e){document.body.dataset.qa='failed-'+e.message}
+    parent.document.body.dataset.qa='ok-'+innerWidth;
+  }catch(e){parent.document.body.dataset.qa='failed-'+e.message}
 }
 export async function testLibrary(root,temp){
   const server=createServer((req,res)=>{
-    const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+    const url=new URL(req.url,'http://localhost');
+    // Desktop Chrome can clamp the outer window to 500px. Measure a real
+    // narrow viewport in a same-origin frame and require the exact innerWidth.
+    if(url.pathname==='/probe'){
+      const width=Number(url.searchParams.get('w'));
+      res.setHeader('Content-Type','text/html; charset=utf-8');
+      res.end('<!doctype html><body><iframe src="/index.html" width="'+width+'" height="820"></iframe></body>');
+      return;
+    }
+    const path=resolve(root,'.'+url.pathname);
     if(!path.startsWith(resolve(root)+'/'))return res.writeHead(404).end();
     res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'");
     try{
@@ -61,14 +70,14 @@ export async function testLibrary(root,temp){
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   try{
-    for(const w of [390,1320]){
+    for(const w of [320,390,1320]){
       const {stdout}=await run('google-chrome',['--headless','--disable-gpu','--disable-dev-shm-usage',
         '--no-first-run','--disable-background-networking','--user-data-dir='+temp+'/chrome'+w,
-        '--window-size='+w+',850','--virtual-time-budget=45000','--dump-dom',
-        'http://127.0.0.1:'+server.address().port+'/index.html'],{timeout:60000,maxBuffer:5000000});
+        '--window-size=1400,920','--virtual-time-budget=45000','--dump-dom',
+        'http://127.0.0.1:'+server.address().port+'/probe?w='+w],{timeout:60000,maxBuffer:5000000});
       const result=stdout.match(/data-qa="([^"]+)"/)?.[1];
       console.log('KOMONJO_BROWSER',w,result||'no result');
-      if(!result?.startsWith('ok-'))throw Error('Browser check failed: '+result);
+      if(result!=='ok-'+w)throw Error('Browser check failed: '+result);
     }
   }finally{server.close()}
 }
