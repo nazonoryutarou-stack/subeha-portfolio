@@ -1,3 +1,4 @@
+import {imageIndex} from './komonjo-images.mjs';
 import {readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
@@ -35,6 +36,7 @@ try {
   }
   const dest=join(root,folder);
   mkdirSync(dest,{recursive:true});
+  imageIndex(docs,local||temp,dest);
   const index={revision, source:'https://github.com/yuta1984/honkoku-data/tree/'+revision+'/v3', attribution:'みんなで翻刻 contributors（頁別の翻刻をJSON化し、検索用に正規化・索引化）', license:'https://creativecommons.org/licenses/by-sa/4.0/', ids:docs.map(d=>d.id), offsets:[], packs:[], missing:[], empty:0, bytes:0};
   const buckets=Array.from({length:256},()=>new Map());
   let pos=0,pack=[],size=0;
