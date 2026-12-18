@@ -109,11 +109,14 @@ function highlight(raw,term,clip=false){
   }
   return html+esc(raw.slice(start,clip?start+36:undefined))+(clip&&raw.length>start+36?'…':'');
 }
+function showSnippet(el){
+  const d=byId.get(el.dataset.doc),term=query;
+  read(d,+el.dataset.p).then(s=>el.innerHTML=highlight(s,term,true)).catch(()=>el.textContent='本文を開く →');
+}
 const snippets=new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting){
     snippets.unobserve(e.target);
-    const el=e.target,d=byId.get(el.dataset.doc),term=query;
-    read(d,+el.dataset.p).then(s=>el.innerHTML=highlight(s,term,true)).catch(()=>el.textContent='本文を開く →');
+    showSnippet(e.target);
   }
 });
 function card({d,p},rank){
@@ -128,7 +131,10 @@ function card({d,p},rank){
 function append(start){
   $('grid').insertAdjacentHTML('beforeend',results.slice(start,limit).map((x,i)=>card(x,i+start)).join(''));
   $('more').hidden=results.length<=limit;
-  if(hits)for(const item of [...$('grid').children].slice(start))snippets.observe(item.querySelector('.snippet'));
+  if(hits)[...$('grid').children].slice(start).forEach((item,i)=>{
+    const snippet=item.querySelector('.snippet');
+    if(i<3)showSnippet(snippet);else snippets.observe(snippet);
+  });
 }
 let busy=false,failed=false;
 function render(){

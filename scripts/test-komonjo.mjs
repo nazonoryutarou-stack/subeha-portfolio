@@ -40,11 +40,13 @@ async function probe(){
     el('clear').click();
     document.querySelector('[data-mode="body"]').click();
     input('q','地震');el('submit').click();
+    await until(()=>el('grid').querySelector('.snippet'),'search results');
+    el('grid').querySelector('.snippet').scrollIntoView({block:'center'});
     await until(()=>el('grid').querySelector('mark'),'search snippet');
     width();el('grid').querySelector('a').click();
     await until(()=>el('text').querySelector('mark'),'highlight');width();
     parent.document.body.dataset.qa='ok-'+innerWidth;
-  }catch(e){parent.document.body.dataset.qa='failed-'+e.message}
+  }catch(e){parent.document.body.dataset.qa='failed-'+e.message+' '+el('count').textContent+' '+el('notice').textContent+' '+(el('grid').querySelector('.snippet')?.textContent||'').slice(0,20)}
 }
 export async function testLibrary(root,temp){
   const server=createServer((req,res)=>{
