@@ -220,3 +220,9 @@ html:has(dialog[open]){overflow:hidden}
  #credit{display:none}
  #reader[data-view=both] .workspace{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
 }
+#prose ruby{ruby-align:space-around}
+#prose rt{font-size:.56em;letter-spacing:0;color:var(--soft)}
+#prose .caption{display:inline-block;font-size:1.12em;margin-block-end:.65em}
+#prose .notation,#prose .warichu{font:inherit;color:var(--soft);font-size:.8em}
+#prose .warichu{letter-spacing:.01em}
+#reader[data-wrap=fluid] #prose{white-space:pre-line}

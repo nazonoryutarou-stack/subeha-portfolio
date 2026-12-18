@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f8f6ef">
 <meta name="description" content="書状、絵草紙、料理書。みんなで翻刻の市民翻刻を目録と本文から探し、原画像と見比べられる古文書文庫。">
 <title>古文書文庫｜すべての歯が見える</title>
-<link rel="stylesheet" href="./library.css?v=3">
-<script type="module" src="./library.js?v=3"></script>
+<link rel="stylesheet" href="./library.css?v=4">
+<script type="module" src="./library.js?v=4"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -85,15 +85,15 @@
  <section id="prefs" class="pop" hidden aria-label="読み方の設定">
   <div><b>文字サイズ</b><button id="smaller" aria-label="文字を小さく">小</button><output id="size"></output><button id="larger" aria-label="文字を大きく">大</button></div>
   <label>書体<select id="face"><option value="serif">明朝</option><option value="sans">ゴシック</option></select></label>
-  <label>行間<select id="spacing"><option value="1.65">狭め</option><option value="1.95">標準</option><option value="2.35">広め</option></select></label>
+  <label>行間<select id="spacing"><option value="1.65">狭め</option><option value="1.95" selected>標準</option><option value="2.35">広め</option></select></label>
   <label>組み方<select id="direction"><option value="horizontal">横書き</option><option value="vertical">縦書き</option></select></label>
-  <label>改行<select id="wrap"><option value="fluid">画面幅に合わせる</option><option value="source">翻刻どおり</option></select></label>
+  <label>本文<select id="wrap"><option value="fluid">読みやすく整形</option><option value="source">翻刻どおり</option></select></label>
   <label>背景<select id="paper"><option value="ivory">生成り</option><option value="white">白</option><option value="night">夜間</option></select></label>
   <button class="done">閉じる</button>
  </section>
  <section id="detailsPanel" class="pop" hidden aria-label="資料情報">
   <h3 id="fullTitle"></h3><p id="meta"></p><div id="sources"></div>
-  <p class="note">市民翻刻・未校訂。引用の際は原画像をご確認ください。画像の利用条件は所蔵機関に従ってください。表示設定で翻刻元の改行に戻せます。</p>
+  <p class="note">市民翻刻・未校訂。引用の際は原画像をご確認ください。画像の利用条件は所蔵機関に従ってください。整形表示では字下げや改行を調整し、翻刻にある読みをルビで示します。「表示」から元の表記に戻せます。</p>
   <button id="share">リンクをコピー</button> <button class="done">閉じる</button>
  </section>
  <div class="workspace">

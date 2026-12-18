@@ -1,3 +1,4 @@
+import {flowLines,typeset} from './reading.js?v=4';
 import {address,canvases,scanOptions} from './scans.js?v=3';
 import {revision,folder,norm,findPages} from './corpus.mjs';
 
@@ -283,7 +284,7 @@ function selectView(v){
   view=v;reader.dataset.view=v;
   for(const b of reader.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===v);
   if(v!=='text'&&active)paint();
-  if(v!=='image'&&active)focusMatch();
+  if(v!=='image'&&active&&awaitingMatch)focusMatch();
 }
 for(const b of reader.querySelectorAll('[data-view]'))b.onclick=()=>{
   set(narrow.matches?'mobileView':'wideView',b.dataset.view);
@@ -296,14 +297,14 @@ function renderPage(){
   if(rawPage===null)return;
   const text=$('prose');
   if(!rawPage.trim()){text.textContent='この頁の翻刻は空白です。';return}
-  // Reflow only visual line breaks. Keep blank lines, indents and
-  // separately marked annotations, and always retain the exact source.
-  const flow=rawPage.replace(/\r\n?/g,'\n')
-    .replace(/(?<=[^\n。！？】])\n(?=[^\n\s【])/gu,'');
-  text.innerHTML=highlight($('wrap').value==='source'?rawPage:flow,hits?query:'');
+  const original=$('wrap').value==='source';
+  const html=highlight(original?rawPage:flowLines(rawPage),hits?query:'');
+  text.innerHTML=original?html:typeset(html);
 }
+let awaitingMatch=false;
 function focusMatch(){
   const box=$('text'),mark=box.querySelector('mark');
+  awaitingMatch=!!mark&&view==='image';
   if(view==='image'||!mark)return;
   const a=mark.getBoundingClientRect(),b=box.getBoundingClientRect();
   if(reader.dataset.direction==='vertical')box.scrollLeft+=a.right-b.right+60;
@@ -419,7 +420,7 @@ async function openImages(d,ticket){
 }
 async function showText(){
   const token=++readId,d=active,p=page;
-  const el=$('prose');rawPage=null;
+  const el=$('prose');rawPage=null;awaitingMatch=false;
   el.textContent='翻刻を読込中…';
   try{
     const raw=await read(d,p);
