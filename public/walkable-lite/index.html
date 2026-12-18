@@ -495,10 +495,10 @@ function animate() {
     // 前方向 = (-sin yaw, -cos yaw)、右方向 = (cos yaw, -sin yaw)
     player.x += (-sin * -mz + cos * mx) * sp;
     player.z += (-cos * -mz + -sin * mx) * sp;
-    const EXT = hmap ? -hmap.minX - 2 : 440;
-    player.x = Math.max(-EXT, Math.min(EXT, player.x));
-    player.z = Math.max(-EXT, Math.min(EXT, player.z));
   }
+  // 歩行範囲クランプ（城＋周辺道路まで。範囲外の文脈地形・隣接地には入らない）— デバッグピン第1弾対応 2026-12-18
+  player.x = Math.max(-141, Math.min(110, player.x));
+  player.z = Math.max(-70, Math.min(130, player.z));
   const targetY = floorAt(player.x, player.z) + EYE + player.yOff;
   player.y += (targetY - player.y) * Math.min(1, dt * 10);
 
