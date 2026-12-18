@@ -1,0 +1,33 @@
+{
+ "source_blend": "kowloon-facade-v381-visible-life.blend",
+ "spawn": {
+  "x": -8.0,
+  "z": 126.0
+ },
+ "cluster": {
+  "minX": -164.0,
+  "maxX": 148.0,
+  "minZ": -94.0,
+  "maxZ": 108.0
+ },
+ "parts": [
+  "walk-part-0.glb",
+  "walk-part-1.glb",
+  "walk-part-2.glb",
+  "walk-part-3.glb",
+  "walk-part-4.glb",
+  "walk-part-5.glb",
+  "walk-part-6.glb",
+  "walk-part-7.glb"
+ ],
+ "proxyParts": [
+  "proxy-part-0.glb",
+  "proxy-part-1.glb",
+  "proxy-part-2.glb",
+  "proxy-part-3.glb",
+  "proxy-part-4.glb",
+  "proxy-part-5.glb",
+  "proxy-part-6.glb",
+  "proxy-part-7.glb"
+ ]
+}
