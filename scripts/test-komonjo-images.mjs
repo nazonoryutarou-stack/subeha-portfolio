@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {canvases,scanOptions,address} from '../public/komonjo/scans.js';
+const src='https://catalog.lib.kyushu-u.ac.jp/image/iiif/1/820/7162316/1133136.tiff';
+assert.equal(scanOptions([src+'/info.json'],[],0)[0],src+'/full/1600,/0/default.jpg');
+assert.equal(address('https://kotenseki.nijl.ac.jp/biblio/100134515/manifest'),'https://kokusho.nijl.ac.jp/biblio/100134515/manifest');
+assert.equal(address('javascript:alert(1)'),'');
+assert.equal(address('http://www.dl.ndl.go.jp/api/iiif/123/manifest.json'),'https://dl.ndl.go.jp/api/iiif/123/manifest.json');
+const v2=canvases({sequences:[{canvases:[{}, {images:[{resource:{service:[{'@id':src}],width:700}}]}]}]});
+assert.equal(v2[0].length,0);
+assert.equal(v2[1][0],src+'/full/700,/0/default.jpg');
+const v3=canvases({items:[{items:[{items:[{body:{type:'Choice',items:[{service:[{id:src,type:'ImageService3'}]}]}}]}]}]});
+assert.ok(v3[0].includes(src+'/full/max/0/default.jpg'));
+assert.deepEqual(scanOptions([],[],1,src+'/cover.jpg'),[]);
+assert.equal(scanOptions(['https://example.org/page.jpg',''],v3,0)[0],'https://example.org/page.jpg');
+console.log('KOMONJO_IMAGES_OK');

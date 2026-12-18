@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f8f6ef">
 <meta name="description" content="書状、絵草紙、料理書。みんなで翻刻の市民翻刻を目録と本文から探し、原画像と見比べられる古文書文庫。">
 <title>古文書文庫｜すべての歯が見える</title>
-<link rel="stylesheet" href="./library.css?v=1">
-<script type="module" src="./library.js?v=2"></script>
+<link rel="stylesheet" href="./library.css?v=3">
+<script type="module" src="./library.js?v=3"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -73,31 +73,49 @@
 <noscript>この文庫で検索・閲覧するにはJavaScriptを有効にしてください。<a href="https://honkoku.org/">みんなで翻刻</a></noscript>
 <dialog id="reader" aria-labelledby="title">
  <div class="readerNav">
-  <button id="close">← 一覧</button>
+  <button id="close" aria-label="一覧へ戻る">← 一覧</button>
+  <h2 id="title"></h2>
   <button id="save" aria-label="この頁にしおりを挟む"><svg><use href="#flag"/></svg><span>しおり</span></button>
-  <button id="share">リンクをコピー</button>
+  <button id="settings" aria-expanded="false" aria-controls="prefs">表示</button>
+  <button id="infoBtn" aria-expanded="false" aria-controls="detailsPanel">出典</button>
  </div>
- <div id="inside">
-  <small id="meta"></small><h2 id="title"></h2>
-  <div class="pager">
-   <button id="prev" aria-label="前の頁">←</button>
-   <select id="page" aria-label="翻刻の頁"></select><span id="total"></span>
-   <button id="next" aria-label="次の頁">→</button>
-   <button id="hitNext" hidden>次の一致頁</button>
-  </div>
-  <div class="workspace">
-   <section>
-    <div class="tool"><h3>翻刻本文</h3><small>市民翻刻・未校訂</small><button id="smaller" aria-label="文字を小さく">小</button><button id="larger" aria-label="文字を大きく">大</button></div>
-    <pre id="text" tabindex="0" aria-live="polite"></pre>
-   </section>
-   <section>
-    <div class="tool"><h3>原画像</h3><select id="canvas" aria-label="原画像のコマ"></select><button id="minus" aria-label="画像を縮小">−</button><button id="plus" aria-label="画像を拡大">＋</button></div>
-    <div id="stage" tabindex="0"></div>
-   </section>
-  </div>
-  <p id="match"></p>
-  <div id="sources"></div>
-  <p class="note">市民による翻刻には誤読や表記の揺れがあります。引用時は原画像と照合してください。画像の利用条件は所蔵機関に従ってください。</p>
+ <div class="readModes" aria-label="閲覧方法">
+  <button data-view="text">翻刻</button><button data-view="both">見比べる</button><button data-view="image">原画像</button>
+ </div>
+ <section id="prefs" class="pop" hidden aria-label="読み方の設定">
+  <div><b>文字サイズ</b><button id="smaller" aria-label="文字を小さく">小</button><output id="size"></output><button id="larger" aria-label="文字を大きく">大</button></div>
+  <label>書体<select id="face"><option value="serif">明朝</option><option value="sans">ゴシック</option></select></label>
+  <label>行間<select id="spacing"><option value="1.65">狭め</option><option value="1.95">標準</option><option value="2.35">広め</option></select></label>
+  <label>組み方<select id="direction"><option value="horizontal">横書き</option><option value="vertical">縦書き</option></select></label>
+  <label>改行<select id="wrap"><option value="fluid">画面幅に合わせる</option><option value="source">翻刻どおり</option></select></label>
+  <label>背景<select id="paper"><option value="ivory">生成り</option><option value="white">白</option><option value="night">夜間</option></select></label>
+  <button class="done">閉じる</button>
+ </section>
+ <section id="detailsPanel" class="pop" hidden aria-label="資料情報">
+  <h3 id="fullTitle"></h3><p id="meta"></p><div id="sources"></div>
+  <p class="note">市民翻刻・未校訂。引用の際は原画像をご確認ください。画像の利用条件は所蔵機関に従ってください。表示設定で翻刻元の改行に戻せます。</p>
+  <button id="share">リンクをコピー</button> <button class="done">閉じる</button>
+ </section>
+ <div class="workspace">
+  <section id="wordsPane" aria-label="翻刻本文">
+   <div id="text" tabindex="0" aria-live="polite"><div id="prose"></div></div>
+   <div id="credit">市民翻刻・未校訂</div>
+  </section>
+  <section id="imagePane" aria-label="原画像">
+   <div id="stage" tabindex="0"></div>
+   <div class="tool">
+    <select id="canvas" aria-label="原画像のコマ"></select>
+    <a id="original" target="_blank" rel="noopener" hidden>画像を開く ↗</a>
+    <button id="minus" aria-label="画像を縮小">−</button><button id="fit">全体</button><button id="plus" aria-label="画像を拡大">＋</button>
+   </div>
+   <small id="match" hidden></small>
+  </section>
+ </div>
+ <div class="pager">
+  <button id="prev" aria-label="前の頁">← 前</button>
+  <select id="page" aria-label="翻刻の頁"></select><span id="total"></span>
+  <button id="hitNext" hidden>次の一致頁</button>
+  <button id="next" aria-label="次の頁">次 →</button>
  </div>
 </dialog>
 </body></html>

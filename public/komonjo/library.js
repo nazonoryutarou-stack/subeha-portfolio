@@ -1,3 +1,4 @@
+import {address,canvases,scanOptions} from './scans.js?v=3';
 import {revision,folder,norm,findPages} from './corpus.mjs';
 
 const $ = id=>document.getElementById(id);
@@ -234,17 +235,79 @@ function wire(){
   }
 }
 
-let active=null,page=1,images=[],offset=0,zoom=100,epoch=0,readId=0,font=Number(get('font',19)),loaded=false;
-const safe=v=>/^https?:\/\//i.test(v)?String(v).replace(/^http:/i,'https:'):'';
-function imageUrl(canvas){
-  let body=canvas?.images?.[0]?.resource||canvas?.items?.[0]?.items?.[0]?.body;
-  if(Array.isArray(body))body=body[0];
-  if(body?.type==='Choice')body=body.items?.[0];
-  let s=body?.service||body?.services;
-  if(Array.isArray(s))s=s[0];
-  const root=safe(s?.id||s?.['@id']);
-  const direct=safe(body?.id||body?.['@id']);
-  return [root&&root.replace(/\/$/,'')+'/full/'+Math.min(1600,body?.width||1600)+',/0/default.jpg',direct].filter(Boolean);
+let active=null,page=1,images=[],offset=0,zoom=0,epoch=0,readId=0,font=Number(get('font',21));
+let linked=[],preview='',imageJobs=0,imageKey='',cancelImage=()=>{},rawPage=null;
+const safe=address;
+const reader=$('reader');
+const prefs=['face','spacing','direction','wrap','paper'];
+const narrow=matchMedia('(max-width:780px)');
+let view=get(narrow.matches?'mobileView':'wideView',narrow.matches?'text':'both');
+function applySettings(){
+  for(const key of prefs)reader.dataset[key]=$(key).value;
+  $('size').textContent=font;
+  $('smaller').disabled=font<=15;
+  $('larger').disabled=font>=37;
+  $('text').style.fontSize=font+'px';
+  $('text').style.lineHeight=$('spacing').value;
+}
+function keepPlace(fn){
+  const box=$('text');
+  const vertical=reader.dataset.direction==='vertical';
+  const old=vertical?-box.scrollLeft:box.scrollTop;
+  const max=vertical?box.scrollWidth-box.clientWidth:box.scrollHeight-box.clientHeight;
+  const ratio=max>0?old/max:0;
+  fn();
+  if(reader.dataset.direction==='vertical')box.scrollLeft=-ratio*(box.scrollWidth-box.clientWidth);
+  else box.scrollTop=ratio*(box.scrollHeight-box.clientHeight);
+}
+for(const key of prefs){
+  const saved=get(key,'');
+  if([...$(key).options].some(opt=>opt.value===saved))$(key).value=saved;
+  $(key).onchange=()=>{
+    set(key,$(key).value);
+    keepPlace(()=>{applySettings();if(key==='wrap')renderPage()});
+  };
+}
+applySettings();
+function panel(id){
+  for(const [name,btn] of [['prefs','settings'],['detailsPanel','infoBtn']]){
+    $(name).hidden=name!==id||!$(name).hidden;
+    $(btn).setAttribute('aria-expanded',!$(name).hidden);
+  }
+}
+$('settings').onclick=()=>panel('prefs');
+$('infoBtn').onclick=()=>panel('detailsPanel');
+for(const btn of document.querySelectorAll('.done'))btn.onclick=()=>panel('');
+reader.addEventListener('click',e=>{if(!e.target.closest('.pop,#infoBtn,#settings'))panel('')});
+function selectView(v){
+  view=v;reader.dataset.view=v;
+  for(const b of reader.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===v);
+  if(v!=='text'&&active)paint();
+  if(v!=='image'&&active)focusMatch();
+}
+for(const b of reader.querySelectorAll('[data-view]'))b.onclick=()=>{
+  set(narrow.matches?'mobileView':'wideView',b.dataset.view);
+  const wasHidden=view==='image';
+  if(wasHidden)selectView(b.dataset.view);
+  else keepPlace(()=>selectView(b.dataset.view));
+};
+selectView(view);
+function renderPage(){
+  if(rawPage===null)return;
+  const text=$('prose');
+  if(!rawPage.trim()){text.textContent='この頁の翻刻は空白です。';return}
+  // Reflow only visual line breaks. Keep blank lines, indents and
+  // separately marked annotations, and always retain the exact source.
+  const flow=rawPage.replace(/\r\n?/g,'\n')
+    .replace(/(?<=[^\n。！？】])\n(?=[^\n\s【])/gu,'');
+  text.innerHTML=highlight($('wrap').value==='source'?rawPage:flow,hits?query:'');
+}
+function focusMatch(){
+  const box=$('text'),mark=box.querySelector('mark');
+  if(view==='image'||!mark)return;
+  const a=mark.getBoundingClientRect(),b=box.getBoundingClientRect();
+  if(reader.dataset.direction==='vertical')box.scrollLeft+=a.right-b.right+60;
+  else box.scrollTop+=a.top-b.top-60;
 }
 const value=x=>typeof x==='string'?x:Array.isArray(x)?value(x[0]):x?value(x.ja||x.none||x.en||x['@value']):'';
 function enrich(d,m){
@@ -267,48 +330,101 @@ function options(id,n,unit){
   for(let i=1;i<=n;i++)list.append(new Option(i+unit,i));
   $(id).replaceChildren(list);
 }
-function paint(){
-  const i=page-1+offset,urls=images[i],stage=$('stage');
-  $('canvas').value=i+1;
-  $('canvas').hidden=!images.length;
-  $('minus').disabled=!urls?.length||zoom<=50;
-  $('plus').disabled=!urls?.length||zoom>=350;
-  $('match').textContent=images.length?'翻刻 '+active.pageCount+' 頁 ／ 原画像 '+images.length+' コマ。位置がずれる場合は原画像のコマ番号を選んで調整できます。':'';
-  stage.replaceChildren();
-  function error(){
-    stage.innerHTML='原画像を表示できません。翻刻はそのまま読めます。<br><a href="'+entry(active,page)+'" target="_blank" rel="noopener">みんなで翻刻で確認 ↗</a>';
+function resizeImage(){
+  const img=$('stage').querySelector('img');
+  $('minus').disabled=!img||zoom===0||zoom<=50;
+  $('plus').disabled=!img||zoom>=450;
+  $('fit').disabled=!img;
+  if(!img)return;
+  const box=$('stage'),w=img.clientWidth,h=img.clientHeight;
+  const x=(box.scrollLeft+box.clientWidth/2)/w,y=(box.scrollTop+box.clientHeight/2)/h;
+  img.classList.toggle('fitted',zoom===0);
+  img.style.width=zoom?zoom+'%':'';
+  if(w&&h&&zoom){
+    box.scrollLeft=img.clientWidth*x-box.clientWidth/2;
+    box.scrollTop=img.clientHeight*y-box.clientHeight/2;
   }
-  if(!loaded){stage.textContent='原画像を読込中…';return}
-  if(!urls?.length){error();return}
-  const img=new Image();let step=0;
-  img.alt=active.title+'　原画像 '+(i+1)+'コマ';
-  img.style.width=zoom+'%';
-  img.onerror=()=>{if(img.isConnected){if(urls[++step])img.src=urls[step];else error()}};
-  stage.append(img);img.src=urls[0];stage.scrollTo(0,0);
+}
+function paint(){
+  if(!active||view==='text')return;
+  const i=page-1+offset,stage=$('stage'),count=Math.max(images.length,linked.length);
+  const key=active.id+'-'+i;
+  if($('canvas').length!==count)options('canvas',count,'コマ');
+  $('canvas').value=i+1;
+  $('canvas').hidden=!count;
+  $('match').hidden=!offset&&(!count||count===active.pageCount);
+  $('match').textContent='翻刻 '+page+' 頁 ／ 原画像 '+(i+1)+' コマ　位置はコマ番号で調整できます。';
+  if(imageKey===key)return;
+  cancelImage();
+  $('original').hidden=true;
+  stage.innerHTML='<div class="message" role="status">原画像を読込中…</div>';
+  resizeImage();
+  const urls=scanOptions(linked,images,i,preview);
+  if(!urls.length&&imageJobs)return;
+  imageKey=key;
+  let img=null,timer=0,step=0,cancelled=false;
+  cancelImage=()=>{
+    cancelled=true;clearTimeout(timer);
+    if(img){img.onerror=img.onload=null;if(!img.isConnected)img.removeAttribute('src')}
+    imageKey='';
+  };
+  function advance(){
+    if(cancelled)return;
+    clearTimeout(timer);
+    if(img){img.onerror=img.onload=null;img.removeAttribute('src')}
+    const src=urls[step++];
+    if(!src){
+      if(imageJobs){imageKey='';return}
+      stage.innerHTML='<div class="message">このコマを表示できませんでした。<button id="tryScan">もう一度読み込む</button><a href="'+entry(active,page)+'" target="_blank" rel="noopener">みんなで翻刻で確認 ↗</a></div>';
+      $('tryScan').onclick=()=>{cancelImage();images=[];linked=[];openImages(active,++epoch)};
+      return;
+    }
+    img=new Image();
+    img.alt=active.title+'　原画像 '+(i+1)+'コマ';
+    img.referrerPolicy='no-referrer';
+    img.onerror=advance;
+    img.onload=()=>{
+      clearTimeout(timer);
+      if(cancelled)return;
+      if(img.naturalWidth<32||img.naturalHeight<32){advance();return}
+      img.onload=img.onerror=null;
+      $('original').href=src;$('original').hidden=false;
+      if(src===preview){$('match').hidden=false;$('match').textContent='所蔵元のプレビュー画像を表示中です。'}
+      img.className='fitted';
+      img.onclick=()=>{zoom=zoom?0:175;resizeImage()};
+      stage.replaceChildren(img);stage.scrollTo(0,0);resizeImage();
+    };
+    timer=setTimeout(advance,step===1?8500:6000);
+    img.src=src;
+  }
+  advance();
 }
 async function openImages(d,ticket){
-  try{
-    if(!safe(d.manifestUrl))throw Error('image unavailable');
-    const m=await request(safe(d.manifestUrl));
+  imageJobs=2;preview='';
+  const pending=[part('images-'+d.id.slice(0,2).toLowerCase()+'.json').then(data=>{
     if(ticket!==epoch)return;
-    images=(m.sequences?.[0]?.canvases||m.items||[]).map(imageUrl);
-    options('canvas',images.length,'コマ');
-    enrich(d,m);
-  }catch{if(ticket!==epoch)return;images=[]}
-  loaded=true;paint();
+    const refs=data[d.id];
+    if(refs?.pages.length===d.pageCount){linked=refs.pages;preview=refs.preview}
+  }),request(safe(d.manifestUrl)).then(m=>{
+    if(ticket!==epoch)return;
+    images=canvases(m);enrich(d,m);
+  })];
+  for(const job of pending)job.catch(()=>{}).finally(()=>{
+    if(ticket!==epoch)return;
+    imageJobs--;
+    if(imageKey&&!$('stage').querySelector('img'))cancelImage();
+    paint();
+  });
+  paint();
 }
 async function showText(){
   const token=++readId,d=active,p=page;
-  const el=$('text');
-  el.style.fontSize=font+'px';el.textContent='翻刻を読込中…';
+  const el=$('prose');rawPage=null;
+  el.textContent='翻刻を読込中…';
   try{
     const raw=await read(d,p);
     if(token!==readId)return;
-    if(!raw.trim())el.textContent='この頁の翻刻は空白です。';
-    else el.innerHTML=highlight(raw,hits?query:'');
-    el.scrollTop=0;
-    const mark=el.querySelector('mark');
-    if(mark)el.scrollTop=mark.getBoundingClientRect().top-el.getBoundingClientRect().top-60;
+    rawPage=raw;renderPage();$('text').scrollTo(0,0);focusMatch();
   }catch{
     if(token===readId)el.innerHTML='この頁を読み込めませんでした。 <button id="retry">再試行</button>';
   }
@@ -326,7 +442,7 @@ function turn(p,first=false){
     '<a target="_blank" rel="noopener" href="'+rawUrl(active,p)+'">翻刻テキスト ↗</a>'+
     '<a target="_blank" rel="noopener" href="'+esc(safe(active.manifestUrl))+'">IIIF ↗</a><br>'+
     '翻刻　みんなで翻刻 contributors ／ <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>（頁ごとにJSON化・検索語を強調）';
-  markButton();showText();paint();
+  markButton();showText();if(!first)paint();
   if(!first)history.replaceState(history.state,'',buildUrl(active,p));
 }
 function route(){
@@ -334,13 +450,14 @@ function route(){
   const d=byId.get(key.split('-').at(-1));
   if(!d||key!=='remote-'+d.projectId+'-'+d.id){
     if(active){
-      epoch++;readId++;active=null;
+      epoch++;readId++;cancelImage();active=null;
       $('reader').close();resume();render();
     }
     return;
   }
   const p=Number(new URLSearchParams(param).get('page'));
-  active=d;images=[];loaded=false;zoom=100;offset=0;
+  cancelImage();active=d;images=[];linked=[];zoom=0;offset=0;panel('');
+  $('stage').replaceChildren();$('fullTitle').textContent=d.title;
   $('title').textContent=d.title;describe();
   options('page',d.pageCount,'頁');
   if(!$('reader').open)$('reader').showModal();
@@ -352,7 +469,7 @@ function closeReader(){
   if(history.state?.opened)history.back();
   else{history.replaceState(null,'',location.pathname+location.search);route()}
 }
-$('reader').oncancel=e=>{e.preventDefault();closeReader()};
+$('reader').oncancel=e=>{e.preventDefault();if(!$('prefs').hidden||!$('detailsPanel').hidden)panel('');else closeReader()};
 $('close').onclick=closeReader;
 $('prev').onclick=()=>turn(page-1);
 $('next').onclick=()=>turn(page+1);
@@ -365,17 +482,16 @@ $('share').onclick=async()=>{
   catch{prompt('この頁のリンク',location.href)}
 };
 $('reader').onkeydown=e=>{
-  if(e.target.tagName==='SELECT'||e.target.id==='stage'||e.altKey||e.metaKey)return;
+  if(e.target.tagName==='SELECT'||e.target.id==='stage'||e.altKey||e.metaKey||reader.dataset.direction==='vertical'&&e.target.id==='text')return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(page+(e.key==='ArrowRight'?1:-1))}
 };
 $('text').onclick=e=>{if(e.target.id==='retry')showText()};
+$('fit').onclick=()=>{zoom=0;resizeImage()};
 for(const [id,n] of [['plus',25],['minus',-25]])$(id).onclick=()=>{
-  zoom=Math.max(50,Math.min(350,zoom+n));
-  const img=$('stage').querySelector('img');if(img)img.style.width=zoom+'%';
-  $('minus').disabled=zoom<=50;$('plus').disabled=zoom>=350;
+  zoom=Math.max(50,Math.min(450,(zoom||100)+n));resizeImage();
 };
 for(const [id,n] of [['larger',2],['smaller',-2]])$(id).onclick=()=>{
-  font=Math.max(15,Math.min(35,font+n));set('font',font);$('text').style.fontSize=font+'px';
+  font=Math.max(15,Math.min(37,font+n));set('font',font);keepPlace(applySettings);
 };
 
 let saving=false,stop=false;
