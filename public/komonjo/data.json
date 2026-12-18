@@ -5,7 +5,7 @@
   "description": "翻刻本文を取得でき、出典と利用条件を確認できる資料だけ公開する古文書デジタル文庫。",
   "policy": {
     "image": "画像は原所蔵機関の公開ページへリンクし、無断複製しない。",
-    "text": "公開対象の本文だけを public/komonjo/data.json に静的保存する。未公開草稿の本文は公開JSONに含めない。AI草稿は未校訂として明示し、校訂までは公開しない。",
+    "text": "本文はこの文庫に静的保存せず、みんなで翻刻の公開テキストを頁単位で取得して表示する。市民翻刻・未校訂であることを明示し、引用時は原画像でも確認するよう案内する。",
     "metadata": "初版は京都大学貴重資料デジタルアーカイブの公開メタデータをもとに整理。"
   },
   "documents": [],
@@ -14,7 +14,7 @@
     "missing": 0,
     "total": 0,
     "withheldFromPublicJson": 0,
-    "note": "独自収録のみ。公開は0点、未公開（AI草稿等）は0点。未公開本文は公開JSONに含めない（目録スタブのみ）。"
+    "note": "固定収録レコードは0点。収録はみんなで翻刻カタログのみ（counts.catalog を参照）。"
   },
   "transcriptionCoverage": {
     "sourceOrVerified": 0,
@@ -24,9 +24,9 @@
     "publicUnreviewed": 0,
     "missing": 0,
     "total": 0,
-    "note": "独自収録のみ。みんなで翻刻由来は counts.catalog を参照。source/source-normalized は人手校訂済みと同義ではない。"
+    "note": "固定収録レコードは0点のため、翻刻は全て市民翻刻・未校訂（counts.catalog を参照）。校訂済みは0点。"
   },
-  "publicationPolicy": "固定収録した翻刻に加え、みんなで翻刻V3の全プロジェクトから progress=size の全文翻刻済み資料を自動で棚へ追加する。本文はサイト内でページ単位に直接読む。",
+  "publicationPolicy": "みんなで翻刻V3の全プロジェクトから progress=size の全文翻刻済み資料を棚に並べる。本文はサイト内でページ単位に直接読む。",
   "publication": {
     "publicReadable": 3657,
     "backlog": 0,
@@ -141,14 +141,14 @@
       "collection": "すべて"
     },
     "localStaticIndex": "search-index.json",
-    "note": "GitHub Actions不使用。通常コーパス3,657件はみん翻検索の公開JSON APIを古文書文庫から直接検索し、この文庫に存在するentry IDだけ表示する。独自収録本文は静的索引。API失敗時は端末内IndexedDB索引、さらに公開検索ページへフォールバック。",
+    "note": "GitHub Actions不使用。通常コーパス3,657件はみん翻検索の公開JSON APIを古文書文庫から直接検索し、この文庫に存在するentry IDだけ表示する。静的索引は空。API失敗時は端末内IndexedDB索引、さらに公開検索ページへフォールバック。",
     "deviceCorpus": {
       "db": "komonjo-corpus-v1",
       "documents": 3657,
       "pages": 75519,
       "source": "yuta1984/honkoku-data v3 raw text",
       "persistence": "IndexedDB",
-      "behavior": "利用者が索引作成を開始したときだけ、通常コーパス3,657件の公開txtを順次取得し、停止・再開可能。独自収録の公開翻刻は静的索引で即時検索する。",
+      "behavior": "利用者が索引作成を開始したときだけ、通常コーパス3,657件の公開txtを順次取得し、停止・再開可能。",
       "role": "optional-backup"
     },
     "externalFallback": {

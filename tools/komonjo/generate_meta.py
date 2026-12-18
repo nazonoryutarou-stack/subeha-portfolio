@@ -164,9 +164,11 @@ def apply(data, manifest, counts, stamp):
         "missing": loc["missingTranscription"],
         "total": loc["records"],
         "withheldFromPublicJson": loc["withheldFromPublicJson"],
-        "note": "独自収録のみ。公開は%d点、未公開（AI草稿等）は%d点。"
-                "未公開本文は公開JSONに含めない（目録スタブのみ）。"
-                % (loc["publicReadable"], loc["unpublished"]),
+        "note": ("固定収録レコードは0点。収録はみんなで翻刻カタログのみ"
+                 "（counts.catalog を参照）。" if loc["records"] == 0 else
+                 "独自収録のみ。公開は%d点、未公開（AI草稿等）は%d点。"
+                 "未公開本文は公開JSONに含めない（目録スタブのみ）。"
+                 % (loc["publicReadable"], loc["unpublished"])),
     }
     data["transcriptionCoverage"] = {
         "sourceOrVerified": loc["sourceTranscription"] + loc["verifiedReviewed"],
@@ -176,8 +178,11 @@ def apply(data, manifest, counts, stamp):
         "publicUnreviewed": loc["publicUnreviewed"],
         "missing": loc["missingTranscription"],
         "total": loc["records"],
-        "note": "独自収録のみ。みんなで翻刻由来は counts.catalog を参照。"
-                "source/source-normalized は人手校訂済みと同義ではない。",
+        "note": ("固定収録レコードは0点のため、翻刻は全て市民翻刻・未校訂"
+                 "（counts.catalog を参照）。校訂済みは0点。"
+                 if loc["records"] == 0 else
+                 "独自収録のみ。みんなで翻刻由来は counts.catalog を参照。"
+                 "source/source-normalized は人手校訂済みと同義ではない。"),
     }
     publication = data.get("publication", {})
     publication.update({
@@ -190,19 +195,24 @@ def apply(data, manifest, counts, stamp):
         data["remoteSource"]["staticCatalogDocuments"] = cat["records"]
     search = data.get("fulltextSearch", {})
     if isinstance(search, dict):
+        static_note = ("静的索引は空。" if loc["records"] == 0
+                       else "独自収録本文は静的索引。")
         search["note"] = (
             "GitHub Actions不使用。通常コーパス%s件はみん翻検索の公開JSON APIを"
             "古文書文庫から直接検索し、この文庫に存在するentry IDだけ表示する。"
-            "独自収録本文は静的索引。API失敗時は端末内IndexedDB索引、さらに"
-            "公開検索ページへフォールバック。" % format(cat["records"], ","))
+            + static_note
+            + "API失敗時は端末内IndexedDB索引、さらに"
+            "公開検索ページへフォールバック。") % format(cat["records"], ",")
         corpus = search.get("deviceCorpus", {})
         if isinstance(corpus, dict):
             corpus["documents"] = cat["records"]
             corpus["pages"] = cat["totalPages"]
             corpus["behavior"] = (
                 "利用者が索引作成を開始したときだけ、通常コーパス%s件の公開txtを"
-                "順次取得し、停止・再開可能。独自収録の公開翻刻は静的索引で"
-                "即時検索する。" % format(cat["records"], ","))
+                "順次取得し、停止・再開可能。"
+                + ("" if loc["records"] == 0 else
+                   "独自収録の公開翻刻は静的索引で即時検索する。")
+            ) % format(cat["records"], ",")
             search["deviceCorpus"] = corpus
         data["fulltextSearch"] = search
     if stamp:
