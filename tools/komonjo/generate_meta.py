@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""古文書文庫の件数メタデータを、公開レコード実体から生成する。
+"""【試作パッチ版】古文書文庫の件数メタデータを、公開レコード実体から生成する。
+
+build_public.py によるスタブ化（未公開本文を公開JSONから外す）に対応:
+transcriptionWithheld のレコードは missingTranscription に数えず、
+ocrAnomalyIds はスタブの ocrAnomaly フラグからも拾う。
+元ファイルとの差分は generate_meta.withheld.patch 参照。未適用・試作。
 
 手入力の件数（data.json の publication 等、catalog/index.json の
 documentCount 等）は陳腐化する。ここでは次の実体だけを数える。
@@ -30,6 +35,7 @@ import collections
 import datetime
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -68,7 +74,9 @@ def compute():
     search_ids = [d.get("id") for d in search.get("documents", [])]
 
     counts = {
-        "generatedBy": "tools/komonjo/generate_meta.py",
+        # build_public.py が生成した counts の出所表示は上書きしない
+        "generatedBy": (data.get("counts") or {}).get(
+            "generatedBy", "tools/komonjo/generate_meta.py"),
         "catalog": {
             "records": len(catalog),
             "uniqueIds": len(set(ids)),
@@ -82,6 +90,10 @@ def compute():
             "textEmbedded": 0,
             "textExternalOnDemand": len(catalog),
             "textFetchVerified": None,
+            # みんなで翻刻は市民翻刻。専門家校訂済みとは限らず、
+            # 校訂済み件数は未検証（null）として公開総数と分ける。
+            "transcriptionStatus": "crowdsourced",
+            "expertReviewedVerified": None,
         },
         "local": {
             "records": len(local),
@@ -89,10 +101,47 @@ def compute():
             "publicWithTranscription": sum(
                 1 for d in local_public if (d.get("transcription") or "").strip()),
             "unpublished": len(local) - len(local_public),
+            "withheldFromPublicJson": sum(
+                1 for d in local if d.get("transcriptionWithheld") is True),
             "missingTranscription": sum(
-                1 for d in local if not (d.get("transcription") or "").strip()),
+                1 for d in local
+                if not (d.get("transcription") or "").strip()
+                and d.get("transcriptionWithheld") is not True),
             "byTranscriptionStatus": dict(sorted(collections.Counter(
                 d.get("transcriptionStatus", "") for d in local).items())),
+            "byTranscriptionReview": dict(sorted(collections.Counter(
+                d.get("transcriptionReview", "") for d in local).items())),
+            "publicByTranscriptionStatus": dict(sorted(collections.Counter(
+                d.get("transcriptionStatus", "") for d in local_public).items())),
+            "publicUnreviewed": sum(
+                1 for d in local_public
+                if d.get("transcriptionStatus") == "ai-draft"
+                or d.get("transcriptionReview") == "unreviewed"),
+            "verifiedReviewed": sum(
+                1 for d in local
+                if d.get("transcriptionReview") in ("verified", "reviewed")
+                or d.get("transcriptionStatus") == "verified"),
+            "sourceTranscription": sum(
+                1 for d in local
+                if d.get("transcriptionStatus") in ("source", "source-normalized")),
+            "machineDraftUnreviewed": sum(
+                1 for d in local
+                if d.get("transcriptionStatus") == "ai-draft"
+                and d.get("transcriptionReview") == "unreviewed"),
+            "ocrAnomalyIds": [
+                d.get("id") for d in local
+                if d.get("ocrAnomaly") is True
+                or re.search(r"0{20,}|\ufffd|曜日-\d",
+                             d.get("transcription") or "")],
+        },
+        "publicBreakdown": {
+            "localPublic": len(local_public),
+            "catalogCrowdsourced": len(set(ids) - local_ids),
+            "catalogTextFetchVerified": None,
+            "verifiedReviewedKnown": sum(
+                1 for d in local_public
+                if d.get("transcriptionReview") in ("verified", "reviewed")
+                or d.get("transcriptionStatus") == "verified"),
         },
         "searchIndex": {
             "records": len(search_ids),
@@ -114,15 +163,21 @@ def apply(data, manifest, counts, stamp):
         "embedded": loc["records"] - loc["missingTranscription"],
         "missing": loc["missingTranscription"],
         "total": loc["records"],
+        "withheldFromPublicJson": loc["withheldFromPublicJson"],
         "note": "独自収録のみ。公開は%d点、未公開（AI草稿等）は%d点。"
+                "未公開本文は公開JSONに含めない（目録スタブのみ）。"
                 % (loc["publicReadable"], loc["unpublished"]),
     }
     data["transcriptionCoverage"] = {
-        "sourceOrVerified": loc["publicWithTranscription"],
+        "sourceOrVerified": loc["sourceTranscription"] + loc["verifiedReviewed"],
+        "sourceTranscription": loc["sourceTranscription"],
+        "verifiedReviewed": loc["verifiedReviewed"],
         "machineDraft": loc["byTranscriptionStatus"].get("ai-draft", 0),
+        "publicUnreviewed": loc["publicUnreviewed"],
         "missing": loc["missingTranscription"],
         "total": loc["records"],
-        "note": "独自収録のみ。みんなで翻刻由来は counts.catalog を参照。",
+        "note": "独自収録のみ。みんなで翻刻由来は counts.catalog を参照。"
+                "source/source-normalized は人手校訂済みと同義ではない。",
     }
     publication = data.get("publication", {})
     publication.update({
@@ -184,6 +239,11 @@ def main():
         problems.append("カタログに重複または必須項目欠損がある")
     if not counts["searchIndex"]["matchesLocalPublic"]:
         problems.append("search-index が独自公開レコードと一致しない")
+    if counts["local"]["publicUnreviewed"]:
+        problems.append("未校訂AI草稿が公開レコードに含まれている")
+    if counts["local"]["ocrAnomalyIds"]:
+        problems.append("OCR異常の目印があるレコード: "
+                        + ", ".join(counts["local"]["ocrAnomalyIds"]))
     if problems:
         print("WARNING: " + " / ".join(problems), file=sys.stderr)
     if args.check:

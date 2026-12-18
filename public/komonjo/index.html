@@ -19,7 +19,7 @@ a{color:inherit}button,input,select{font:inherit}
 .hero{padding:38px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:end}
 .eyebrow{font-size:12px;color:var(--accent);letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(40px,7vw,78px);line-height:.95;letter-spacing:-.06em;margin:8px 0 14px}.hero p{max-width:720px;color:#625d55;line-height:1.9;margin:0}
 .hero-note{border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:13px;line-height:1.8}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}.stat{background:var(--card);border:1px solid var(--line);padding:13px 15px;border-radius:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 20px}.stat{background:var(--card);border:1px solid var(--line);padding:13px 15px;border-radius:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:4px}
 .toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr .72fr .72fr auto;gap:9px;margin-bottom:14px;position:sticky;top:58px;z-index:10;background:var(--paper);padding:10px 0}
 .toolbar input,.toolbar select{width:100%;border:1px solid var(--line);background:var(--card);padding:11px 12px;border-radius:10px;color:var(--ink)}.toolbar button{white-space:nowrap}
 .fulltext-box{margin:0 0 18px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px}.fulltext-row{display:grid;grid-template-columns:1fr auto;gap:8px}.fulltext-row input{width:100%;border:1px solid var(--line);background:#fffdf8;padding:11px 12px;border-radius:10px}.fulltext-status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}.corpus-sync{display:grid;grid-template-columns:auto auto minmax(110px,220px) 1fr;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #e7e0d4}.corpus-sync progress{width:100%;height:10px}.corpus-sync span{font-size:11px;color:var(--muted);line-height:1.5}.fulltext-results{display:grid;gap:8px;margin-top:10px}.fulltext-hit{border-top:1px solid #e7e0d4;padding-top:10px}.fulltext-hit:first-child{border-top:0;padding-top:0}.fulltext-hit strong{display:block;font-size:14px;margin-bottom:4px}.fulltext-hit p{margin:0;color:#655f57;font-size:12px;line-height:1.7}.fulltext-hit mark{background:#f3df9d;padding:0 2px}.fulltext-actions{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.library-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 12px}.library-head h2{font-size:18px;margin:0}.count{font-size:12px;color:var(--muted)}
@@ -79,7 +79,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
       <h1>昔の人の<br>生の記録。</h1>
       <p>有名な文学作品ではなく、軍事命令、書状、日記、盟約。昔の人が実際に仕事をし、頼み、怒り、学び、戦っていた紙を、普通の人でも辿れる図書館にする。</p>
     </div>
-    <div class="hero-note">翻刻本文が読める資料だけを公開する。全文翻刻済み資料は静的カタログから一括で棚に載せ、年代は表示・閲覧した資料から所蔵元IIIFの根拠を確認してブラウザに保存する。カード検索は資料名・人物・年代・所蔵・タグを横断し、独自収録の公開翻刻は即時検索、通常コーパスは公開全文APIをこの画面から直接検索する。端末内索引は任意のバックアップとして使える。</div>
+    <div class="hero-note">翻刻本文が読める資料を公開しています。収録しているのは「みんなで翻刻」の市民翻刻で、カードと本文欄に「市民翻刻・未校訂」と表示します。市民翻刻は専門家が校訂したものではないため、引用するときは原画像でも確認してください。探し方は2つ。上の検索欄で資料名・人物・年代から探すか、下の本文検索で翻刻の中身から探せます。</div>
   </section>
   <section class="stats" id="stats"></section>
   <section class="toolbar">
@@ -91,12 +91,12 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
     <input id="yearTo" inputmode="numeric" placeholder="終了年">
     <button class="btn dark wide" id="clearBtn">絞込解除</button>
   </section>
-  <section class="fulltext-box"><div class="eyebrow">FULL TEXT SEARCH</div><div class="fulltext-row"><input id="fulltextQuery" placeholder="翻刻本文を全文検索　例：地震、借金、龍馬"><button class="btn dark" id="fulltextBtn">本文検索</button></div><div class="fulltext-status" id="fulltextStatus">独自収録の公開翻刻は即時検索。通常コーパス<span id="corpusCount">（カタログ読込中）</span>は「みん翻検索」の公開JSON APIをこの欄から直接検索します。端末内索引は任意のバックアップです。</div><div class="corpus-sync"><button class="btn" id="corpusSyncBtn">端末内索引を作る（任意）</button><button class="btn" id="corpusStopBtn" hidden>停止</button><progress id="corpusProgress" max="1" value="0"></progress><span id="corpusSyncStatus">カタログ読込中</span></div><div class="fulltext-results" id="fulltextResults"></div></section>
+  <section class="fulltext-box"><div class="eyebrow">FULL TEXT SEARCH</div><div class="fulltext-row"><input id="fulltextQuery" placeholder="翻刻本文を全文検索　例：地震、借金、龍馬"><button class="btn dark" id="fulltextBtn">本文検索</button></div><div class="fulltext-status" id="fulltextStatus">収録コーパス<span id="corpusCount">（カタログ読込中）</span>の翻刻本文を、「みんなで翻刻」の公開検索を使って探します。2文字以上で検索してください。</div><div class="corpus-sync"><button class="btn" id="corpusSyncBtn">端末内索引を作る（任意）</button><button class="btn" id="corpusStopBtn" hidden>停止</button><progress id="corpusProgress" max="1" value="0"></progress><span id="corpusSyncStatus">カタログ読込中</span></div><div class="fulltext-results" id="fulltextResults"></div></section>
   <div class="library-head"><h2>読める資料</h2><div class="count" id="count"></div></div>
   <section class="grid" id="grid"></section>
   <section class="about">
     <div><h2>この文庫の方針</h2><p>画像を勝手に抱え込むのではなく、原所蔵機関を正本として参照する。ここで価値を足すのは、探しやすさ、読みやすさ、翻刻、読み下し、現代語、語注。つまり「史料を所有する」のではなく、「史料までの距離を短くする」。</p></div>
-    <div><h2>翻刻を本体にする</h2><p>全文翻刻済み資料だけを公開する。独自収録の公開翻刻は静的索引で即時検索し、みんなで翻刻由来資料は通常コーパスへ統合して公開JSON APIを直接検索する。IndexedDBの端末内索引は任意のバックアップとして残す。所蔵元IIIFに根拠がない年代だけ未詳として残す。</p></div>
+    <div><h2>翻刻を本体にする</h2><p>読める本文がある資料だけを棚に載せ、すべて「市民翻刻・未校訂（専門家校訂なし）」と明示します。年代は所蔵元の記録（IIIF）に根拠があるものだけを示し、根拠がないものは「未詳」のままにします。</p></div>
   </section>
   <footer>Source metadata: 各所蔵機関 / 翻刻: みんなで翻刻ほか / 画像・二次利用条件は各提供元の規定に従う。</footer>
 </main>
@@ -114,6 +114,16 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
     return esc(raw.slice(0,at))+"<mark>"+esc(raw.slice(at,at+needle.length))+"</mark>"+esc(raw.slice(at+needle.length));
   }
   function uniq(arr){return Array.from(new Set(arr.filter(Boolean))).sort(function(a,b){return a.localeCompare(b,"ja")})}
+  function transcriptionState(d){
+    var st=d.transcriptionStatus||"",rv=d.transcriptionReview||"";
+    if(d.remoteReadable||st==="crowdsourced")return{short:"市民翻刻・未校訂",label:"市民翻刻（専門家校訂なし）",cls:"wait",note:"みんなで翻刻 V3 / CC BY-SA 4.0。市民参加型翻刻のため誤刻・表記揺れを含む可能性があります。確定翻刻として引用する場合は原画像で確認してください。"};
+    if(rv==="verified"||rv==="reviewed"||st==="verified")return{short:"校訂済",label:"校訂済翻刻",cls:"ok",note:"原画像と照合して校訂した翻刻本文を表示。"};
+    if(st==="source")return{short:"所蔵元翻刻",label:"所蔵元翻刻",cls:"ok",note:"所蔵機関の公開ページにある翻刻本文を表示。当文庫での画像校合は未了です。"};
+    if(st==="source-normalized")return{short:"出典翻刻・整形",label:"出典翻刻（表記整形・画像校合未了）",cls:"wait",note:"公刊・公開翻刻をもとに表記を整えた本文。原本の異体字・表記差は今後、原画像との照合で校訂します。"};
+    if(st==="ai-draft"||rv==="unreviewed")return{short:"AI草稿・未校訂",label:"AI草稿（未校訂・非公開）",cls:"wait",note:"OCRによる未校訂草稿。箱・付属文書・重複撮影範囲を含み、連続した確定翻刻ではありません。"};
+    if((d.transcription||"").trim())return{short:"翻刻・状態未確認",label:"翻刻（校訂状態未確認）",cls:"wait",note:"校訂状態が未確認の翻刻本文を表示。原画像で確認してください。"};
+    return{short:"未翻刻",label:"未翻刻",cls:"none",note:"翻刻本文は未収録です。"};
+  }
   function dateCertaintyLabel(d){var m={source:"出典確認",range:"範囲",partial:"年未詳",inferred:"推定",unknown:"未詳"};return m[d.dateCertainty]||"未詳"}
   function dateDisplaySafe(d){return (d.dateDisplay||"年代未詳")+(d.dateCertainty==="inferred"?"（推定）":"")}
   function loadDateCache(){
@@ -529,7 +539,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
     var box=document.getElementById("fulltextResults"),status=document.getElementById("fulltextStatus");
     var scope=remoteState==="api"?"（公開全文API＋文庫内キャッシュ）":remoteState==="complete"?"（端末内コーパス全件）":remoteState==="partial"?"（端末内索引の作成済み分）":"";
     if(!fulltextLastHits.length){
-      status.textContent=remoteState==="api"?"この文庫の公開全文API結果には該当なし。":remoteState==="complete"?"該当なし。":remoteState==="partial"?"作成済みの端末内索引には該当なし。索引未作成の資料があります。":"独自収録本文には該当なし。";
+      status.textContent=remoteState==="api"?"この文庫の公開全文API結果には該当なし。":remoteState==="complete"?"該当なし。":remoteState==="partial"?"作成済みの端末内索引には該当なし。索引未作成の資料があります。":"該当なし。";
       box.innerHTML="";
       return;
     }
@@ -615,9 +625,15 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
     var dated=docs.filter(function(d){return d.dateCertainty&&d.dateCertainty!=="unknown"}).length;
     var processed=docs.filter(function(d){return !d.remoteReadable||d._dateFetched||dateCache[d.honkokuEntryId||d.recordId]}).length;
     var unknown=docs.length-dated;
+    var crowdsourced=docs.filter(function(d){return d.remoteReadable||d.transcriptionStatus==="crowdsourced"}).length;
+    var sourceText=docs.filter(function(d){return d.transcriptionStatus==="source"||d.transcriptionStatus==="source-normalized"}).length;
+    var verified=docs.filter(function(d){return d.transcriptionReview==="verified"||d.transcriptionReview==="reviewed"||d.transcriptionStatus==="verified"}).length;
+    var draftBacklog=data.documents.filter(function(d){return d.publicReadable!==true}).length;
     document.getElementById("stats").innerHTML=[
       ["公開",docs.length+"点"],
-      ["収集済",allCount+"点"],
+      ["総頁数",((data.counts&&data.counts.catalog&&data.counts.catalog.totalPages)||0).toLocaleString("ja-JP")+"頁"],
+      ["市民翻刻・未校訂",crowdsourced+"点"],
+      ["校訂済",verified+"点"],
       ["年代確認",processed+"/"+docs.length],
       ["年代未詳",unknown+"点"]
     ].map(function(x){return '<div class="stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>'}).join("");
@@ -651,7 +667,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
         '<h3>'+esc(d.title)+'</h3>'+
         '<div class="reading">'+esc(d.reading)+'</div>'+
         '<div class="summary">'+esc(d.summary)+'</div>'+
-        '<div class="meta"><span class="pill">'+esc(d.type)+'</span><span class="pill">'+esc(d.author)+'</span><span class="pill '+(((d.transcription||"").trim()||d.remoteReadable)?'':'wait')+'">'+(((d.transcription||"").trim()||d.remoteReadable)?'翻刻済':'未翻刻')+'</span></div>'+
+        '<div class="meta"><span class="pill">'+esc(d.type)+'</span><span class="pill">'+esc(d.author)+'</span><span class="pill '+(transcriptionState(d).cls==="ok"?"":"wait")+'">'+esc(transcriptionState(d).short)+'</span></div>'+
         '<div class="card-footer"><span>'+esc(d.collection)+'</span><span>この場で読む →</span></div>'+
       '</article>';
     }).join("")+(docs.length>shown.length?'<div class="empty" style="grid-column:1/-1"><button class="btn dark" id="moreBtn">さらに200点表示（残り '+(docs.length-shown.length)+'）</button></div>':''):'<div class="empty">該当する資料がない。</div>';
@@ -832,7 +848,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
         period:"年代未整理",
         type:"翻刻資料",
         author:"不詳",
-        summary:"「みんなで翻刻」で全文翻刻済みの公開資料。",
+        summary:"「みんなで翻刻」の市民翻刻資料（専門家校訂なし）。",
         recordId:id,
         collection:"みんなで翻刻 / "+project,
         sourceUrl:"https://app.honkoku.org/transcription/"+encodeURIComponent(id)+"/1",
@@ -872,7 +888,7 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
       period:String(r.period||"年代未整理"),
       type:String(r.type||"翻刻資料"),
       author:String(r.author||"不詳"),
-      summary:String(r.summary||"「みんなで翻刻」で全文翻刻済みの公開資料。"),
+      summary:String(r.summary||"「みんなで翻刻」の市民翻刻資料（専門家校訂なし）。"),
       recordId:id,
       collection:"みんなで翻刻 / "+project,
       sourceUrl:"https://app.honkoku.org/transcription/"+encodeURIComponent(id)+"/1",
@@ -956,12 +972,12 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
     var state=document.getElementById("sourceTranscriptionState");
     var note=document.getElementById("sourceTranscriptionNote");
     if(pre)pre.textContent="翻刻本文を読み込んでいます…";
-    if(state){state.textContent=(index+1)+" / "+d.pageCount+"頁";state.className="source-state ok";}
+    if(state){state.textContent=(index+1)+" / "+d.pageCount+"頁・市民翻刻";state.className="source-state none";}
     fetch(d.remoteTextBase+remotePageName(index),{cache:"force-cache"})
       .then(function(r){if(!r.ok)throw Error("text");return r.text()})
       .then(function(t){
         if(pre)pre.textContent=t.trim()||"（空ページ）";
-        if(note)note.textContent="みんなで翻刻 V3 / CC BY-SA 4.0。市民参加型翻刻のため誤刻・表記揺れを含む可能性があります。";
+        if(note)note.textContent=transcriptionState(d).note;
       })
       .catch(function(){
         if(pre)pre.textContent="このページの翻刻本文を取得できませんでした。";
@@ -993,7 +1009,8 @@ footer{padding:30px 0;color:#837b6f;font-size:11px}
       '<div class="eyebrow">'+esc(d.period)+' / '+esc(d.type)+'</div>'+
       '<h2>'+esc(d.title)+'</h2><div class="reading">'+esc(d.reading)+'</div>'+
       '<p class="lead">'+esc(d.summary)+'</p>'+
-      '<div class="reading-workspace"><div class="reader"><div class="reader-head"><div class="reader-title">原資料</div><div class="reader-tools"><button id="iiifPrev">←</button><span id="iiifCounter">読込中</span><button id="iiifNext">→</button><button id="iiifZoomOut">−</button><button id="iiifZoomIn">＋</button></div></div><div class="iiif-stage" id="iiifStage"><div class="iiif-loading">IIIF画像を読み込んでいます…</div></div></div><div class="source-transcription"><div class="source-transcription-head"><strong>翻刻本文</strong><span id="sourceTranscriptionState" class="source-state '+(((d.transcription||"").trim()||d.remoteReadable)?'ok':'none')+'">'+(d.remoteReadable?'読込中':((d.transcription||"").trim()?'翻刻済':'未翻刻'))+'</span></div><pre id="sourceTranscriptionText" class="transcription-text">'+(d.remoteReadable?'翻刻本文を読み込んでいます…':((d.transcription||"").trim()?esc(d.transcription):'この資料の翻刻本文は、まだ収録されていません。'))+'</pre><div id="sourceTranscriptionNote" class="transcription-note">'+(d.remoteReadable?'みんなで翻刻 V3 / CC BY-SA 4.0':'独自収録した翻刻本文を表示。')+'</div></div></div>'+
+      '<div class="reading-workspace"><div class="reader"><div class="reader-head"><div class="reader-title">原資料</div><div class="reader-tools"><button id="iiifPrev">←</button><span id="iiifCounter">読込中</span><button id="iiifNext">→</button><button id="iiifZoomOut">−</button><button id="iiifZoomIn">＋</button></div></div><div class="iiif-stage" id="iiifStage"><div class="iiif-loading">IIIF画像を読み込んでいます…</div></div></div><div class="source-transcription"><div class="source-transcription-head"><strong>翻刻本文</strong><span id="sourceTranscriptionState" class="source-state '+transcriptionState(d).cls+'">'+esc(transcriptionState(d).label)+'</span></div><pre id="sourceTranscriptionText" class="transcription-text">'+(d.remoteReadable?'翻刻本文を読み込んでいます…':((d.transcription||"").trim()?esc(d.transcription):'この資料の翻刻本文は、まだ収録されていません。'))+'</pre><div id="sourceTranscriptionNote" class="transcription-note">'+esc(transcriptionState(d).note)+'</div></div></div>'+
+      '<div class="kv"><b>校訂状態</b><span>'+esc(transcriptionState(d).label)+'</span></div>'+
       '<div class="kv"><b>年代</b><span>'+esc(dateDisplaySafe(d))+'</span></div>'+
       '<div class="kv"><b>年代精度</b><span>'+esc(dateCertaintyLabel(d))+'</span></div>'+
       '<div class="kv"><b>作成者</b><span>'+esc(d.author)+'</span></div>'+
