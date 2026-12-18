@@ -95,4 +95,8 @@ try {
   }
   console.log('KOMONJO_QA',JSON.stringify({revision,documents:docs.length,pages:index.offsets.length,
     missing:index.missing.length,empty:index.empty,bytes:index.bytes,packs:index.packs.length,hits}));
+  if (!local && process.env.GITHUB_ACTIONS && existsSync('/usr/bin/google-chrome')) {
+    const {testLibrary}=await import('./test-komonjo.mjs');
+    await testLibrary(root,temp);
+  }
 } finally { rmSync(temp,{recursive:true,force:true}); }

@@ -195,25 +195,14 @@ def apply(data, manifest, counts, stamp):
         data["remoteSource"]["staticCatalogDocuments"] = cat["records"]
     search = data.get("fulltextSearch", {})
     if isinstance(search, dict):
-        static_note = ("静的索引は空。" if loc["records"] == 0
-                       else "独自収録本文は静的索引。")
         search["note"] = (
-            "GitHub Actions不使用。通常コーパス%s件はみん翻検索の公開JSON APIを"
-            "古文書文庫から直接検索し、この文庫に存在するentry IDだけ表示する。"
-            + static_note
-            + "API失敗時は端末内IndexedDB索引、さらに"
-            "公開検索ページへフォールバック。") % format(cat["records"], ",")
-        corpus = search.get("deviceCorpus", {})
-        if isinstance(corpus, dict):
-            corpus["documents"] = cat["records"]
-            corpus["pages"] = cat["totalPages"]
-            corpus["behavior"] = (
-                "利用者が索引作成を開始したときだけ、通常コーパス%s件の公開txtを"
-                "順次取得し、停止・再開可能。"
-                + ("" if loc["records"] == 0 else
-                   "独自収録の公開翻刻は静的索引で即時検索する。")
-            ) % format(cat["records"], ",")
-            search["deviceCorpus"] = corpus
+            "カタログ%s点の翻刻を頁単位で索引化。検索語の文字に対応する索引だけを取得。"
+            "みん翻検索へのリンクは通信障害時の補助導線。" % format(cat["records"], ","))
+        search["deviceCorpus"] = {
+            "documents": cat["records"], "pages": cat["totalPages"],
+            "persistence": "Cache Storage",
+            "behavior": "希望者だけが本文と索引を保存できる。停止・再開・削除に対応。",
+        }
         data["fulltextSearch"] = search
     if stamp:
         data["updatedAt"] = datetime.datetime.now(

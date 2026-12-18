@@ -1,0 +1,74 @@
+// Exercise the generated site in Chrome on the Pages runner, with IIIF
+// deliberately unavailable. The test harness is never written to the site.
+import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {once} from 'node:events';
+const run=promisify(execFile);
+async function probe(){
+  const el=id=>document.getElementById(id);
+  const assert=(v,info)=>{if(!v)throw Error(info)};
+  async function until(test,name){
+    for(let i=0;i<400;i++){
+      if(test())return;
+      await new Promise(r=>setTimeout(r,40));
+    }
+    throw Error(name);
+  }
+  function width(){
+    assert(document.documentElement.scrollWidth<=innerWidth,'overflow');
+    if(el('reader').open)assert(el('reader').scrollWidth<=el('reader').clientWidth,'reader overflow');
+  }
+  function input(id,v){
+    el(id).value=v;el(id).dispatchEvent(new Event('input'));
+  }
+  try{
+    await until(()=>el('grid').childElementCount,'load catalog');width();
+    input('q','漂流一件上書');
+    assert(el('grid').childElementCount>0,'title');
+    el('grid').querySelector('a').click();
+    await until(()=>el('reader').open,'reader');
+    el('next').click();
+    await until(()=>!el('text').textContent.includes('読込')&&!el('text').querySelector('button'),'page two');
+    assert(location.hash.endsWith('page=2'),'page url');width();
+    el('save').click();el('close').click();
+    await until(()=>!el('reader').open,'close');
+    el('shelf').click();
+    assert(el('grid').querySelector('a').hash.endsWith('page=2'),'bookmark');width();
+    el('clear').click();
+    document.querySelector('[data-mode="body"]').click();
+    input('q','地震');el('submit').click();
+    await until(()=>el('grid').querySelector('mark'),'search snippet');
+    width();el('grid').querySelector('a').click();
+    await until(()=>el('text').querySelector('mark'),'highlight');width();
+    document.body.dataset.qa='ok-'+innerWidth;
+  }catch(e){document.body.dataset.qa='failed-'+e.message}
+}
+export async function testLibrary(root,temp){
+  const server=createServer((req,res)=>{
+    const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+    if(!path.startsWith(resolve(root)+'/'))return res.writeHead(404).end();
+    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'");
+    try{
+      const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.html':'text/html; charset=utf-8'};
+      res.setHeader('Content-Type',mime[extname(path)]||'text/plain');
+      const body=readFileSync(path);
+      res.end(path.endsWith('/index.html')?body.toString().replace('</body>','<script>('+probe.toString()+')()</script></body>'):body);
+    }catch{res.writeHead(404).end()}
+  });
+  server.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  try{
+    for(const w of [390,1320]){
+      const {stdout}=await run('google-chrome',['--headless','--disable-gpu','--disable-dev-shm-usage',
+        '--no-first-run','--disable-background-networking','--user-data-dir='+temp+'/chrome'+w,
+        '--window-size='+w+',850','--virtual-time-budget=45000','--dump-dom',
+        'http://127.0.0.1:'+server.address().port+'/index.html'],{timeout:60000,maxBuffer:5000000});
+      const result=stdout.match(/data-qa="([^"]+)"/)?.[1];
+      console.log('KOMONJO_BROWSER',w,result||'no result');
+      if(!result?.startsWith('ok-'))throw Error('Browser check failed: '+result);
+    }
+  }finally{server.close()}
+}
