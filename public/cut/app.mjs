@@ -12,7 +12,7 @@ import {attachMixerTracks,stopExportTracks,activeExport,stopSessionRecorder,expo
 import {styleForText} from './text-styles.mjs';
 import {buildGradeFilter,fxAmountAt} from './fx-lab-core.mjs';
 import {composedFilterStack} from './filter-stack.mjs';
-import {inspectEncodedBlob,exportNotice} from './export-integrity.mjs';
+import {inspectEncodedBlob,exportNotice,countVideoFrames} from './export-integrity.mjs';
 
 const $ = (id) => document.getElementById(id);
 const canvas=$('preview'),ctx=canvas.getContext('2d',{alpha:false});
@@ -426,7 +426,10 @@ async function exportMovie(){
     const details=check.video+' / '+check.audio;
     const probe=await probeVideo(url);
     const shape=probe?` · ${probe.width}×${probe.height} · ${probe.duration.toFixed(2)}秒 · 平均${(blob.size*8/Math.max(.1,probe.duration)/1e6).toFixed(1)}Mbps`:'';
-    $('export-last-report').textContent=`保存: ${ext.toUpperCase()} (${(blob.size/1024/1024).toFixed(1)}MB)${shape} · 映像 ${check.video} · 音声 ${check.audio}。`+' '+exportNotice(check,options.format);
+    const frames=await countVideoFrames(blob).catch(()=>null);
+    const fps=frames&&probe?.duration?frames/probe.duration:null;
+    const rate=fps?` · 実測${fps.toFixed(1)}fps（${frames}コマ／目標${options.fps}fps）${fps<options.fps*.85?'・コマ落ちあり':''}`:'';
+    $('export-last-report').textContent=`保存: ${ext.toUpperCase()} (${(blob.size/1024/1024).toFixed(1)}MB)${shape}${rate} · 映像 ${check.video} · 音声 ${check.audio}。`+' '+exportNotice(check,options.format);
     $('export-last-report').hidden=false;toast('動画を保存しました。形式: '+ext.toUpperCase()+'／'+details);
    }catch(e){if(activeExport(session,exportSession)){fail(e);$('export-last-report').textContent='保存に失敗しました: '+e.message;$('export-last-report').hidden=false;}}
    finally{finishExport(session);}

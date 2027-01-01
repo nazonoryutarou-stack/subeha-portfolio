@@ -669,7 +669,7 @@ function setupExportStudio(){
    $('pro-export-preset').value=opts.preset;$('pro-export-format').value=opts.format;$('pro-export-resolution').value=opts.resolution;
    const [ow,oh]=exportSize(canvas.width,canvas.height,opts.resolution);
    const d=totalTime(),size=(estimateBytes(d,opts)/1024/1024).toFixed(1),type=supportedRecorderType(window.MediaRecorder,opts.format);
-   $('pro-export-estimate').textContent=ow+'×'+oh+' / '+opts.fps+'fps希望 / 概算'+size+'MB / '+(type?.startsWith('video/mp4')?'MP4':type?'WebM':'録画非対応')+'。形式・画質は端末のエンコーダー依存。';
+   $('pro-export-estimate').textContent=ow+'×'+oh+' / '+opts.fps+'fps希望 / 最大 約'+size+'MB（動きの少ない映像はもっと小さくなります） / '+(type?.startsWith('video/mp4')?'MP4':type?'WebM':'録画非対応')+'。形式・画質は端末のエンコーダー依存。';
    const warnings=exportWarnings({seconds:d,clips:state.project.clips,assets:[...state.assets.values()],fps:opts.fps,resolution:opts.resolution});
    $('pro-export-warnings').replaceChildren(...warnings.map(w=>{const n=document.createElement('p');n.textContent='⚠ '+w;return n;}));
  };
