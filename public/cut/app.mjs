@@ -165,7 +165,7 @@ function refreshPanels(){
  }
  $('selected-title').textContent=c.name;$('selected-duration').textContent=formatClock(clipLength(c));
  for(const [el,value,max] of [['trim-in',c.start,c.type==='image'?c.end:a?.duration||c.end],['trim-out',c.end,c.type==='image'?Math.max(30,c.end):a?.duration||c.end]]){const i=$(el);i.min=0;i.max=max;i.value=value;i.step=.01;}
- $('in-label').textContent=Number(c.start).toFixed(2)+'s';$('out-label').textContent=Number(c.end).toFixed(2)+'s';
+ $('in-label').textContent=Number(c.start).toFixed(2)+'s';$('out-label').textContent=Number(c.end).toFixed(2)+'s';for(const [id,v] of [['trim-in-num',c.start],['trim-out-num',c.end]]){const n=$(id);if(n&&document.activeElement!==n)n.value=Number(v).toFixed(2);}
  document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===c.speed));
  }
  const f=c?.filter||'none';document.querySelectorAll('.filter-card').forEach(n=>n.classList.toggle('active',n.dataset.filter===f));
@@ -437,7 +437,10 @@ function bind(){
  $('ratio-button').addEventListener('click',()=>{const all=Object.keys(RATIOS);setRatio(all[(all.indexOf(state.project.ratio)+1)%all.length]);});
  $('preview-fit').addEventListener('click',()=>{state.project.fit=state.project.fit==='cover'?'contain':'cover';save();refreshAll();});
  document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>setPanel(b.dataset.tab)));
- for(const [id,which] of [['trim-in','start'],['trim-out','end']])$(id).addEventListener('input',e=>updateClip(c=>{const v=Number(e.target.value);if(which==='start')c.start=Math.min(v,c.end-.1);else c.end=Math.max(v,c.start+.1);const max=c.type==='image'?c.end:assetOf(c)?.duration||c.end;c.end=Math.min(c.end,max);}));
+ const setTrim=(which,v)=>updateClip(c=>{if(!Number.isFinite(v))return;v=Math.max(0,v);if(which==='start')c.start=Math.min(v,c.end-.1);else c.end=Math.max(v,c.start+.1);const max=c.type==='image'?Infinity:assetOf(c)?.duration||c.end;c.end=Math.min(c.end,max);c.start=Math.min(c.start,c.end-.1);});
+ for(const [id,which] of [['trim-in','start'],['trim-out','end']])$(id).addEventListener('input',e=>setTrim(which,Number(e.target.value)));
+ for(const [id,which] of [['trim-in-num','start'],['trim-out-num','end']])$(id)?.addEventListener('change',e=>setTrim(which,e.target.valueAsNumber));
+ document.querySelectorAll('[data-trim-nudge]').forEach(b=>b.addEventListener('click',()=>{const c=selectedClip();if(!c)return;const which=b.closest('[data-edge]').dataset.edge;setTrim(which,Math.round((c[which]+Number(b.dataset.trimNudge))*100)/100);}));
  document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>updateClip(c=>c.speed=Number(b.dataset.speed))));
  $('split-clip').addEventListener('click',()=>{if(state.recording)return;const result=splitAt(state.project.clips,state.current);if(!result){toast('分割位置をクリップ内に移動してください');return;}state.project.clips=result.clips;state.selectedClip=result.second.id;state.activeClip=null;save();refreshAll();positionMedia().catch(fail);toast('クリップを分割しました');});
  $('dup-clip').addEventListener('click',()=>{const c=selectedClip();if(!c)return;const i=state.project.clips.indexOf(c);const copy={...structuredClone(c),id:newID(),transitionIn:{type:'none',duration:0}};state.project.clips.splice(i+1,0,copy);state.selectedClip=copy.id;save();refreshAll();});
@@ -467,7 +470,7 @@ function bind(){
  $('music-remove').addEventListener('click',()=>{bgm.pause();bgm.removeAttribute('src');bgm.load();state.project.music=null;save();refreshAll();});
  $('export-open').addEventListener('click',()=>setPanel('export'));
  $('export-secondary').addEventListener('click',exportMovie);$('export-cancel').addEventListener('click',cancelExport);$('backup-project').addEventListener('click',exportProject);$('project-save').addEventListener('click',exportProject);
- $('new-project').addEventListener('click',async()=>{if(!confirm('新規プロジェクトを開始しますか？ 現在の編集内容は上書きされます。'))return;state.playing=false;media.pause();bgm.pause();transMedia.pause();bgm.removeAttribute('src');bgm.load();state.project={name:'UNTITLED '+String(Math.floor(Math.random()*90+10)),ratio:'9:16',fit:'cover',backgroundColor:'#07080b',blurBackground:false,clips:[],texts:[],overlays:[],music:null,audioTracks:[],cgScenes:[],stockCredits:[],analysisMarkers:[],editBranches:[],captions:[],captionStyle:null,captionEnabled:true,exportSettings:{preset:'standard',format:'auto'}};state.selectedClip=null;state.selectedText=null;state.activeClip=null;state.current=0;setRatio('9:16');save();refreshAll();});
+ $('new-project').addEventListener('click',async()=>{if(!await askConfirm('新しいプロジェクトを始めますか？','今の編集内容（素材の並び・文字・音）は消えます。残したいときは、先に右上の保存ボタンで保存してください。','新しく始める'))return;state.playing=false;media.pause();bgm.pause();transMedia.pause();bgm.removeAttribute('src');bgm.load();state.project={name:'UNTITLED '+String(Math.floor(Math.random()*90+10)),ratio:'9:16',fit:'cover',backgroundColor:'#07080b',blurBackground:false,clips:[],texts:[],overlays:[],music:null,audioTracks:[],cgScenes:[],stockCredits:[],analysisMarkers:[],editBranches:[],captions:[],captionStyle:null,captionEnabled:true,exportSettings:{preset:'standard',format:'auto'}};state.selectedClip=null;state.selectedText=null;state.activeClip=null;state.current=0;setRatio('9:16');save();refreshAll();});
  // Block edits during real-time capture, but keep the cancel button usable.
  const lockEdit=e=>{
   if(!state.recording||e.target?.closest?.('#export-cancel'))return;
@@ -478,6 +481,19 @@ function bind(){
  window.addEventListener('pagehide',()=>{flushProjectSave();if(state.recording)abortExport('ページを閉じたため書き出しを中止しました。');});
 }
 
+// In-app confirm sheet: native confirm() can be suppressed (in-app browsers, automation) and looks out of place.
+function askConfirm(title,body='',okLabel='OK'){
+ return new Promise(resolve=>{
+  let d=document.getElementById('cut-confirm');
+  if(!d){d=document.createElement('dialog');d.id='cut-confirm';d.className='cut-confirm';
+   d.innerHTML='<form method="dialog"><strong id="cut-confirm-title"></strong><p id="cut-confirm-body"></p><div class="button-row"><button value="cancel" type="submit">やめる</button><button value="ok" type="submit" class="primary-button" id="cut-confirm-ok"></button></div></form>';
+   document.body.append(d);}
+  d.querySelector('#cut-confirm-title').textContent=title;d.querySelector('#cut-confirm-body').textContent=body;d.querySelector('#cut-confirm-ok').textContent=okLabel;
+  d.onclose=()=>resolve(d.returnValue==='ok');d.returnValue='cancel';
+  if(typeof d.showModal==='function')d.showModal();else resolve(window.confirm(title+'\n'+body));
+ });
+}
+window.__subehaConfirm=askConfirm;
 function loadProjectSnapshot(snapshot){
  if(state.recording)throw Error('書き出し中は復元できません');
  const p=JSON.parse(JSON.stringify(snapshot));
