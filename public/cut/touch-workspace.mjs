@@ -332,7 +332,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      const clip=state.project.clips.find(c=>c.id===card.dataset.clipId);if(!clip){activePointer=null;return;}
      e.preventDefault();e.stopPropagation();dragging=true;
      const snapshot={...clip},edge=handle.dataset.trimEdge,pointer=e.pointerId,startX=e.clientX,asset=state.assets.get(clip.assetId);
-     scroller.setPointerCapture(pointer);dragData={mode:'trim',clip,snapshot,edge,startX,card,left:card.offsetLeft,width:card.offsetWidth,assetSeconds:asset?.type==='image'?180:asset?.duration||Infinity};
+     scroller.setPointerCapture(pointer);dragData={mode:'trim',clip,snapshot,edge,startX,card,left:card.offsetLeft,width:card.offsetWidth,assetSeconds:asset?.type==='image'?Math.max(600,clip.end):asset?.duration||Infinity};
      card.classList.add('cut-dragging');
      return;
    }

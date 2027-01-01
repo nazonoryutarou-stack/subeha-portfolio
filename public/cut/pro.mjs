@@ -5,7 +5,7 @@ import {OVERLAY_MOTIONS,overlayMotion} from './overlay-motion.mjs';
 import {chromaPixels,trackingPosition,bound,normalizeChroma,sampleKeyColor,maskSettings,layerNeedsProcessing} from './compositor.mjs';
 import {createMultiAudioEngine} from './multi-audio.mjs';
 import {startPointTrack,trackPoint} from './point-tracker.mjs';
-import {locate,splitAt} from './timeline.mjs';
+import {locate,splitAt,fitStills} from './timeline.mjs';
 import {TRANSITIONS,transitionAt,spans,totalDuration} from './transitions.mjs';
 import {EFFECT_NAMES} from './effects.mjs';
 import {clipTransform} from './keyframes.mjs';
@@ -257,6 +257,7 @@ function renderAudioTimeline(d){
 async function importAudioTracks(files){
   if(!state.project.clips.length)return toast('先に映像を追加してください');
   if(state.recording)return;
+  const beforeCount=state.project.audioTracks?.length||0;
   for(const file of files){if(!file.type.startsWith('audio/'))continue;
     const id=newID();try{
       const asset=await buildAsset(id,file,'audio',file.name);
@@ -266,7 +267,8 @@ async function importAudioTracks(files){
       state.project.audioTracks ||= [];state.project.audioTracks.push(clip);selectedAudio=clip.id;
     }catch(e){console.error(e);toast('音声ファイルを読み込めませんでした');}
   }
-  save();renderTimeline();closeDrawer();toast('音声を追加しました。時間軸で長さや位置を調整できます。');
+  if((state.project.audioTracks?.length||0)===beforeCount)return toast('音声を追加できませんでした。ファイル形式を確認してください');
+  save();renderTimeline();closeDrawer();toast('音声を追加しました。「オーディオ」で曲全体に静止画を合わせられます。');
 }
 let voiceRecorder=null,voiceStream=null,voiceChunks=[];
 async function toggleVoiceover(){
@@ -527,12 +529,30 @@ function showPanel(which){
     else{
       const asset=state.assets.get(selected.assetId),length=asset?.duration||selected.duration;
       const fields=[['start',0,Math.max(1,totalTime()),.1],['offset',0,Math.max(0,length-.1),.1],['duration',.1,Math.max(.1,length),.1],['volume',0,1,.01],['fadeIn',0,10,.1],['fadeOut',0,10,.1]];
-      panel('音声 · '+safe(asset?.name||'AUDIO'),'<button class="pro-primary" id="pro-add-audio">＋ トラック追加</button> <button id="pro-voice-record">🎙 マイク録音</button><div class="pro-controls">'+fields.map(([k,a,b,step])=>createControl(k,'pro-audio-'+k,a,b,step,selected[k]||0)).join('')+'</div><label class="pro-select"><input id="pro-audio-muted" type="checkbox" '+(selected.muted?'checked':'')+'> ミュート</label><p class="pro-tip">3バンドEQ / ±12dB（再生・書き出し双方に適用）</p><div class="pro-controls">'+[['bass','低音'],['mid','中音'],['treble','高音']].map(([key,label])=>createControl(label+' (dB)','pro-eq-'+key,-12,12,1,normalizeEQ(selected.eq)[key])).join('')+'</div><div class="pro-inline"><button id="pro-audio-remove" class="pro-danger">この音声を削除</button><button id="pro-audio-unselect">トラック一覧</button></div><div class="pro-audio-list">'+tracks.map(t=>'<button data-audio="'+t.id+'">♫ '+safe(state.assets.get(t.assetId)?.name||'音声')+'</button>').join('')+'</div>');
+      panel('音声 · '+safe(asset?.name||'AUDIO'),'<button class="pro-primary" id="pro-add-audio">＋ トラック追加</button> <button id="pro-voice-record">🎙 マイク録音</button><div class="pro-controls">'+fields.map(([k,a,b,step])=>createControl(k,'pro-audio-'+k,a,b,step,selected[k]||0)).join('')+'</div><label class="pro-select"><input id="pro-audio-muted" type="checkbox" '+(selected.muted?'checked':'')+'> ミュート</label><label class="pro-select">用途<select id="pro-audio-role"><option value="music">楽曲</option><option value="voice">ナレーション</option><option value="effect">効果音</option></select></label><p class="pro-tip">3バンドEQ / ±12dB（再生・書き出し双方に適用）</p><div class="pro-controls">'+[['bass','低音'],['mid','中音'],['treble','高音']].map(([key,label])=>createControl(label+' (dB)','pro-eq-'+key,-12,12,1,normalizeEQ(selected.eq)[key])).join('')+'</div><div class="pro-inline"><button id="pro-audio-remove" class="pro-danger">この音声を削除</button><button id="pro-audio-unselect">トラック一覧</button></div><div class="pro-audio-list">'+tracks.map(t=>'<button data-audio="'+t.id+'">♫ '+safe(state.assets.get(t.assetId)?.name||'音声')+'</button>').join('')+'</div>');
       for(const [k] of fields){$('pro-audio-'+k).oninput=e=>{const n=Number(e.target.value);selected[k]=n;
         selected.offset=Math.min(selected.offset,Math.max(0,length-.1));selected.duration=Math.min(selected.duration,Math.max(.1,length-selected.offset));
         $('pro-audio-'+k+'-value').textContent=n;save();renderTimeline();audioEngine.sync();};}
-      $('pro-audio-muted').onchange=e=>{selected.muted=e.target.checked;save();audioEngine.sync();};$('pro-audio-role').value=selected.role||'music';$('pro-audio-role').onchange=e=>{selected.role=e.target.value;save();audioEngine.sync();};
+      $('pro-audio-muted').onchange=e=>{selected.muted=e.target.checked;save();audioEngine.sync();};$('pro-audio-role').value=selected.role||'music';$('pro-audio-role').onchange=e=>{selected.role=e.target.value;save();audioEngine.sync();showPanel('multiaudio');};
       for(const band of ['bass','mid','treble']){const input=$('pro-eq-'+band);input.oninput=e=>{selected.eq={...normalizeEQ(selected.eq),[band]:Number(e.target.value)};$(input.id+'-value').textContent=e.target.value;save();audioEngine.sync();};}
+      if(asset?.duration && (!selected.role||selected.role==='music')){
+       const fit=document.createElement('button');
+       fit.id='mv-fit';fit.className='pro-primary';
+       fit.textContent='静止画を曲全体に合わせる（'+asset.duration.toFixed(2)+'秒）';
+       const hint=document.createElement('p');hint.className='pro-tip';
+       hint.textContent='曲を先頭から全長で使用。動画の尺を保ち、静止画を均等に配分します。文字や他のトラックの時刻は変わりません。';
+       $('pro-content').prepend(fit,hint);
+       fit.onclick=()=>{
+        if(state.recording)return;
+        try{
+         const clips=fitStills(state.project.clips,asset.duration);
+         state.project.clips=clips;
+         Object.assign(selected,{start:0,offset:0,duration:asset.duration});
+         save();seek(0);refreshAll();renderTimeline();audioEngine.sync();closeDrawer();
+         toast('曲に合わせました。全長 '+asset.duration.toFixed(2)+'秒');
+        }catch(error){toast(error.message);}
+       };
+      }
       $('pro-audio-remove').onclick=()=>{state.project.audioTracks=tracks.filter(t=>t.id!==selected.id);selectedAudio=null;save();renderTimeline();showPanel('multiaudio');audioEngine.sync();};
       $('pro-audio-unselect').onclick=()=>{selectedAudio=null;showPanel('multiaudio');};
     }

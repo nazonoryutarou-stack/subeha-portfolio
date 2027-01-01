@@ -158,14 +158,19 @@ function refreshTimeline(){
 function timelineOffset(id){return spans(state.project.clips).find(row=>row.clip.id===id)?.start||0;}
 function refreshPanels(){
  const c=selectedClip();$('clip-unselected').hidden=!!c;$('clip-editor').hidden=!c;
- if(c){const a=assetOf(c);$('selected-title').textContent=c.name;$('selected-duration').textContent=formatClock(clipLength(c));
- for(const [el,value,max] of [['trim-in',c.start,a?.duration||c.end],['trim-out',c.end,a?.duration||c.end]]){const i=$(el);i.min=0;i.max=max;i.value=value;i.step=.01;}
+ if(c){const a=assetOf(c);
+ if($('mv-seconds')){
+  $('mv-seconds').parentElement.hidden=c.type!=='image';
+  $('mv-seconds').value=clipLength(c).toFixed(2);
+ }
+ $('selected-title').textContent=c.name;$('selected-duration').textContent=formatClock(clipLength(c));
+ for(const [el,value,max] of [['trim-in',c.start,c.type==='image'?c.end:a?.duration||c.end],['trim-out',c.end,c.type==='image'?Math.max(30,c.end):a?.duration||c.end]]){const i=$(el);i.min=0;i.max=max;i.value=value;i.step=.01;}
  $('in-label').textContent=Number(c.start).toFixed(2)+'s';$('out-label').textContent=Number(c.end).toFixed(2)+'s';
  document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===c.speed));
  }
  const f=c?.filter||'none';document.querySelectorAll('.filter-card').forEach(n=>n.classList.toggle('active',n.dataset.filter===f));
  const t=selectedText();$('text-editor').hidden=!t;
- if(t){$('text-content').value=t.text;$('text-size').value=t.size;$('text-length').value=t.duration;$('text-x').value=t.x;$('text-y').value=t.y;$('text-color').value=t.color;for(const [label,v] of [['text-size-label',t.size+'px'],['text-length-label',t.duration+'s'],['text-x-label',Math.round(t.x*100)+'%'],['text-y-label',Math.round(t.y*100)+'%']])$(label).textContent=v;}
+ if(t){$('text-content').value=t.text;$('text-size').value=t.size;if(document.activeElement!==$('text-length'))$('text-length').max=Math.max(15,Math.ceil(Number(t.duration)||0));$('text-length').value=t.duration;$('text-x').value=t.x;$('text-y').value=t.y;$('text-color').value=t.color;for(const [label,v] of [['text-size-label',t.size+'px'],['text-length-label',Number((+t.duration).toFixed(2))+'s'],['text-x-label',Math.round(t.x*100)+'%'],['text-y-label',Math.round(t.y*100)+'%']])$(label).textContent=v;}
  $('music-controls').hidden=!state.project.music;if(state.project.music){$('music-name').textContent=assetOf(state.project.music)?.name||state.assets.get(state.project.music.assetId)?.name;$('music-volume').value=state.project.music.volume;$('music-volume-label').textContent=Math.round(state.project.music.volume*100)+'%';}
  $('text-list').replaceChildren();for(const text of state.project.texts){const b=document.createElement('button');b.textContent=text.text||'(空のテキスト)';b.classList.toggle('active',text.id===state.selectedText);b.addEventListener('click',()=>{state.selectedText=text.id;refreshPanels();seek(text.start);});$('text-list').append(b);}
 }
@@ -266,7 +271,7 @@ function draw(){
  for(const fx of (c.fxStack||[])){const amount=fxAmountAt(fx,at.local);if(amount>0)applyEffect(ctx,canvas,fx.type,amount,state.current,fx.optics||{});}
  }
  for(const hook of renderHooks){try{hook({canvas,ctx,state});}catch(e){console.warn('render hook',e);}}
- for(const t of state.project.texts){if(state.current<t.start||state.current>t.start+t.duration||!t.text)continue;
+ for(const t of state.project.texts){if(state.current<t.start||state.current>=t.start+t.duration||!t.text)continue;
   drawAnimatedTitle(ctx,canvas,t,state.current-t.start);
  }
 }
@@ -353,7 +358,7 @@ async function exportMovie(){
  const d=duration(state.project.clips);
  if(!d){toast('先に動画または画像を取り込んでください');return;}
  const missing=missingProjectAssets({...state.project,editBranches:[]},state.assets);if(missing.length){toast('不足している素材が '+missing.length+'件あります。復元または削除してから書き出してください');return;}
- if(d>180){toast('この版では180秒を超える動画を安全に書き出せません。短くしてから保存してください');return;}
+ if(!Number.isFinite(d)||d<0){toast('素材の長さを確認してください');return;}
  if(document.hidden){toast('画面を表示した状態で書き出してください');return;}
  if(typeof MediaRecorder==='undefined'||!canvas.captureStream){toast('このブラウザは動画書き出しに非対応です');return;}
  const options=normalizeExportSettings(state.project.exportSettings);
@@ -432,7 +437,7 @@ function bind(){
  $('ratio-button').addEventListener('click',()=>{const all=Object.keys(RATIOS);setRatio(all[(all.indexOf(state.project.ratio)+1)%all.length]);});
  $('preview-fit').addEventListener('click',()=>{state.project.fit=state.project.fit==='cover'?'contain':'cover';save();refreshAll();});
  document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>setPanel(b.dataset.tab)));
- for(const [id,which] of [['trim-in','start'],['trim-out','end']])$(id).addEventListener('input',e=>updateClip(c=>{const v=Number(e.target.value);if(which==='start')c.start=Math.min(v,c.end-.1);else c.end=Math.max(v,c.start+.1);const max=assetOf(c)?.duration||c.end;c.end=Math.min(c.end,max);}));
+ for(const [id,which] of [['trim-in','start'],['trim-out','end']])$(id).addEventListener('input',e=>updateClip(c=>{const v=Number(e.target.value);if(which==='start')c.start=Math.min(v,c.end-.1);else c.end=Math.max(v,c.start+.1);const max=c.type==='image'?c.end:assetOf(c)?.duration||c.end;c.end=Math.min(c.end,max);}));
  document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>updateClip(c=>c.speed=Number(b.dataset.speed))));
  $('split-clip').addEventListener('click',()=>{if(state.recording)return;const result=splitAt(state.project.clips,state.current);if(!result){toast('分割位置をクリップ内に移動してください');return;}state.project.clips=result.clips;state.selectedClip=result.second.id;state.activeClip=null;save();refreshAll();positionMedia().catch(fail);toast('クリップを分割しました');});
  $('dup-clip').addEventListener('click',()=>{const c=selectedClip();if(!c)return;const i=state.project.clips.indexOf(c);const copy={...structuredClone(c),id:newID(),transitionIn:{type:'none',duration:0}};state.project.clips.splice(i+1,0,copy);state.selectedClip=copy.id;save();refreshAll();});
@@ -441,6 +446,19 @@ function bind(){
  $('delete-clip').addEventListener('click',()=>{const i=state.project.clips.findIndex(c=>c.id===state.selectedClip);if(i<0)return;state.project.clips.splice(i,1);state.selectedClip=state.project.clips[Math.max(0,i-1)]?.id||null;state.activeClip=null;seek(0);save();refreshAll();});
  const box=$('filters');for(const [id,f] of Object.entries(filters)){const b=document.createElement('button');b.className='filter-card';b.dataset.filter=id;b.innerHTML='<span class="filter-swatch"></span><span></span>';b.lastElementChild.textContent=f.label;b.addEventListener('click',()=>{if(!selectedClip()){toast('クリップを先に選んでください');return;}updateClip(c=>c.filter=id);});box.append(b);}
  $('filter-clear').addEventListener('click',()=>updateClip(c=>c.filter='none'));
+ $('mv-seconds')?.addEventListener('change',event=>{
+  const seconds=event.target.valueAsNumber,clip=selectedClip();
+  if(!clip||clip.type!=='image')return;
+  if(!(seconds>=.12&&seconds<=600)){toast('0.12〜600秒で入力してください');refreshPanels();return;}
+  updateClip(c=>{c.end=c.start+seconds/clipLength({...c,start:0,end:1});});
+ });
+ $('mv-clip')?.addEventListener('click',()=>{
+  const at=locate(state.project.clips,state.current);
+  if(at)changeText(t=>{t.start=at.offset;t.duration=at.length;});
+  else toast('表示したいクリップに再生位置を合わせてください');
+ });
+ $('mv-full')?.addEventListener('click',()=>{const d=duration(state.project.clips);if(d)changeText(t=>{t.start=0;t.duration=d;});else toast('先に素材を追加してください');});
+ for(const b of document.querySelectorAll('[data-mv-color]'))b.onclick=()=>changeText(t=>t.color=b.dataset.mvColor);
  const addText=()=>{const t={id:newID(),text:'ここに言葉を',start:state.current,duration:3,size:62,x:.5,y:.76,color:'#ffffff'};state.project.texts.push(t);state.selectedText=t.id;save();setPanel('text');refreshAll();$('text-content').focus();$('text-content').select();};
  $('add-text-small').addEventListener('click',addText);$('text-add').addEventListener('click',addText);
  for(const [id,key,transform] of [['text-content','text',String],['text-size','size',Number],['text-length','duration',Number],['text-x','x',Number],['text-y','y',Number],['text-color','color',String]])$(id).addEventListener('input',e=>changeText(t=>t[key]=transform(e.target.value)));

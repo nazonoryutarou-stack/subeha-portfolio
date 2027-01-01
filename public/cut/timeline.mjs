@@ -53,3 +53,22 @@ export function formatClock(seconds){
   return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 }
 export function safeName(s){return String(s||'untitled').replace(/[\\/:*?"<>|\u0000-\u001F]/g,'_').slice(0,70)||'untitled';}
+
+// Equal on-screen time for stills. Preserve video trims, speed curves and overlap.
+export function fitStills(clips,seconds){
+ if(!Number.isFinite(seconds)||seconds<=0)throw Error('曲の長さを取得できません');
+ const images=clips.filter(c=>c.type==='image');
+ if(!images.length)throw Error('先に静止画を追加してください');
+ const rates=new Map(images.map(c=>[c,clipLength({...c,start:0,end:1})]));
+ const resize=t=>clips.map(c=>rates.has(c)?{...c,start:0,end:t/rates.get(c)}:c);
+ // Transition overlap is capped by the shorter adjacent clip, so solve on the actual timeline.
+ let lo=.12,hi=seconds+6;
+ if(duration(resize(lo))>seconds)throw Error('動画を短くするか、静止画の枚数を減らしてください');
+ for(let i=0;i<42;i++){
+  const mid=(lo+hi)/2;
+  if(duration(resize(mid))<seconds)lo=mid;else hi=mid;
+ }
+ const result=resize(hi);
+ if(Math.abs(duration(result)-seconds)>.0001)throw Error('静止画の尺を調整できませんでした');
+ return result;
+}
