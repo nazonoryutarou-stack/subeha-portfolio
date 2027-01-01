@@ -237,7 +237,12 @@ function installShell(){
   for(const item of arr){const b=document.createElement('button');b.type='button';b.className='leap-tool';b.innerHTML=svg(item.icon)+`<span>${item.label}</span>`;b.setAttribute('aria-label',item.label);b.onclick=item.onClick;toolstrip.append(b);}
   toolstrip.scrollLeft=0;
  }
+ let lastTextSelection=state.selectedText||null;
  function refreshMode(){
+  // A newly selected text block (timeline or preview) must not leave the clip toolbar up:
+  // its 削除 would remove the clip that is still selected underneath.
+  if(state.selectedText&&state.selectedText!==lastTextSelection&&modeState.mode==='clip')modeState.mode='main';
+  lastTextSelection=state.selectedText||null;
   if(modeState.mode==='clip'&&!state.selectedClip)modeState.mode='main';
   renderToolbar();
   const empty=!state.project.clips.length;
@@ -250,6 +255,7 @@ function installShell(){
   else if(e.target.closest('[data-layer-id]')){modeState.mode='layer';requestAnimationFrame(refreshMode);}
   else if(e.target.closest('[data-effect-id]')){modeState.mode='clip';requestAnimationFrame(refreshMode);}
   else if(e.target.closest('[data-audio-id]')){modeState.mode='main';requestAnimationFrame(refreshMode);}
+  else if(e.target.closest('[data-timed-kind]')){modeState.mode='main';requestAnimationFrame(refreshMode);}
  });
  window.addEventListener('subeha-cut-change',()=>requestAnimationFrame(refreshMode));
  help.onclick=()=>{sheet.hidden=false;const grid=$('leap-extras-grid');grid.innerHTML='<p class="leap-guide">動画を左右にスワイプして再生位置を動かせます。端を動かすと長さを変更できます。削除したい素材は長押ししてゴミ箱に入れます。2本指で時間軸を拡大できます。</p>';};

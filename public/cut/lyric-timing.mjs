@@ -7,7 +7,7 @@ const MAX_LINES=200;
 const STYLE_KEYS=['size','x','y','color','fontFamily','weight','outlineColor','outlineWidth','box','motion','width','letterSpacing','shadowBlur','shadowX','shadowY','preset'];
 
 export function parseLyrics(text){
- return String(text||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,MAX_LINES);
+ return String(text||'').split(/\r\n|[\r\n\u2028\u2029\u0085]/).map(s=>s.trim()).filter(Boolean).slice(0,MAX_LINES);
 }
 // taps: [{line, start, end}] in project seconds -> text blocks. Zero/negative lengths get a minimum.
 export function buildTextBlocks(taps,template={},{minimum=.2,idFactory=newID}={}){
@@ -36,6 +36,18 @@ function sheet(){
  </form>`;
  document.body.append(d);
  const count=()=>{$('cut-lyrics-count').textContent=parseLyrics($('cut-lyrics-text').value).length+'行';};
+ // Keep line breaks from any source: some apps put lyrics on the clipboard as HTML <br>/<p> or with
+ // Unicode line separators, which a plain paste can flatten.
+ $('cut-lyrics-text').addEventListener('paste',e=>{
+  const dt=e.clipboardData;if(!dt)return;
+  let text=dt.getData('text/plain');
+  const html=dt.getData('text/html');
+  if(html&&parseLyrics(text).length<=1){const doc=new DOMParser().parseFromString(html.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|h\d)>/gi,'\n'),'text/html');const fromHtml=doc.body.textContent||'';if(parseLyrics(fromHtml).length>parseLyrics(text).length)text=fromHtml;}
+  if(!text)return;
+  e.preventDefault();
+  const ta=e.target,norm=text.replace(/\r\n|[\r\u2028\u2029\u0085]/g,'\n');
+  ta.setRangeText(norm,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'));
+ });
  $('cut-lyrics-text').addEventListener('input',count);count();
  $('cut-lyrics-start').onclick=()=>{
   const lines=parseLyrics($('cut-lyrics-text').value);

@@ -53,7 +53,7 @@ function sheet(){
  d=document.createElement('dialog');d.id='cut-markers';d.className='cut-confirm cut-markers';
  d.innerHTML=`<form method="dialog">
   <header class="cut-markers-head"><strong>目印 <span id="cut-markers-total"></span></strong><button value="close" aria-label="閉じる">×</button></header>
-  <p class="cut-markers-tip">曲を再生しながら「◆」をタップすると、その位置に目印が付きます。「静止画を目印に合わせる」で、静止画の切れ目が目印の位置にそろいます（動画の長さは変えません）。</p>
+  <p class="cut-markers-tip">曲を再生しながら「◆」をタップすると、その位置に目印が付きます。「静止画を目印に合わせる」で、各静止画が「その静止画の始まりより後ろにある、いちばん近い目印」で終わるようにそろいます。動画の長さは変えないので、動画の区間にある目印は使われません。</p>
   <div class="button-row"><button type="button" id="cut-markers-fit" class="primary-button">静止画を目印に合わせる</button></div>
   <fieldset class="cut-markers-auto"><legend>曲から拍を自動で探す</legend>
    <label>感度 <input id="cut-markers-sens" type="range" min="0.5" max="1.9" step="0.1" value="1.2"><output id="cut-markers-sens-v">1.2</output></label>
@@ -71,7 +71,7 @@ function sheet(){
   try{
    const r=fitStillsToMarkers(api.state.project.clips,markers());
    api.state.project.clips=r.clips;api.save();api.refreshAll();
-   api.toast(`静止画${r.matched}枚の切れ目を目印にそろえました`+(r.skipped?`（目印が足りず${r.skipped}枚はそのまま）`:''));
+   api.toast(r.matched?`静止画${r.matched}枚の切れ目を目印にそろえました`+(r.skipped?`（残り${r.skipped}枚は、始まりより後ろに目印がないのでそのまま）`:''):`そろえた静止画はありません。静止画の始まりより後ろに目印を打ってください`);
    d.close();
   }catch(e){api.toast(e.message);}
  };
