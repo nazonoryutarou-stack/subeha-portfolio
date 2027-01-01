@@ -8,6 +8,16 @@ export const EXPORT_PRESETS=Object.freeze({
 // H.264/AAC first: plays on phones and uploads to SNS. 720x1280 needs level 3.1+, so try
 // high/main profiles before baseline. A bare 'video/mp4' is last among MP4 types because
 // Chrome may fill it with VP9/Opus, which many players and SNS reject.
+// Output size relative to the editing canvas (720 wide for 9:16). Drawing code is proportional to canvas.width.
+export const EXPORT_RESOLUTIONS=Object.freeze({
+  hd:{label:'HD 720p',scale:1},
+  fhd:{label:'フルHD 1080p',scale:1.5}
+});
+export function exportSize(width,height,resolution='hd'){
+ const s=(EXPORT_RESOLUTIONS[resolution]||EXPORT_RESOLUTIONS.hd).scale;
+ const even=v=>Math.max(2,Math.round(v*s/2)*2);
+ return [even(width),even(height)];
+}
 export const RECORDER_TYPES=Object.freeze([
  'video/mp4;codecs="avc1.640028,mp4a.40.2"',
  'video/mp4;codecs="avc1.4D4028,mp4a.40.2"',
@@ -23,7 +33,11 @@ export const RECORDER_TYPES=Object.freeze([
 export function normalizeExportSettings(value={}){
  const key=value&&typeof value==='object'?value.preset:null;
  const preset=Object.hasOwn(EXPORT_PRESETS,key)?key:'standard';
- return {preset,...EXPORT_PRESETS[preset],format:['auto','mp4','webm'].includes(value?.format)?value.format:'auto',audioBitsPerSecond:128000};
+ const resolution=Object.hasOwn(EXPORT_RESOLUTIONS,value?.resolution)?value.resolution:'hd';
+ const scale=EXPORT_RESOLUTIONS[resolution].scale;
+ // Keep quality per pixel: more pixels need more bits (capped for phone encoders).
+ const videoBitsPerSecond=Math.min(20000000,Math.round(EXPORT_PRESETS[preset].videoBitsPerSecond*scale*scale));
+ return {preset,...EXPORT_PRESETS[preset],videoBitsPerSecond,resolution,scale,format:['auto','mp4','webm'].includes(value?.format)?value.format:'auto',audioBitsPerSecond:128000};
 }
 export function supportedRecorderTypes(recorder,format='auto'){
  if(!recorder||typeof recorder.isTypeSupported!=='function')return [];
@@ -35,8 +49,9 @@ export function estimateBytes(seconds,settings){
  const s=normalizeExportSettings(settings);
  return Math.max(0,Number(seconds)||0)*(s.videoBitsPerSecond+s.audioBitsPerSecond)/8;
 }
-export function exportWarnings({seconds,clips=[],assets=[],fps=30}){
+export function exportWarnings({seconds,clips=[],assets=[],fps=30,resolution='hd'}){
  const warnings=[];
+ if(resolution==='fhd')warnings.push('フルHDは画面の約2.25倍の画素を描くため、端末によってはコマ落ちが増えます。書き出し後の報告でサイズと長さを確認してください');
  if(seconds>180)warnings.push('3分を超える動画はモバイルブラウザで書き出しが停止する恐れがあります');
  if(clips.some(c=>c.reverse))warnings.push('逆再生クリップは端末によりコマ落ち・重複フレームが起こります');
  if(clips.some(c=>c.transitionIn?.type&&c.transitionIn.type!=='none'))warnings.push('場面転換は2本同時デコードのため低速端末ではコマ落ちが起こります');

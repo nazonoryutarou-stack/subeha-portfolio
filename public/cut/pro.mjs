@@ -13,7 +13,7 @@ import {parseSubtitleFile,exportSRT,drawCaptions,defaultCaptionStyle} from './su
 import {createProjectArchive,readProjectArchive,remapProjectAssets} from './project-archive.mjs';
 import {decodeWaveform,drawPeaks} from './waveform.mjs';
 import {normalizeEQ} from './audio-eq.mjs';
-import {EXPORT_PRESETS,normalizeExportSettings,supportedRecorderType,estimateBytes,exportWarnings} from './export-settings.mjs';
+import {EXPORT_PRESETS,EXPORT_RESOLUTIONS,exportSize,normalizeExportSettings,supportedRecorderType,estimateBytes,exportWarnings} from './export-settings.mjs';
 import {TEXT_PRESETS,TEXT_FONTS,applyTextPreset} from './text-styles.mjs';
 import {retouchFrame,normalizedRetouch} from './video-retouch.mjs';
 import {mountTouchWorkspace} from './touch-workspace.mjs';
@@ -659,19 +659,21 @@ function setupExportStudio(){
  const panel=$('panel-export');
  const wrap=document.createElement('div');wrap.id='pro-export-studio';
  wrap.innerHTML='<label class="pro-select">画質・フレームレート <select id="pro-export-preset">'+Object.entries(EXPORT_PRESETS).map(([key,c])=>'<option value="'+key+'">'+c.label+' / '+c.fps+'fps</option>').join('')+'</select></label>'+ 
+ '<label class="pro-select">解像度 <select id="pro-export-resolution">'+Object.entries(EXPORT_RESOLUTIONS).map(([key,c])=>'<option value="'+key+'">'+c.label+'</option>').join('')+'</select></label>'+ 
  '<label class="pro-select">形式の優先順位 <select id="pro-export-format"><option value="auto">自動</option><option value="mp4">MP4優先</option><option value="webm">WebM優先</option></select></label>'+ 
  '<p class="pro-tip" id="pro-export-estimate"></p><div id="pro-export-warnings" class="pro-export-warnings" role="status"></div>'+ 
  '<button id="pro-export-still" class="pro-secondary">▧ 現在のフレームをPNG画像で保存</button>';
  panel.querySelector('.muted').after(wrap);
  const update=()=>{
    const opts=normalizeExportSettings(state.project.exportSettings);
-   $('pro-export-preset').value=opts.preset;$('pro-export-format').value=opts.format;
+   $('pro-export-preset').value=opts.preset;$('pro-export-format').value=opts.format;$('pro-export-resolution').value=opts.resolution;
+   const [ow,oh]=exportSize(canvas.width,canvas.height,opts.resolution);
    const d=totalTime(),size=(estimateBytes(d,opts)/1024/1024).toFixed(1),type=supportedRecorderType(window.MediaRecorder,opts.format);
-   $('pro-export-estimate').textContent=canvas.width+'×'+canvas.height+' / '+opts.fps+'fps希望 / 概算'+size+'MB / '+(type?.startsWith('video/mp4')?'MP4':type?'WebM':'録画非対応')+'。形式・画質は端末のエンコーダー依存。';
-   const warnings=exportWarnings({seconds:d,clips:state.project.clips,assets:[...state.assets.values()],fps:opts.fps});
+   $('pro-export-estimate').textContent=ow+'×'+oh+' / '+opts.fps+'fps希望 / 概算'+size+'MB / '+(type?.startsWith('video/mp4')?'MP4':type?'WebM':'録画非対応')+'。形式・画質は端末のエンコーダー依存。';
+   const warnings=exportWarnings({seconds:d,clips:state.project.clips,assets:[...state.assets.values()],fps:opts.fps,resolution:opts.resolution});
    $('pro-export-warnings').replaceChildren(...warnings.map(w=>{const n=document.createElement('p');n.textContent='⚠ '+w;return n;}));
  };
- for(const [id,key] of [['pro-export-preset','preset'],['pro-export-format','format']])$(id).onchange=e=>{state.project.exportSettings={...state.project.exportSettings,[key]:e.target.value};save();update();};
+ for(const [id,key] of [['pro-export-preset','preset'],['pro-export-format','format'],['pro-export-resolution','resolution']])$(id).onchange=e=>{state.project.exportSettings={...state.project.exportSettings,[key]:e.target.value};save();update();};
  $('pro-export-still').onclick=()=>{
    if(state.recording)return toast('動画の書き出し中は画像を保存できません');
    if(!state.project.clips.length)return toast('先に素材を取り込んでください');

@@ -7,7 +7,7 @@ import {drawIncomingTransition,outgoingTransitionAlpha} from './transition-visua
 import {applyEffect} from './effects.mjs';
 import {clipTransform} from './keyframes.mjs';
 import {rampPlaybackRate} from './speed-ramp.mjs';
-import {normalizeExportSettings,supportedRecorderTypes} from './export-settings.mjs';
+import {normalizeExportSettings,supportedRecorderTypes,exportSize} from './export-settings.mjs';
 import {attachMixerTracks,stopExportTracks,activeExport,stopSessionRecorder,exportFrameGap,createExportRecorder} from './export-session.mjs';
 import {styleForText} from './text-styles.mjs';
 import {buildGradeFilter,fxAmountAt} from './fx-lab-core.mjs';
@@ -329,11 +329,22 @@ function animationLoop(timestamp){
  }
  raf=requestAnimationFrame(animationLoop);
 }
+// Read the real size/length of the saved file (MediaRecorder WebM can report Infinity until seeked).
+function probeVideo(url){
+ return new Promise(resolve=>{
+  const v=document.createElement('video');v.muted=true;v.preload='metadata';let done=false;
+  const end=r=>{if(done)return;done=true;v.removeAttribute('src');v.load();resolve(r);};
+  const report=()=>end(v.videoWidth?{width:v.videoWidth,height:v.videoHeight,duration:Number.isFinite(v.duration)?v.duration:0}:null);
+  v.onloadedmetadata=()=>{if(Number.isFinite(v.duration))report();else{v.ontimeupdate=()=>{v.ontimeupdate=null;report();};v.currentTime=1e7;}};
+  v.onerror=()=>end(null);setTimeout(()=>end(null),4000);v.src=url;
+ });
+}
 function finishExport(session){
  if(!session||session.finished)return;
  session.finished=true;clearTimeout(session.stopTimer);clearTimeout(session.abortTimer);
  stopExportTracks(session.stream);
  try{session.wakeLock?.release().catch(()=>{});}catch{}
+ if(session.editSize){[canvas.width,canvas.height]=session.editSize;session.editSize=null;draw();}
  if(exportSession!==session)return;
  exportSession=null;state.recording=false;state.playing=false;state.exportClockStart=null;state.recorder=null;
  $('export-open').disabled=false;$('export-secondary').disabled=false;
@@ -389,6 +400,7 @@ async function exportMovie(){
    }
    if(media.readyState<2||media.seeking)throw Error('最初の動画フレームを準備できませんでした');
   }
+  if(options.scale>1){session.editSize=[canvas.width,canvas.height];[canvas.width,canvas.height]=exportSize(canvas.width,canvas.height,options.resolution);}
   draw();audioReady();if(audioCtx)await audioCtx.resume();
   if(!activeExport(session,exportSession))return;
   const stream=canvas.captureStream(options.fps);session.stream=stream;
@@ -412,7 +424,9 @@ async function exportMovie(){
     link.href=url;link.download=safeName(state.project.name)+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     const details=check.video+' / '+check.audio;
-    $('export-last-report').textContent=`保存: ${ext.toUpperCase()} (${(blob.size/1024/1024).toFixed(1)}MB) · 映像 ${check.video} · 音声 ${check.audio}。`+' '+exportNotice(check,options.format);
+    const probe=await probeVideo(url);
+    const shape=probe?` · ${probe.width}×${probe.height} · ${probe.duration.toFixed(2)}秒 · 平均${(blob.size*8/Math.max(.1,probe.duration)/1e6).toFixed(1)}Mbps`:'';
+    $('export-last-report').textContent=`保存: ${ext.toUpperCase()} (${(blob.size/1024/1024).toFixed(1)}MB)${shape} · 映像 ${check.video} · 音声 ${check.audio}。`+' '+exportNotice(check,options.format);
     $('export-last-report').hidden=false;toast('動画を保存しました。形式: '+ext.toUpperCase()+'／'+details);
    }catch(e){if(activeExport(session,exportSession)){fail(e);$('export-last-report').textContent='保存に失敗しました: '+e.message;$('export-last-report').hidden=false;}}
    finally{finishExport(session);}

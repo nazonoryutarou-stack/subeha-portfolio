@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {normalizeExportSettings,supportedRecorderType,estimateBytes,exportWarnings} from '../export-settings.mjs';
+import {normalizeExportSettings,supportedRecorderType,estimateBytes,exportWarnings,exportSize} from '../export-settings.mjs';
 assert.equal(normalizeExportSettings().fps,30);
 assert.equal(normalizeExportSettings({preset:'smooth'}).fps,60);
 assert.equal(normalizeExportSettings({preset:'unknown'}).preset,'standard');
@@ -11,4 +11,12 @@ assert.ok(exportWarnings({seconds:200,clips:[{reverse:true},{transitionIn:{type:
 assert.equal(supportedRecorderType({isTypeSupported:t=>t==='video/mp4'||t==='video/mp4;codecs=avc1,mp4a'}),'video/mp4;codecs=avc1,mp4a');
 assert.equal(supportedRecorderType({isTypeSupported:t=>t.includes('avc1.640028')||t==='video/mp4'}),'video/mp4;codecs="avc1.640028,mp4a.40.2"');
 assert.equal(supportedRecorderType({isTypeSupported:t=>t==='video/mp4'}),'video/mp4');
+assert.equal(normalizeExportSettings().resolution,'hd');
+assert.equal(normalizeExportSettings({resolution:'fhd'}).scale,1.5);
+assert.equal(normalizeExportSettings({resolution:'bogus'}).resolution,'hd');
+assert.ok(normalizeExportSettings({resolution:'fhd'}).videoBitsPerSecond>normalizeExportSettings().videoBitsPerSecond);
+assert.deepEqual(exportSize(720,1280,'fhd'),[1080,1920]);
+assert.deepEqual(exportSize(720,1280,'hd'),[720,1280]);
+assert.deepEqual(exportSize(1260,540,'fhd'),[1890,810]);
+assert.ok(exportWarnings({seconds:10,resolution:'fhd'}).some(w=>w.includes('フルHD')));
 console.log('export settings tests PASS');
