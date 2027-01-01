@@ -426,4 +426,4 @@ function mount(){
  }
  requestAnimationFrame(frame);
 }
-if(window.__subehaCut){if(document.readyState==='complete')mount();else window.addEventListener('subeha-cut-ready',()=>requestAnimationFrame(mount),{once:true});}
+window.__subehaCut.mountExtension('画面上の編集',mount);

@@ -139,7 +139,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
    if(!state.project.clips.some(c=>c.id===id))return;
    const span=spans(state.project.clips).find(row=>row.clip.id===id);
    timedSelection=null;state.selectedClip=id;
-   api.setPanel('clips');
+   api.setPanel('clips',!document.body.classList.contains('leap-layout'));
    // Selection and current preview must refer to the same clip when adding
    // effects or trimming. Preserve playhead position if already inside.
    if(span&&(jump||state.current<span.start||state.current>=span.end))seek(span.start);
@@ -332,7 +332,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      const clip=state.project.clips.find(c=>c.id===card.dataset.clipId);if(!clip){activePointer=null;return;}
      e.preventDefault();e.stopPropagation();dragging=true;
      const snapshot={...clip},edge=handle.dataset.trimEdge,pointer=e.pointerId,startX=e.clientX,asset=state.assets.get(clip.assetId);
-     scroller.setPointerCapture(pointer);dragData={mode:'trim',clip,snapshot,edge,startX,assetSeconds:asset?.type==='image'?180:asset?.duration||Infinity};
+     scroller.setPointerCapture(pointer);dragData={mode:'trim',clip,snapshot,edge,startX,card,left:card.offsetLeft,width:card.offsetWidth,assetSeconds:asset?.type==='image'?180:asset?.duration||Infinity};
      card.classList.add('cut-dragging');
      return;
    }
@@ -384,6 +384,10 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      const next=clipTrim(dragData.snapshot,dragData.edge,e.clientX-dragData.startX,pps(),dragData.assetSeconds);
      dragData.clip.start=next.start;dragData.clip.end=next.end;
      const seconds=(next.end-next.start)/(next.speed||1);
+     const width=Math.max(4,dragData.width+(seconds-(dragData.snapshot.end-dragData.snapshot.start)/(next.speed||1))*pps());
+     dragData.card.style.width=width+'px';
+     if(dragData.edge==='left')dragData.card.style.left=(dragData.left+dragData.width-width)+'px';
+     dragData.card.querySelector('.cut-video-time').textContent=seconds.toFixed(2)+'s';
      $('cut-selection').textContent=`${next.name.slice(0,20)} · ${seconds.toFixed(2)}秒`;
    }else if(dragData.mode==='reorder'){
      e.preventDefault();window.__subehaTrash?.move(e);

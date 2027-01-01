@@ -76,6 +76,14 @@ function installShell(){
  $('leap-key').onclick=()=>openTool('transform');
  $('leap-zoom').onclick=()=>$('cut-zoom-in')?.click();
  const toolstrip=document.createElement('div');toolstrip.className='leap-toolstrip';toolstrip.id='leap-toolstrip';navigation.append(toolstrip);
+ toolstrip.addEventListener('click',event=>{
+  if(!event.target.closest('.leap-tool'))return;
+  $('cut-direct-close')?.click();
+  $('cut-layer-stack-close')?.click();
+  $('pro-close-native')?.click();
+  $('pro-close')?.click();
+  mini.hidden=true;sheet.hidden=true;
+ },true);
  const mini=document.createElement('div');mini.id='leap-mini-sheet';mini.className='leap-mini-sheet';mini.hidden=true;$('app').append(mini);
  const sheet=document.createElement('div');sheet.id='leap-extras';sheet.className='leap-extras';sheet.hidden=true;
  sheet.innerHTML='<div class="leap-extras-head"><strong>すべてのツール</strong><button id="leap-extras-close" aria-label="閉じる">×</button></div><div id="leap-extras-grid"></div>';
@@ -93,7 +101,7 @@ function installShell(){
  const general=[
   make('マジック編集','magic',()=>openMagicEdit()),
   make('オーバーレイ','overlay',()=>openTool('overlay')),
-  make('テキスト','text',()=>{openTool('text');if(state.selectedText)window.__subehaDirectOpen?.('text');}),
+  make('テキスト','text',()=>{openTool('text');if(state.selectedText){$('text-content').focus();$('text-content').select();}}),
   make('オーディオ','audio',()=>openTool('audio')),
   make('フィルタ','filters',()=>window.__subehaFXOpen ? window.__subehaFXOpen('filters') : openTool('look')),
   make('調整','adjust',()=>window.__subehaFXOpen ? window.__subehaFXOpen('grade') : openTool('adjust')),
@@ -197,6 +205,7 @@ function installShell(){
  function apiUpdate(fn){window.__subehaCut.updateClip(fn);}
  const clipTools=()=>[
   make('‹','back',()=>{modeState.mode='main';state.selectedClip=null;refreshAll();renderToolbar();}),
+  make('トリミング','crop',()=>openTool('clips')),
   make('分割','split',()=>$('split-clip')?.click()),
   make('速度','speed',()=>openClipControl('speed')),
   make('音量','volume',()=>openClipControl('volume')),
@@ -247,5 +256,7 @@ function installShell(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){mini.hidden=true;sheet.hidden=true;document.body.classList.remove('pro-open');document.querySelector('.tools-shell').classList.remove('pro-visible');}});
  renderToolbar();refreshMode();
 }
-if($('cut-touch-workspace'))installShell();
-else window.addEventListener('subeha-cut-ready',()=>queueMicrotask(installShell),{once:true});
+window.__subehaCut.mountExtension('編集ツールバー',()=>{
+ if(!$('cut-touch-workspace')||!$('pro-drawer'))return;
+ installShell();
+});

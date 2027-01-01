@@ -212,4 +212,4 @@ function mount(){
  /* Shared entry point for the filter, grade, looks and effect panels. */
  window.addEventListener('subeha-cut-change',()=>{if(!sheet.hidden&&!pending){if(target&&!activeClip())close();else requestAnimationFrame(render);}});
 }
-if(window.__subehaCut){if(document.readyState==='complete')mount();else window.addEventListener('subeha-cut-ready',()=>requestAnimationFrame(mount),{once:true});}
+window.__subehaCut.mountExtension('エフェクト',mount);

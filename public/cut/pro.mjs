@@ -82,8 +82,7 @@ function installChrome(){
   '<button class="nav-tab" data-tab="export"><span>↗</span>出力</button>';
   nav.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{closeDrawer();setPanel(b.dataset.tab);document.querySelector('.tools-shell').classList.add('pro-visible');nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
   nav.querySelectorAll('[data-pro]').forEach(b=>b.onclick=()=>{document.querySelector('.tools-shell').classList.remove('pro-visible');nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));showPanel(b.dataset.pro);});
-  document.querySelector('.tools-shell').insertAdjacentHTML('afterbegin','<button id="pro-close-native" class="pro-close-native" aria-label="編集パネルを閉じる">×</button>');
-  $('pro-close-native').onclick=()=>document.querySelector('.tools-shell').classList.remove('pro-visible');
+
   root.insertAdjacentHTML('beforeend','<div id="pro-drawer" role="region" aria-label="追加編集機能"><header><strong id="pro-title">編集</strong><button id="pro-close">×</button></header><div id="pro-content"></div></div><input id="pro-overlay-picker" type="file" accept="image/*,video/*" hidden><input id="pro-audio-picker" type="file" accept="audio/*" multiple hidden><input id="pro-caption-picker" type="file" accept=".srt,.vtt,.json,text/plain,application/json" hidden><input id="pro-project-picker" type="file" accept=".subecut,.zip,application/zip" hidden>');
   $('pro-close').onclick=closeDrawer;
   document.querySelector('.viewer-bottom').insertAdjacentHTML('beforeend','<button id="pro-fullscreen" class="chip">⛶</button>');
@@ -731,4 +730,4 @@ function mount(){
   renderTimeline();
   function frame(){renderPlayhead();touchWorkspace?.tick();maskEditor?.tick();audioEngine.sync();updateTracking();requestAnimationFrame(frame);}requestAnimationFrame(frame);
 }
-if(window.__subehaCut && state.project) { if(document.readyState==='loading')window.addEventListener('subeha-cut-ready',mount,{once:true});else if(state.assets.size||document.readyState==='complete')mount();else window.addEventListener('subeha-cut-ready',mount,{once:true});}
+api.mountExtension('拡張編集',mount);

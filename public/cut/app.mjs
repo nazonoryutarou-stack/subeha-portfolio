@@ -135,7 +135,19 @@ function selectedClip(){return state.project.clips.find(c=>c.id===state.selected
 function selectedText(){return state.project.texts.find(t=>t.id===state.selectedText)||null;}
 function assetOf(c){return c?state.assets.get(c.assetId):null;}
 function setRatio(ratio){state.project.ratio=ratio;[canvas.width,canvas.height]=RATIOS[ratio];$('ratio-button').textContent=ratio+' ▾';save();draw();}
-function setPanel(panel){state.panel=panel;document.querySelectorAll('.nav-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===panel));document.querySelectorAll('.tool-panel').forEach(n=>{n.hidden=n.dataset.panel!==panel;});$('tool-hint').textContent=({clips:'クリップを編集',look:'色彩・質感を編集',text:'文字を重ねる',audio:'音楽を追加',export:'作品を書き出す'})[panel];refreshPanels();}
+function setPanel(panel, show=true){
+ if(show){
+  if($('cut-fx-lab') && !$('cut-fx-lab').hidden)window.__subehaFXClose?.();
+  $('cut-layer-stack-close')?.click();
+  for(const id of ['cut-direct-sheet','leap-mini-sheet','leap-extras']){
+   const el=$(id);if(el)el.hidden=true;
+  }
+  document.body.classList.remove('pro-open');
+  const shell=document.querySelector('.tools-shell');
+  shell.classList.add('pro-visible');
+  shell.scrollTop=0;
+ }
+ state.panel=panel;document.querySelectorAll('.nav-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===panel));document.querySelectorAll('.tool-panel').forEach(n=>{n.hidden=n.dataset.panel!==panel;});$('tool-hint').textContent=({clips:'クリップを編集',look:'色彩・質感を編集',text:'文字を重ねる',audio:'音楽を追加',export:'作品を書き出す'})[panel];refreshPanels();}
 function refreshTimeline(){
  const track=$('clip-track');track.replaceChildren();
  if(state.project.clips.length===0){const m=document.createElement('div');m.className='track-placeholder';m.textContent='＋ クリップを読み込むとここに表示';track.append(m);}
@@ -429,13 +441,13 @@ function bind(){
  $('delete-clip').addEventListener('click',()=>{const i=state.project.clips.findIndex(c=>c.id===state.selectedClip);if(i<0)return;state.project.clips.splice(i,1);state.selectedClip=state.project.clips[Math.max(0,i-1)]?.id||null;state.activeClip=null;seek(0);save();refreshAll();});
  const box=$('filters');for(const [id,f] of Object.entries(filters)){const b=document.createElement('button');b.className='filter-card';b.dataset.filter=id;b.innerHTML='<span class="filter-swatch"></span><span></span>';b.lastElementChild.textContent=f.label;b.addEventListener('click',()=>{if(!selectedClip()){toast('クリップを先に選んでください');return;}updateClip(c=>c.filter=id);});box.append(b);}
  $('filter-clear').addEventListener('click',()=>updateClip(c=>c.filter='none'));
- const addText=()=>{const t={id:newID(),text:'ここに言葉を',start:state.current,duration:3,size:62,x:.5,y:.76,color:'#ffffff'};state.project.texts.push(t);state.selectedText=t.id;save();setPanel('text');refreshAll();};
+ const addText=()=>{const t={id:newID(),text:'ここに言葉を',start:state.current,duration:3,size:62,x:.5,y:.76,color:'#ffffff'};state.project.texts.push(t);state.selectedText=t.id;save();setPanel('text');refreshAll();$('text-content').focus();$('text-content').select();};
  $('add-text-small').addEventListener('click',addText);$('text-add').addEventListener('click',addText);
  for(const [id,key,transform] of [['text-content','text',String],['text-size','size',Number],['text-length','duration',Number],['text-x','x',Number],['text-y','y',Number],['text-color','color',String]])$(id).addEventListener('input',e=>changeText(t=>t[key]=transform(e.target.value)));
  $('delete-text').addEventListener('click',()=>{state.project.texts=state.project.texts.filter(t=>t.id!==state.selectedText);state.selectedText=null;save();refreshAll();});
  $('music-volume').addEventListener('input',e=>{if(!state.project.music)return;state.project.music.volume=Number(e.target.value);syncMusic();save();refreshPanels();});
  $('music-remove').addEventListener('click',()=>{bgm.pause();bgm.removeAttribute('src');bgm.load();state.project.music=null;save();refreshAll();});
- $('export-open').addEventListener('click',()=>{setPanel('export');document.querySelector('.tools-shell').scrollIntoView({behavior:'smooth'});});
+ $('export-open').addEventListener('click',()=>setPanel('export'));
  $('export-secondary').addEventListener('click',exportMovie);$('export-cancel').addEventListener('click',cancelExport);$('backup-project').addEventListener('click',exportProject);$('project-save').addEventListener('click',exportProject);
  $('new-project').addEventListener('click',async()=>{if(!confirm('新規プロジェクトを開始しますか？ 現在の編集内容は上書きされます。'))return;state.playing=false;media.pause();bgm.pause();transMedia.pause();bgm.removeAttribute('src');bgm.load();state.project={name:'UNTITLED '+String(Math.floor(Math.random()*90+10)),ratio:'9:16',fit:'cover',backgroundColor:'#07080b',blurBackground:false,clips:[],texts:[],overlays:[],music:null,audioTracks:[],cgScenes:[],stockCredits:[],analysisMarkers:[],editBranches:[],captions:[],captionStyle:null,captionEnabled:true,exportSettings:{preset:'standard',format:'auto'}};state.selectedClip=null;state.selectedText=null;state.activeClip=null;state.current=0;setRatio('9:16');save();refreshAll();});
  // Block edits during real-time capture, but keep the cancel button usable.
@@ -464,6 +476,32 @@ function applyHistory(snapshot){state.playing=false;media.pause();bgm.pause();tr
 function undo(){if(state.recording)return;if(!history.undo.length)return toast('戻す操作がありません');history.redo.push(history.current);history.current=history.undo.pop();applyHistory(history.current);}
 function redo(){if(state.recording)return;if(!history.redo.length)return toast('やり直す操作がありません');history.undo.push(history.current);history.current=history.redo.pop();applyHistory(history.current);}
 window.__subehaSaveAsset=async(id,file,type,name)=>{try{await idbPut('files',id,{blob:file,type,name});unsavedAssets.delete(id);}catch(e){unsavedAssets.add(id);throw e;}};
-window.__subehaCut={state,canvas,ctx,buildAsset,seek,save,refreshAll,refreshTimeline,draw,selectedClip,updateClip,setPanel,renderHooks,sourceFrameHooks,toast,newID,assetOf,undo,redo,duration,locate,spans,renderBaseClip,getAudioGraph:()=>{audioReady();return {audioCtx,mixer};},loadProjectSnapshot,setRatio};
-async function init(){bind();setRatio('9:16');setPanel('clips');try{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))await navigator.serviceWorker.register('./sw.js');}catch(e){console.warn('Service worker',e);}await restore();bootstrapped=true;window.dispatchEvent(new Event('subeha-cut-ready'));requestAnimationFrame(animationLoop);}
+// Module scripts register in document order. Restore can finish before or after any of them.
+const extensions=new Set();
+function mountExtension(name, mount){
+ const run=()=>{
+  if(extensions.has(name))return;
+  extensions.add(name);
+  try{mount();}catch(error){
+   console.error('[CUT] '+name,error);
+   toast(name+'を開始できませんでした。ページを再読み込みしてください');
+  }
+ };
+ if(bootstrapped)run();
+ else window.addEventListener('subeha-cut-ready',run,{once:true});
+}
+window.__subehaCut={get ready(){return bootstrapped;},mountExtension,state,canvas,ctx,buildAsset,seek,save,refreshAll,refreshTimeline,draw,selectedClip,updateClip,setPanel,renderHooks,sourceFrameHooks,toast,newID,assetOf,undo,redo,duration,locate,spans,renderBaseClip,getAudioGraph:()=>{audioReady();return {audioCtx,mixer};},loadProjectSnapshot,setRatio};
+async function init(){
+ bind();setRatio('9:16');setPanel('clips',false);
+ const shell=document.querySelector('.tools-shell');
+ shell.insertAdjacentHTML('afterbegin','<button type="button" id="pro-close-native" class="pro-close-native" aria-label="編集パネルを閉じる">×</button>');
+ $('pro-close-native').onclick=()=>shell.classList.remove('pro-visible');
+ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Service worker',e));
+ }
+ await restore();
+ bootstrapped=true;
+ window.dispatchEvent(new Event('subeha-cut-ready'));
+ requestAnimationFrame(animationLoop);
+}
 init().catch(fail);
