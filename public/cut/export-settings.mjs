@@ -5,8 +5,16 @@ export const EXPORT_PRESETS=Object.freeze({
   high:{label:'高画質',fps:30,videoBitsPerSecond:9000000},
   smooth:{label:'滑らか',fps:60,videoBitsPerSecond:9000000}
 });
+// H.264/AAC first: plays on phones and uploads to SNS. 720x1280 needs level 3.1+, so try
+// high/main profiles before baseline. A bare 'video/mp4' is last among MP4 types because
+// Chrome may fill it with VP9/Opus, which many players and SNS reject.
 export const RECORDER_TYPES=Object.freeze([
+ 'video/mp4;codecs="avc1.640028,mp4a.40.2"',
+ 'video/mp4;codecs="avc1.4D4028,mp4a.40.2"',
+ 'video/mp4;codecs="avc1.42E01F,mp4a.40.2"',
  'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
+ 'video/mp4;codecs=avc1,mp4a',
+ 'video/mp4;codecs=avc3,mp4a',
  'video/mp4',
  'video/webm;codecs=vp9,opus',
  'video/webm;codecs=vp8,opus',
