@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+globalThis.window=globalThis.window||{};
+const {parseLyrics,buildTextBlocks}=await import('../lyric-timing.mjs');
+assert.deepEqual(parseLyrics(' 一行目 \n\n二行目\r\n  \n三行目'),['一行目','二行目','三行目']);
+assert.equal(parseLyrics(Array(300).fill('x').join('\n')).length,200);
+let n=0;const id=()=>'id'+(n++);
+const b=buildTextBlocks([{line:'A',start:1,end:2.5},{line:'B',start:2.5,end:2.55},{line:'C',start:3}],{color:'#ff3030',size:80,y:.3,text:'ignored',id:'x'},{idFactory:id});
+assert.equal(b.length,3);
+assert.deepEqual([b[0].text,b[0].start,b[0].duration,b[0].color,b[0].size,b[0].y],['A',1,1.5,'#ff3030',80,.3]);
+assert.equal(b[1].duration,.2,'very short taps get a minimum length');
+assert.equal(b[2].duration,3,'open line defaults to 3s');
+assert.equal(b[0].id,'id0');assert.notEqual(b[0].text,'ignored');
+console.log('lyric timing tests PASS');
