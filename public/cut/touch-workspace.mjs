@@ -174,6 +174,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      content.style.setProperty('--cut-pad',pad+'px');
      const ruler=$('cut-time-ruler');ruler.replaceChildren();
      const step=rulerStep(scale);for(let t=0;t<=d+.001;t+=step){const tick=el('span','cut-tick',tickLabel(t));tick.style.left=(pad+t*scale)+'px';ruler.append(tick);}
+     for(const m of (state.project.analysisMarkers||[])){if(!(m.time>=0)||m.time>d+.001)continue;const mark=el('span','cut-beat-mark');mark.style.left=(pad+m.time*scale)+'px';mark.title=m.label||'目印';mark.dataset.kind=m.kind||'cue';ruler.append(mark);}
      const v=$('cut-video-lane');v.replaceChildren();
      for(const row of spans(state.project.clips)){
        const c=row.clip,a=state.assets.get(c.assetId);

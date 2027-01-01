@@ -1,5 +1,5 @@
 import {cutSpeedRamp} from './speed-ramp.mjs';
-import {clipSeconds,totalDuration,locateSpan} from './transitions.mjs';
+import {clipSeconds,totalDuration,locateSpan,spans as timeSpans} from './transitions.mjs';
 import {clipTransform} from './keyframes.mjs';
 export function newID() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -71,4 +71,28 @@ export function fitStills(clips,seconds){
  const result=resize(hi);
  if(Math.abs(duration(result)-seconds)>.0001)throw Error('静止画の尺を調整できませんでした');
  return result;
+}
+// Cut stills on the beat: each still ends where the next marker is. Videos keep their trims;
+// stills after the last usable marker keep their length. Handles transition overlap.
+export function fitStillsToMarkers(clips,markers,{minimum=.12}={}){
+ const times=[...new Set((markers||[]).map(m=>Number(typeof m==='object'?m.time:m)).filter(t=>Number.isFinite(t)&&t>0).map(t=>+t.toFixed(3)))].sort((a,b)=>a-b);
+ if(!times.length)throw Error('先に目印を打ってください');
+ if(!clips.some(c=>c.type==='image'))throw Error('先に静止画を追加してください');
+ let result=clips.map(c=>({...c}));let matched=0,skipped=0;
+ const rate=c=>clipLength({...c,start:0,end:1})||1;
+ for(let i=0;i<result.length;i++){
+  const c=result[i];if(c.type!=='image')continue;
+  const start=timeSpans(result)[i].start;
+  const target=times.find(t=>t>=start+minimum);
+  if(target===undefined){skipped++;continue;}
+  // Next clip's start = this end minus the incoming transition; iterate because the overlap depends on length.
+  let len=target-start;
+  for(let k=0;k<6;k++){
+   result[i]={...result[i],start:0,end:Math.max(minimum,len)/rate(c)};
+   const rows=timeSpans(result),next=rows[i+1]?rows[i+1].start:rows[i].end;
+   const err=target-next;if(Math.abs(err)<.0005)break;len+=err;
+  }
+  matched++;
+ }
+ return {clips:result,matched,skipped,markers:times.length};
 }

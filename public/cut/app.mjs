@@ -439,7 +439,10 @@ function bind(){
  document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>setPanel(b.dataset.tab)));
  const setTrim=(which,v)=>updateClip(c=>{if(!Number.isFinite(v))return;v=Math.max(0,v);if(which==='start')c.start=Math.min(v,c.end-.1);else c.end=Math.max(v,c.start+.1);const max=c.type==='image'?Infinity:assetOf(c)?.duration||c.end;c.end=Math.min(c.end,max);c.start=Math.min(c.start,c.end-.1);});
  for(const [id,which] of [['trim-in','start'],['trim-out','end']])$(id).addEventListener('input',e=>setTrim(which,Number(e.target.value)));
- for(const [id,which] of [['trim-in-num','start'],['trim-out-num','end']])$(id)?.addEventListener('change',e=>setTrim(which,e.target.valueAsNumber));
+ for(const [id,which] of [['trim-in-num','start'],['trim-out-num','end']]){const n=$(id);if(!n)continue;let timer=0;
+  // Same behavior for both fields: apply shortly after typing stops, and at once on Enter / leaving the field.
+  n.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(Number.isFinite(n.valueAsNumber))setTrim(which,n.valueAsNumber);},600);});
+  n.addEventListener('change',()=>{clearTimeout(timer);setTrim(which,n.valueAsNumber);});}
  document.querySelectorAll('[data-trim-nudge]').forEach(b=>b.addEventListener('click',()=>{const c=selectedClip();if(!c)return;const which=b.closest('[data-edge]').dataset.edge;setTrim(which,Math.round((c[which]+Number(b.dataset.trimNudge))*100)/100);}));
  document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>updateClip(c=>c.speed=Number(b.dataset.speed))));
  $('split-clip').addEventListener('click',()=>{if(state.recording)return;const result=splitAt(state.project.clips,state.current);if(!result){toast('分割位置をクリップ内に移動してください');return;}state.project.clips=result.clips;state.selectedClip=result.second.id;state.activeClip=null;save();refreshAll();positionMedia().catch(fail);toast('クリップを分割しました');});

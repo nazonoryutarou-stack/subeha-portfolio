@@ -24,3 +24,26 @@ assert.equal(split.clips[1].start,8);
 assert.equal(duration(split.clips),9);
 assert.equal(splitAt(clips,0),null);
 console.log('timeline tests: PASS');
+
+{ // fitStillsToMarkers
+ const {fitStillsToMarkers,duration:dur}=await import('../timeline.mjs');
+ const {spans:sp}=await import('../transitions.mjs');
+ const img=id=>({id,type:'image',start:0,end:3,speed:1});
+ const vid={id:'v',type:'video',start:1,end:3,speed:1};
+ const r=fitStillsToMarkers([img('a'),img('b'),vid,img('c')],[{time:1.5},{time:2.5},{time:9.0}]);
+ const rows=sp(r.clips);
+ assert.ok(Math.abs(rows[1].start-1.5)<.001,'b starts on marker 1');
+ assert.ok(Math.abs(rows[2].start-2.5)<.001,'video starts on marker 2');
+ assert.ok(Math.abs(rows[2].end-4.5)<.001,'video keeps its 2s trim');
+ assert.ok(Math.abs(rows[3].end-9.0)<.001,'c ends on marker 3');
+ assert.equal(r.matched,3);
+ // transition overlap still lands the cut on the marker
+ const t=[img('a'),{...img('b'),transitionIn:{type:'dissolve',duration:.5}}];
+ const rt=sp(fitStillsToMarkers(t,[2]).clips);
+ assert.ok(Math.abs(rt[1].start-2)<.001,'cut lands on marker with dissolve');
+ // markers run out: later stills keep length
+ const rk=fitStillsToMarkers([img('a'),img('b')],[1]);assert.equal(rk.skipped,1);assert.equal(rk.clips[1].end,3);
+ assert.throws(()=>fitStillsToMarkers([img('a')],[]));
+ assert.ok(dur(r.clips)>0);
+ console.log('fitStillsToMarkers PASS');
+}
