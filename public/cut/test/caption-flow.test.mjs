@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+globalThis.window=globalThis.window||{};
+const {hms,parseClock,windowCues,stripSpeaker,replaceAll,mergeWithNext,splitCue,shiftCues}=await import('../caption-flow.mjs');
+const {parseSRT}=await import('../subtitles.mjs');
+assert.equal(parseClock('1:23:45'),5025);assert.equal(parseClock('5025'),5025);assert.equal(parseClock('23:45.5'),1425.5);assert.equal(parseClock(''),0);assert.ok(Number.isNaN(parseClock('abc')));
+const cues=[{id:'a',start:5020,end:5026,text:'前'},{id:'b',start:5026,end:5030,text:'中1'},{id:'c',start:5080,end:5090,text:'端'},{id:'d',start:5100,end:5104,text:'後'}];
+const w=windowCues(cues,5025,5085);
+assert.deepEqual(w.map(c=>[c.id,c.start,c.end]),[['a',0,1],['b',1,5],['c',55,60]],'clip window: shift, clip edges, drop outside');
+assert.equal(stripSpeaker('[SPEAKER_01] こんばんは'),'こんばんは');
+assert.equal(stripSpeaker('【りゅう】任せてくださいよ'),'任せてくださいよ');
+assert.equal(stripSpeaker('話者1：はい'),'はい');
+assert.equal(stripSpeaker('時刻は 1:23 です'),'時刻は 1:23 です','ordinary colons stay');
+const r=replaceAll([{text:'例能の話。例能者'},{text:'霊能'}],'例能','霊能');assert.equal(r.count,2);assert.equal(r.cues[0].text,'霊能の話。霊能者');
+const m=mergeWithNext([{start:0,end:1,text:'あ'},{start:1,end:2,text:'い'},{start:2,end:3,text:'う'}],0);assert.deepEqual(m.map(c=>[c.start,c.end,c.text]),[[0,2,'あ い'],[2,3,'う']]);
+const s=splitCue([{id:'x',start:10,end:14,text:'あいうえ'}],0,1,()=>'y');assert.deepEqual(s.map(c=>[c.id,c.start,c.end,c.text]),[['x',10,11,'あ'],['y',11,14,'いうえ']]);
+assert.deepEqual(shiftCues([{start:.05,end:1,text:'a'}],-.1).map(c=>[c.start,c.end]),[[0,.9]]);
+// negative offset no longer piles stream cues at 0:00
+const srt='1\n00:00:01,000 --> 00:00:02,000\nold\n\n2\n01:00:00,000 --> 01:00:02,000\nnew\n';
+assert.deepEqual(parseSRT(srt,{offset:-3599}).map(c=>c.text),['new']);
+assert.equal(hms(3600),'1:00:00');assert.equal(hms(5025),'1:23:45');assert.equal(hms(65),'1:05');assert.equal(hms(Infinity),'最後');
+console.log('caption flow tests PASS');

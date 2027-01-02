@@ -18,6 +18,7 @@ export function normalizeCues(items,{offset=0,limit=3000}={}){
     const start=parseTimestamp(cue.start),end=parseTimestamp(cue.end);
     const txt=String(cue.text??cue.content??'').replace(/<[^>]*>/g,'').trim().slice(0,500);
     if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||!txt)continue;
+    if(end+offset<=0)continue; // fully before the clip: dropping it avoids a pile of 0-length cues at 0:00
     out.push({id:globalThis.crypto?.randomUUID?.()||'cue-'+out.length+'-'+Date.now(),start:Math.max(0,start+offset),end:Math.max(.001,end+offset),text:txt});
   }
   return out.filter(x=>x.end>x.start).sort((a,b)=>a.start-b.start);
