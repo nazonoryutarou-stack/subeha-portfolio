@@ -242,7 +242,7 @@ export function mountTouchWorkspace({api,getZoom,setZoom,getLayer,getLayerProps,
      audio.style.height=(tracks.length*29)+'px';
      for(const [index,a] of tracks.entries()){
        const x=pad+number(a.start)*scale,w=number(a.duration)*scale;
-       const pill=addPill(audio,{left:x,width:w,cls:'cut-audio-pill',text:'♫ '+(state.assets.get(a.assetId)?.name||'音声').slice(0,17),title:'音声トラックを編集・移動',onclick:()=>{selectTimed('audio',a);onSelectAudio(a.id);}});
+       const pill=addPill(audio,{left:x,width:w,cls:'cut-audio-pill',text:'♫ '+(a.label||state.assets.get(a.assetId)?.name||'音声').slice(0,17),title:'音声トラックを編集・移動',onclick:()=>{selectTimed('audio',a);onSelectAudio(a.id);}});
        pill.style.top=(index*29+2)+'px';pill.dataset.audioId=a.id;markTimedPill(pill,'audio',a,w);
      }
      const sub=$('cut-caption-lane');sub.replaceChildren();

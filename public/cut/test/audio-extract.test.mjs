@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+globalThis.window=globalThis.window||{};
+const {extractAudio}=await import('../audio-extract.mjs');
+const clips=[{id:'a',type:'image',start:0,end:2,speed:1},{id:'v',type:'video',assetId:'A1',start:3,end:7,speed:1,volume:1.6},{id:'w',type:'video',assetId:'A2',start:0,end:2,speed:2}];
+const r=extractAudio(clips,'v',{idFactory:()=>'t1',assetName:'live.mp4'});
+assert.deepEqual([r.track.start,r.track.duration,r.track.offset,r.track.assetId,r.track.volume,r.track.role],[2,4,3,'A1',1,'voice']);
+assert.equal(r.clips[1].muted,true);assert.equal(r.clips[1].audioExtracted,'t1');assert.equal(clips[1].muted,undefined,'input not mutated');
+assert.throws(()=>extractAudio(r.clips,'v'),/もう分離/);
+assert.throws(()=>extractAudio(clips,'w'),/速度/);
+assert.throws(()=>extractAudio(clips,'a'),/動画クリップ/);
+assert.throws(()=>extractAudio([{...clips[1],reverse:true}],'v'),/逆再生/);
+console.log('audio extract tests PASS');

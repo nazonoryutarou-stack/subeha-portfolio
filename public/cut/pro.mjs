@@ -296,7 +296,7 @@ async function toggleVoiceover(){
 }
 function ensureWaveform(id){
   if(waveformCache.has(id)||waveformPending.has(id))return;
-  const asset=state.assets.get(id);if(!asset?.blob||asset.type!=='audio')return;
+  const asset=state.assets.get(id);if(!asset?.blob||!['audio','video'].includes(asset.type))return;
   waveformPending.add(id);
   decodeWaveform(asset.blob).then(peaks=>{waveformCache.set(id,peaks);requestAnimationFrame(renderTimeline);})
     .catch(err=>{console.warn('Waveform unavailable',err.message);waveformCache.set(id,[]);})

@@ -209,6 +209,7 @@ function installShell(){
   make('分割','split',()=>$('split-clip')?.click()),
   make('速度','speed',()=>openClipControl('speed')),
   make('音量','volume',()=>openClipControl('volume')),
+  make('音声を分離','volume',()=>window.__subehaExtractAudio?.()),
   make('フィルタ','filters',()=>window.__subehaFXOpen?.('filters')),
   make('調整','adjust',()=>window.__subehaFXOpen?.('grade')),
   make('エフェクト','effect',()=>window.__subehaFXOpen?.('effects')),

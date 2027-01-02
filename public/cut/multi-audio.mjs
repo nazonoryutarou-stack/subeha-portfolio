@@ -18,7 +18,7 @@ export function createMultiAudioEngine({state,getGraph}){
       play.el.pause();play.el.removeAttribute('src');play.el.load();play.gain?.disconnect();players.delete(id);
     }
     for(const track of tracks){
-      const asset=state.assets.get(track.assetId);if(!asset||asset.type!=='audio')continue;
+      const asset=state.assets.get(track.assetId);if(!asset||!['audio','video'].includes(asset.type))continue; // video: sound extracted from a clip
       let player=players.get(track.id);
       if(!player){
         const el=new Audio(asset.url);el.preload='auto';el.playsInline=true;
@@ -33,6 +33,9 @@ export function createMultiAudioEngine({state,getGraph}){
             const node=audioCtx.createMediaElementSource(player.el);
             const gain=audioCtx.createGain();const eq=installTrackEQ(audioCtx,node,gain,audioCtx.destination,mixer);
             player.gain=gain;player.eq=eq;player.connected=true;
+            // Before routing, el.volume carried the gain (0 while the clip was inactive). Once the
+            // element feeds the graph, el.volume still scales its output, so reset it or it stays silent.
+            player.el.volume=1;
           }
         }catch(err){console.warn('Audio route',err);}
       }
